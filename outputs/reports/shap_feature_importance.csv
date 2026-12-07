@@ -1,0 +1,13 @@
+﻿feature,label_zh,mean_abs_shap,weight_share_pct,mean_signed_shap
+avg_rain_ratio,平均降雨量比標準 (%),1.20209,29.09,-0.52412
+max_gust_ratio,最大陣風比標準 (%),0.85552,20.7,-0.32791
+days_to_election,距下次縣市長選舉天數,0.65751,15.91,-0.3541
+avg_wind_ratio,平均風力比標準 (%),0.38238,9.25,-0.15593
+mayor_age,首長當下年齡,0.2987,7.23,-0.07216
+corp_donation_ratio,企業政治獻金比率 (%),0.19593,4.74,-0.0679
+max_rain_ratio,最大降雨量比標準 (%),0.16742,4.05,-0.03495
+is_weekend_or_holiday,當日是否例假日,0.14262,3.45,-0.02598
+mayor_gender_female,女性首長,0.1406,3.4,-0.01829
+is_kmt,國民黨籍首長,0.0692,1.67,-0.00155
+tenure_ratio,現任經歷比率 (%),0.01526,0.37,-0.00502
+is_election_period,選舉年或其前一年,0.0047,0.11,-0.00082

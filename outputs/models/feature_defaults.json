@@ -1,0 +1,261 @@
+{
+  "global_medians": {
+    "avg_rain_ratio": 1.876,
+    "max_rain_ratio": 7.636,
+    "avg_wind_ratio": 18.5,
+    "max_gust_ratio": 82.857,
+    "is_kmt": 1.0,
+    "mayor_gender_female": 0.0,
+    "mayor_age": 59.9,
+    "tenure_ratio": 50.0,
+    "is_election_period": 0.0,
+    "days_to_election": 788.0,
+    "corp_donation_ratio": 46.18,
+    "is_weekend_or_holiday": 0.0,
+    "neighbor_holiday_flag": 0.0
+  },
+  "by_county": {
+    "南投縣": {
+      "mayor_name": "許淑華",
+      "mayor_party": "中國國民黨",
+      "mayor_gender": "F",
+      "is_kmt": 1.0,
+      "mayor_gender_female": 1.0,
+      "mayor_age": 50.08,
+      "tenure_ratio": 75.0,
+      "corp_donation_ratio": 51.66
+    },
+    "嘉義市": {
+      "mayor_name": "黃敏惠",
+      "mayor_party": "中國國民黨",
+      "mayor_gender": "F",
+      "is_kmt": 1.0,
+      "mayor_gender_female": 1.0,
+      "mayor_age": 66.81,
+      "tenure_ratio": 75.0,
+      "corp_donation_ratio": 38.85
+    },
+    "嘉義縣": {
+      "mayor_name": "翁章梁",
+      "mayor_party": "民主進步黨",
+      "mayor_gender": "M",
+      "is_kmt": 0.0,
+      "mayor_gender_female": 0.0,
+      "mayor_age": 60.46,
+      "tenure_ratio": 75.0,
+      "corp_donation_ratio": 51.3
+    },
+    "基隆市": {
+      "mayor_name": "謝國樑",
+      "mayor_party": "中國國民黨",
+      "mayor_gender": "M",
+      "is_kmt": 1.0,
+      "mayor_gender_female": 0.0,
+      "mayor_age": 50.11,
+      "tenure_ratio": 75.0,
+      "corp_donation_ratio": 58.87
+    },
+    "宜蘭縣": {
+      "mayor_name": "林茂盛",
+      "mayor_party": "無黨籍",
+      "mayor_gender": "M",
+      "is_kmt": 0.0,
+      "mayor_gender_female": 0.0,
+      "mayor_age": 72.8,
+      "tenure_ratio": 75.0,
+      "corp_donation_ratio": 54.11
+    },
+    "屏東縣": {
+      "mayor_name": "周春米",
+      "mayor_party": "民主進步黨",
+      "mayor_gender": "F",
+      "is_kmt": 0.0,
+      "mayor_gender_female": 1.0,
+      "mayor_age": 59.03,
+      "tenure_ratio": 75.0,
+      "corp_donation_ratio": 58.23
+    },
+    "彰化縣": {
+      "mayor_name": "王惠美",
+      "mayor_party": "中國國民黨",
+      "mayor_gender": "F",
+      "is_kmt": 1.0,
+      "mayor_gender_female": 1.0,
+      "mayor_age": 56.97,
+      "tenure_ratio": 75.0,
+      "corp_donation_ratio": 56.41
+    },
+    "新北市": {
+      "mayor_name": "侯友宜",
+      "mayor_party": "中國國民黨",
+      "mayor_gender": "M",
+      "is_kmt": 1.0,
+      "mayor_gender_female": 0.0,
+      "mayor_age": 68.43,
+      "tenure_ratio": 75.0,
+      "corp_donation_ratio": 32.27
+    },
+    "新竹市": {
+      "mayor_name": "邱臣遠",
+      "mayor_party": "台灣民眾黨",
+      "mayor_gender": "M",
+      "is_kmt": 0.0,
+      "mayor_gender_female": 0.0,
+      "mayor_age": 43.92,
+      "tenure_ratio": 32.44,
+      "corp_donation_ratio": 30.3
+    },
+    "新竹縣": {
+      "mayor_name": "楊文科",
+      "mayor_party": "中國國民黨",
+      "mayor_gender": "M",
+      "is_kmt": 1.0,
+      "mayor_gender_female": 0.0,
+      "mayor_age": 74.64,
+      "tenure_ratio": 75.0,
+      "corp_donation_ratio": 78.16
+    },
+    "桃園市": {
+      "mayor_name": "張善政",
+      "mayor_party": "中國國民黨",
+      "mayor_gender": "M",
+      "is_kmt": 1.0,
+      "mayor_gender_female": 0.0,
+      "mayor_age": 71.39,
+      "tenure_ratio": 75.0,
+      "corp_donation_ratio": 53.96
+    },
+    "澎湖縣": {
+      "mayor_name": "陳光復",
+      "mayor_party": "民主進步黨",
+      "mayor_gender": "M",
+      "is_kmt": 0.0,
+      "mayor_gender_female": 0.0,
+      "mayor_age": 70.05,
+      "tenure_ratio": 75.0,
+      "corp_donation_ratio": 42.5
+    },
+    "臺中市": {
+      "mayor_name": "盧秀燕",
+      "mayor_party": "中國國民黨",
+      "mayor_gender": "F",
+      "is_kmt": 1.0,
+      "mayor_gender_female": 1.0,
+      "mayor_age": 64.2,
+      "tenure_ratio": 75.0,
+      "corp_donation_ratio": 41.94
+    },
+    "臺北市": {
+      "mayor_name": "蔣萬安",
+      "mayor_party": "中國國民黨",
+      "mayor_gender": "M",
+      "is_kmt": 1.0,
+      "mayor_gender_female": 0.0,
+      "mayor_age": 46.88,
+      "tenure_ratio": 75.0,
+      "corp_donation_ratio": 42.19
+    },
+    "臺南市": {
+      "mayor_name": "黃偉哲",
+      "mayor_party": "民主進步黨",
+      "mayor_gender": "M",
+      "is_kmt": 0.0,
+      "mayor_gender_female": 0.0,
+      "mayor_age": 62.13,
+      "tenure_ratio": 75.0,
+      "corp_donation_ratio": 47.65
+    },
+    "臺東縣": {
+      "mayor_name": "饒慶鈴",
+      "mayor_party": "中國國民黨",
+      "mayor_gender": "F",
+      "is_kmt": 1.0,
+      "mayor_gender_female": 1.0,
+      "mayor_age": 55.97,
+      "tenure_ratio": 75.0,
+      "corp_donation_ratio": 60.92
+    },
+    "花蓮縣": {
+      "mayor_name": "徐榛蔚",
+      "mayor_party": "中國國民黨",
+      "mayor_gender": "F",
+      "is_kmt": 1.0,
+      "mayor_gender_female": 1.0,
+      "mayor_age": 57.08,
+      "tenure_ratio": 75.0,
+      "corp_donation_ratio": 0.0
+    },
+    "苗栗縣": {
+      "mayor_name": "鍾東錦",
+      "mayor_party": "無黨籍",
+      "mayor_gender": "M",
+      "is_kmt": 0.0,
+      "mayor_gender_female": 0.0,
+      "mayor_age": 62.86,
+      "tenure_ratio": 75.0,
+      "corp_donation_ratio": 59.94
+    },
+    "連江縣": {
+      "mayor_name": "王忠銘",
+      "mayor_party": "中國國民黨",
+      "mayor_gender": "M",
+      "is_kmt": 1.0,
+      "mayor_gender_female": 0.0,
+      "mayor_age": 67.71,
+      "tenure_ratio": 75.0,
+      "corp_donation_ratio": 0.0
+    },
+    "金門縣": {
+      "mayor_name": "陳福海",
+      "mayor_party": "台灣民眾黨",
+      "mayor_gender": "M",
+      "is_kmt": 0.0,
+      "mayor_gender_female": 0.0,
+      "mayor_age": 62.44,
+      "tenure_ratio": 75.0,
+      "corp_donation_ratio": 33.32
+    },
+    "雲林縣": {
+      "mayor_name": "張麗善",
+      "mayor_party": "中國國民黨",
+      "mayor_gender": "F",
+      "is_kmt": 1.0,
+      "mayor_gender_female": 1.0,
+      "mayor_age": 61.86,
+      "tenure_ratio": 75.0,
+      "corp_donation_ratio": 35.89
+    },
+    "高雄市": {
+      "mayor_name": "陳其邁",
+      "mayor_party": "民主進步黨",
+      "mayor_gender": "M",
+      "is_kmt": 0.0,
+      "mayor_gender_female": 0.0,
+      "mayor_age": 60.89,
+      "tenure_ratio": 75.0,
+      "corp_donation_ratio": 59.51
+    }
+  },
+  "feature_labels_zh": {
+    "avg_rain_ratio": "平均降雨量比標準 (%)",
+    "max_rain_ratio": "最大降雨量比標準 (%)",
+    "avg_wind_ratio": "平均風力比標準 (%)",
+    "max_gust_ratio": "最大陣風比標準 (%)",
+    "is_kmt": "國民黨籍首長",
+    "mayor_gender_female": "女性首長",
+    "mayor_age": "首長當下年齡",
+    "tenure_ratio": "現任經歷比率 (%)",
+    "is_election_period": "選舉年或其前一年",
+    "days_to_election": "距下次縣市長選舉天數",
+    "corp_donation_ratio": "企業政治獻金比率 (%)",
+    "prev_casualties": "前次陸警傷亡失蹤數",
+    "prev_agri_loss": "前次陸警農產損失 (千萬元)",
+    "dependency_ratio": "前一年扶養比 (%)",
+    "social_increase_rate": "前一年社會增加率 (‰)",
+    "unemployment_rate": "前一年失業率 (%)",
+    "service_sector_rate": "前一年服務業就業率 (%)",
+    "college_edu_rate": "前一年大專以上教育率 (%)",
+    "is_weekend_or_holiday": "當日是否例假日",
+    "neighbor_holiday_flag": "相鄰縣市連動放假"
+  }
+}

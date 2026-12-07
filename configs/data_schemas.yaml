@@ -1,0 +1,264 @@
+# ==============================================================================
+# 資料表 Schema 與驗證規則 (Data Contract)
+# 確保所有靜態與中繼資料均符合型別、單位、值域規範，杜絕假資料或格式錯置。
+# ==============================================================================
+
+schemas:
+  typhoon_land_warnings:
+    description: "中央氣象署歷年發布陸上颱風警報之日期清單（每列為一個陸警日）"
+    primary_key: [typhoon_id, date]
+    columns:
+      typhoon_id:
+        dtype: string
+        required: true
+        nullable: false
+        pattern: "^\\d{6}$"
+        description: "CWA 颱風編號，格式 YYYYNN（如 202403）"
+      typhoon_name:
+        dtype: string
+        required: true
+        nullable: false
+        description: "颱風中文名稱（如 凱米）"
+      typhoon_name_en:
+        dtype: string
+        required: false
+        nullable: true
+        description: "颱風英文名稱（如 Gaemi）"
+      date:
+        dtype: date
+        required: true
+        nullable: false
+        description: "陸上颱風警報有效日期 (YYYY-MM-DD)"
+      intensity:
+        dtype: string
+        required: false
+        nullable: true
+        allowed_values: [輕度, 中度, 強烈]
+        description: "警報期間近臺最大強度"
+      source:
+        dtype: string
+        required: false
+        nullable: true
+        description: "資料來源註記（如 CWA_TDB）"
+
+  mayors_politics:
+    description: "歷屆縣市首長個人背景、任期與當屆政治獻金企業關聯比率（靜態手動/半自動整理）"
+    primary_key: [county, term_start_date, mayor_name]
+    columns:
+      county:
+        dtype: county
+        required: true
+        nullable: false
+        description: "標準化縣市名稱（須為 22 縣市之一，如 臺南市）"
+      election_year:
+        dtype: int
+        required: true
+        nullable: false
+        min: 2005
+        max: 2030
+        description: "該任期所屬縣市長選舉年份（如 2018、2022）"
+      mayor_name:
+        dtype: string
+        required: true
+        nullable: false
+        description: "縣市首長姓名"
+      mayor_party:
+        dtype: string
+        required: true
+        nullable: false
+        allowed_values: [中國國民黨, 民主進步黨, 台灣民眾黨, 無黨籍, 其他]
+        description: "所屬政黨（用於衍生 is_kmt）"
+      mayor_gender:
+        dtype: string
+        required: true
+        nullable: false
+        allowed_values: [M, F]
+        description: "性別（M=男, F=女）"
+      birth_date:
+        dtype: date
+        required: true
+        nullable: true
+        description: "出生日期 (YYYY-MM-DD)，用於計算決策當下 mayor_age；若代理文官未公開確切生日請留空"
+      term_start_date:
+        dtype: date
+        required: true
+        nullable: false
+        description: "該任期就職日 (YYYY-MM-DD)，通常為選舉年 12-25"
+      term_end_date:
+        dtype: date
+        required: true
+        nullable: false
+        description: "該任期卸任日或法定屆滿日 (YYYY-MM-DD)"
+      term_total_years:
+        dtype: float
+        required: true
+        nullable: false
+        min: 0.5
+        max: 6.0
+        description: "該任期總年數（一般為 4.0，縣市合併或補選依實際年數）"
+      is_acting:
+        dtype: int
+        required: false
+        nullable: false
+        allowed_values: [0, 1]
+        description: "是否為代理首長（1=是, 0=民選正式首長）"
+      corp_donation_income_twd:
+        dtype: float
+        required: false
+        nullable: true
+        min: 0.0
+        description: "當屆選舉營利事業捐贈收入（新台幣元，來源：監察院政治獻金平臺）"
+      total_donation_income_twd:
+        dtype: float
+        required: false
+        nullable: true
+        min: 0.0
+        description: "當屆選舉政治獻金總收入（新台幣元）"
+      corp_donation_ratio:
+        dtype: float
+        required: true
+        nullable: true
+        min: 0.0
+        max: 100.0
+        description: "企業關聯程度：(營利事業捐贈收入 ÷ 總政治獻金收入) × 100；若代理或無專戶填留空(NaN)"
+      data_source_note:
+        dtype: string
+        required: false
+        nullable: true
+        description: "資料查核來源與備註"
+
+  disaster_history:
+    description: "歷次陸上颱風警報於各縣市造成的實際傷亡失蹤與農作物損失（用於對齊「前一次」災害記憶）"
+    primary_key: [typhoon_id, county]
+    columns:
+      typhoon_id:
+        dtype: string
+        required: true
+        nullable: false
+        pattern: "^\\d{6}$"
+        description: "CWA 颱風編號 (YYYYNN)"
+      typhoon_name:
+        dtype: string
+        required: true
+        nullable: false
+        description: "颱風中文名稱"
+      warning_end_date:
+        dtype: date
+        required: true
+        nullable: false
+        description: "該颱風陸警解除日期 (YYYY-MM-DD)，用於排序決定前一次陸警颱風"
+      county:
+        dtype: county
+        required: true
+        nullable: false
+        description: "標準化縣市名稱"
+      casualties_total:
+        dtype: int
+        required: true
+        nullable: false
+        min: 0
+        max: 10000
+        description: "該次颱風在該縣市造成的死亡＋受傷＋失蹤總人數"
+      agri_crop_loss_10m_twd:
+        dtype: float
+        required: true
+        nullable: false
+        min: 0.0
+        max: 5000.0
+        description: "該次颱風在該縣市造成的農作物損失（單位：千萬元；例如 2,500 萬元填 2.5）"
+      data_source_note:
+        dtype: string
+        required: false
+        nullable: true
+        description: "來源註記（NCDR 全球災害事件簿 / 消防署 / 農業部農情統計）"
+
+  county_socioecon:
+    description: "各縣市年度社經控制變項（合併時會將決策年的「前一年」資料 join 進樣本）"
+    primary_key: [year, county]
+    columns:
+      year:
+        dtype: int
+        required: true
+        nullable: false
+        min: 2008
+        max: 2030
+        description: "統計資料所屬西元年份（例如 2024 年颱風樣本將對齊 year=2023）"
+      county:
+        dtype: county
+        required: true
+        nullable: false
+        description: "標準化縣市名稱"
+      dependency_ratio:
+        dtype: float
+        required: true
+        nullable: false
+        min: 10.0
+        max: 100.0
+        description: "扶養比 (%)：[(0-14歲 + 65歲以上) ÷ 15-64歲] × 100"
+      social_increase_rate:
+        dtype: float
+        required: true
+        nullable: false
+        min: -100.0
+        max: 100.0
+        description: "社會增加率 (‰，千分比)：[(遷入 - 遷出) ÷ 年中人口] × 1000"
+      unemployment_rate:
+        dtype: float
+        required: true
+        nullable: false
+        min: 0.0
+        max: 30.0
+        description: "失業率 (%)：(失業人口 ÷ 勞動力人口) × 100"
+      service_sector_rate:
+        dtype: float
+        required: true
+        nullable: false
+        min: 0.0
+        max: 100.0
+        description: "服務業就業率 (%)：(服務業就業人口 ÷ 總就業人口) × 100"
+      college_edu_rate:
+        dtype: float
+        required: true
+        nullable: false
+        min: 0.0
+        max: 100.0
+        description: "大專以上教育率 (%)：(15歲以上大專及以上人數 ÷ 15歲以上民間人口) × 100"
+      data_source_note:
+        dtype: string
+        required: false
+        nullable: true
+        description: "來源註記（行政院主計總處縣市重要統計指標查詢系統）"
+
+  dgpa_holidays:
+    description: "標準化後之縣市日停班停課標籤資料"
+    primary_key: [date, county, typhoon_name]
+    columns:
+      date:
+        dtype: date
+        required: true
+        nullable: false
+      county:
+        dtype: county
+        required: true
+        nullable: false
+      typhoon_name:
+        dtype: string
+        required: true
+        nullable: false
+      is_holiday:
+        dtype: int
+        required: true
+        nullable: false
+        allowed_values: [0, 1]
+        description: "1=全縣市停班停課（含下午/晚上起）；0=正常上班上課、僅停課或僅部分區域停班課"
+      raw_announcement:
+        dtype: string
+        required: false
+        nullable: true
+        description: "人事總處或縣市政府原始公告文字（供人工稽核）"
+      needs_manual_review:
+        dtype: int
+        required: false
+        nullable: false
+        allowed_values: [0, 1]
+        description: "規則解析是否遇到模糊字眼需人工覆核（1=需覆核, 0=明確）"

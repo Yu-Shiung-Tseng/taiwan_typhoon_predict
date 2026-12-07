@@ -1,0 +1,200 @@
+{
+  "n_rows": 1474,
+  "active_features": [
+    "avg_rain_ratio",
+    "max_rain_ratio",
+    "avg_wind_ratio",
+    "max_gust_ratio",
+    "is_kmt",
+    "mayor_gender_female",
+    "mayor_age",
+    "tenure_ratio",
+    "is_election_period",
+    "days_to_election",
+    "corp_donation_ratio",
+    "is_weekend_or_holiday"
+  ],
+  "feature_details": {
+    "avg_rain_ratio": {
+      "status": "active",
+      "reason": "ok",
+      "non_null": 1474,
+      "coverage": 1.0,
+      "n_unique": 1073,
+      "mean": 8.695,
+      "std": 17.5063,
+      "min": 0.0,
+      "max": 199.216
+    },
+    "max_rain_ratio": {
+      "status": "active",
+      "reason": "ok",
+      "non_null": 1474,
+      "coverage": 1.0,
+      "n_unique": 608,
+      "mean": 25.1323,
+      "std": 43.8815,
+      "min": 0.0,
+      "max": 442.727
+    },
+    "avg_wind_ratio": {
+      "status": "active",
+      "reason": "ok",
+      "non_null": 1474,
+      "coverage": 1.0,
+      "n_unique": 1159,
+      "mean": 23.9397,
+      "std": 18.2629,
+      "min": 2.353,
+      "max": 134.741
+    },
+    "max_gust_ratio": {
+      "status": "active",
+      "reason": "ok",
+      "non_null": 1474,
+      "coverage": 1.0,
+      "n_unique": 392,
+      "mean": 88.4153,
+      "std": 41.6786,
+      "min": 19.184,
+      "max": 388.571
+    },
+    "is_kmt": {
+      "status": "active",
+      "reason": "ok",
+      "non_null": 1474,
+      "coverage": 1.0,
+      "n_unique": 2,
+      "mean": 0.6187,
+      "std": 0.4857,
+      "min": 0.0,
+      "max": 1.0
+    },
+    "mayor_gender_female": {
+      "status": "active",
+      "reason": "ok",
+      "non_null": 1474,
+      "coverage": 1.0,
+      "n_unique": 2,
+      "mean": 0.3704,
+      "std": 0.4829,
+      "min": 0.0,
+      "max": 1.0
+    },
+    "mayor_age": {
+      "status": "active",
+      "reason": "ok",
+      "non_null": 1461,
+      "coverage": 0.9912,
+      "n_unique": 669,
+      "mean": 59.2084,
+      "std": 7.8659,
+      "min": 39.5,
+      "max": 74.64
+    },
+    "tenure_ratio": {
+      "status": "active",
+      "reason": "ok",
+      "non_null": 1474,
+      "coverage": 1.0,
+      "n_unique": 49,
+      "mean": 48.3474,
+      "std": 24.2149,
+      "min": 0.0,
+      "max": 100.0
+    },
+    "is_election_period": {
+      "status": "active",
+      "reason": "ok",
+      "non_null": 1474,
+      "coverage": 1.0,
+      "n_unique": 2,
+      "mean": 0.3134,
+      "std": 0.4639,
+      "min": 0.0,
+      "max": 1.0
+    },
+    "days_to_election": {
+      "status": "active",
+      "reason": "ok",
+      "non_null": 1474,
+      "coverage": 1.0,
+      "n_unique": 66,
+      "mean": 815.9104,
+      "std": 348.8561,
+      "min": 83.0,
+      "max": 1228.0
+    },
+    "corp_donation_ratio": {
+      "status": "active",
+      "reason": "ok",
+      "non_null": 1370,
+      "coverage": 0.9294,
+      "n_unique": 44,
+      "mean": 43.7756,
+      "std": 17.7359,
+      "min": 0.0,
+      "max": 78.16
+    },
+    "prev_casualties": {
+      "status": "excluded",
+      "reason": "all_missing_static_data_pending",
+      "non_null": 0,
+      "coverage": 0.0,
+      "n_unique": 0
+    },
+    "prev_agri_loss": {
+      "status": "excluded",
+      "reason": "all_missing_static_data_pending",
+      "non_null": 0,
+      "coverage": 0.0,
+      "n_unique": 0
+    },
+    "dependency_ratio": {
+      "status": "excluded",
+      "reason": "all_missing_static_data_pending",
+      "non_null": 0,
+      "coverage": 0.0,
+      "n_unique": 0
+    },
+    "social_increase_rate": {
+      "status": "excluded",
+      "reason": "all_missing_static_data_pending",
+      "non_null": 0,
+      "coverage": 0.0,
+      "n_unique": 0
+    },
+    "unemployment_rate": {
+      "status": "excluded",
+      "reason": "all_missing_static_data_pending",
+      "non_null": 0,
+      "coverage": 0.0,
+      "n_unique": 0
+    },
+    "service_sector_rate": {
+      "status": "excluded",
+      "reason": "all_missing_static_data_pending",
+      "non_null": 0,
+      "coverage": 0.0,
+      "n_unique": 0
+    },
+    "college_edu_rate": {
+      "status": "excluded",
+      "reason": "all_missing_static_data_pending",
+      "non_null": 0,
+      "coverage": 0.0,
+      "n_unique": 0
+    },
+    "is_weekend_or_holiday": {
+      "status": "active",
+      "reason": "ok",
+      "non_null": 1474,
+      "coverage": 1.0,
+      "n_unique": 2,
+      "mean": 0.194,
+      "std": 0.3955,
+      "min": 0.0,
+      "max": 1.0
+    }
+  }
+}

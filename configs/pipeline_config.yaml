@@ -1,0 +1,104 @@
+# ==============================================================================
+# Typhoon Day-Off Predictor - 管線執行範圍與預設參數設定
+# ==============================================================================
+
+project:
+  name: typhoon-dayoff-predictor
+  version: "0.1.0"
+  primary_key:
+    - date
+    - county
+    - typhoon_name
+
+# 管線預設範圍（支援 mvp / national_5yr / national_8yr / national_15yr 快速切換）
+scope:
+  mode: national_8yr
+  mvp:
+    counties:
+      - 臺南市
+    start_year: 2021
+    end_year: 2025
+  national_5yr:
+    counties: all_22
+    start_year: 2021
+    end_year: 2025
+  national_8yr:
+    counties: all_22
+    start_year: 2018
+    end_year: 2025
+  national_15yr:
+    counties: all_22
+    start_year: 2011
+    end_year: 2025
+
+# 台灣地方公職人員選舉日（縣市長選舉），供計算 days_to_election 與 is_election_period
+election_dates:
+  2010: "2010-11-27"
+  2014: "2014-11-29"
+  2018: "2018-11-24"
+  2022: "2022-11-26"
+  2026: "2026-11-28"
+  2030: "2030-11-30"  # 預估（11月最後週六），供未來推論參考
+
+# 路徑設定（相對於專案根目錄）
+paths:
+  configs_dir: configs
+  templates_dir: data/templates
+  raw_dir: data/raw
+  interim_dir: data/interim
+  processed_dir: data/processed
+  outputs_models_dir: outputs/models
+  outputs_reports_dir: outputs/reports
+  outputs_figures_dir: outputs/figures
+
+# 氣象測站聚合規則
+weather_aggregation:
+  # 納入計算的測站類別（CODiS / CWA 測站代碼前綴）
+  rain_station_types:
+    - surface_manned     # 局屬地面氣象站 (46xxxx)
+    - auto_weather       # 自動氣象站 (C0xxxx)
+    - auto_rain          # 自動雨量站 (C1xxxx)
+  wind_station_types:
+    - surface_manned     # 局屬地面氣象站 (46xxxx)
+    - auto_weather       # 自動氣象站 (C0xxxx)；自動雨量站無風速儀器，不可補 0
+  # 中央氣象署常見缺值／異常標記
+  missing_tokens:
+    - ""
+    - "-"
+    - "/"
+    - "X"
+    - "V"
+    - "..."
+    - "-99"
+    - "-99.0"
+    - "-999"
+    - "-999.0"
+  # 微量降雨 "T" 依氣象實務轉為 0.0 mm（不視為缺值）
+  trace_rain_value_mm: 0.0
+
+# 推論介面（CLI 與未來簡易 Web UI）欄位契約
+inference_interface:
+  required_inputs:
+    - county
+    - forecast_avg_rain_mm
+    - forecast_avg_wind_ms
+    - forecast_max_gust_ms
+  optional_inputs:
+    - date
+    - forecast_max_rain_mm
+    - mayor_party
+    - mayor_gender
+    - mayor_age
+    - tenure_ratio
+    - is_election_period
+    - days_to_election
+    - corp_donation_ratio
+    - prev_casualties
+    - prev_agri_loss
+    - dependency_ratio
+    - social_increase_rate
+    - unemployment_rate
+    - service_sector_rate
+    - college_edu_rate
+    - is_weekend_or_holiday
+    - neighbor_holiday_flag

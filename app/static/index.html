@@ -1,0 +1,1930 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>台灣各縣市颱風假決策分析與預測系統</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&family=Noto+Sans+TC:wght@400;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --ink: #111820;
+      --ink-hover: #24303d;
+      --accent: #c83226;
+      --canvas: #ffffff;
+      --track: #f2f4f6;
+      --rule: #d8dde3;
+      --rule-strong: #8e98a4;
+      --ink-2: #454f59;
+      --ink-muted: #596470;
+
+      --font-sans: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      border-radius: 0px;
+    }
+
+    ::selection {
+      background: var(--ink);
+      color: var(--canvas);
+    }
+
+    html {
+      scroll-behavior: smooth;
+      text-underline-offset: 4px;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: 0.9375rem;
+      font-weight: 400;
+      line-height: 1.65;
+      color: var(--ink);
+      background: var(--canvas);
+      caret-color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--ink);
+      outline-offset: 2px;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Open Editorial Masthead */
+    .masthead {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--canvas);
+      border-bottom: 2px solid var(--ink);
+    }
+
+    .masthead-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 18px 32px;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: baseline;
+      gap: 16px;
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .brand-scope {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+
+    .nav-tabs {
+      display: flex;
+      align-items: baseline;
+      gap: 28px;
+      flex-shrink: 0;
+    }
+
+    .nav-tab {
+      border: 0;
+      border-bottom: 2px solid transparent;
+      background: transparent;
+      color: var(--ink-muted);
+      font-family: inherit;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      padding: 4px 0 6px;
+      cursor: pointer;
+      transition: color 0.15s ease, border-color 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .nav-tab:hover {
+      color: var(--ink);
+    }
+
+    .nav-tab.active {
+      color: var(--ink);
+      font-weight: 700;
+      border-bottom-color: var(--accent);
+    }
+
+    /* Main Editorial Canvas */
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 40px 32px 72px;
+    }
+
+    .panel {
+      display: none;
+    }
+
+    .panel.active {
+      display: block;
+    }
+
+    /* Page Lead (Asymmetric Left-Weighted Headline, Deliberate Negative Space) */
+    .page-lead {
+      padding-bottom: 28px;
+      margin-bottom: 40px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .page-title {
+      margin: 0 0 10px;
+      font-size: 2rem;
+      font-weight: 700;
+      line-height: 1.25;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+      max-width: 24ch;
+    }
+
+    .page-desc {
+      margin: 0;
+      font-size: 0.9375rem;
+      color: var(--ink-2);
+      max-width: 58ch;
+    }
+
+    /* TAB 1: Asymmetric 360px / 1fr Open Editorial Workspace */
+    .forecast-grid {
+      display: grid;
+      grid-template-columns: minmax(300px, 360px) 1fr;
+      gap: 56px;
+      align-items: start;
+    }
+
+    .input-col {
+      min-width: 0;
+    }
+
+    .output-col {
+      min-width: 0;
+      padding-left: 56px;
+      border-left: 1px solid var(--rule);
+      scroll-margin-top: 76px;
+    }
+
+    .col-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 12px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--ink);
+    }
+
+    .section-h2 {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 700;
+      line-height: 1.35;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+    }
+
+    /* Inline Underlined Scenario Triggers (Zero Pill Buttons) */
+    .preset-bar {
+      display: flex;
+      align-items: baseline;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .preset-trigger {
+      border: 0;
+      border-bottom: 2px solid transparent;
+      background: transparent;
+      color: var(--ink-muted);
+      font-family: inherit;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      padding: 4px 0;
+      min-height: 32px;
+      cursor: pointer;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .preset-trigger:hover {
+      color: var(--ink);
+    }
+
+    .preset-trigger.active {
+      color: var(--ink);
+      font-weight: 700;
+      border-bottom-color: var(--accent);
+    }
+
+    /* Open Underline Inputs (Zero Rounded Rectangles) */
+    .field {
+      margin-bottom: 22px;
+    }
+
+    .field-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    .field label {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+
+    .req {
+      color: var(--accent);
+      margin-left: 2px;
+    }
+
+    .live-ratio {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      display: none;
+    }
+
+    .live-ratio.show {
+      display: inline;
+    }
+
+    .live-ratio.over {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    input, select {
+      width: 100%;
+      min-height: 44px;
+      font-family: var(--font-sans);
+      font-size: 0.9375rem;
+      padding: 10px 0;
+      border: 0;
+      border-bottom: 1px solid var(--rule-strong);
+      background: transparent;
+      color: var(--ink);
+      transition: border-color 0.15s ease;
+    }
+
+    input[type="number"], input[type="date"] {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    input::placeholder {
+      font-family: var(--font-sans);
+      color: var(--ink-muted);
+      opacity: 1;
+      font-size: 0.8125rem;
+    }
+
+    input:hover, select:hover {
+      border-bottom-color: var(--ink);
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-bottom: 2px solid var(--ink);
+      padding-bottom: 9px;
+    }
+
+    .county-meta {
+      margin: -12px 0 26px;
+      padding: 10px 0 12px;
+      border-bottom: 1px solid var(--rule);
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--ink-2);
+      display: grid;
+      gap: 4px;
+    }
+
+    .county-meta strong {
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    /* Hairline Optional Disclosure */
+    details.opt-section {
+      margin: 26px 0 28px;
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    details.opt-section summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 14px 0;
+      min-height: 44px;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--ink-2);
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      user-select: none;
+    }
+
+    details.opt-section summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.opt-section summary:hover {
+      color: var(--ink);
+    }
+
+    .toggle-sign {
+      font-family: var(--font-mono);
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1;
+    }
+
+    details.opt-section[open] .toggle-sign::before {
+      content: "−";
+    }
+
+    details.opt-section:not([open]) .toggle-sign::before {
+      content: "+";
+    }
+
+    .override-note {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-left: 8px;
+      display: none;
+    }
+
+    .override-note.show {
+      display: inline;
+    }
+
+    .opt-body {
+      padding: 4px 0 18px;
+    }
+
+    .opt-hint {
+      margin: 0 0 18px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    /* Asymmetric Action Bar */
+    .err-line {
+      display: none;
+      margin: 0 0 16px;
+      padding: 8px 0;
+      border-top: 1px solid var(--accent);
+      border-bottom: 1px solid var(--accent);
+      color: var(--accent);
+      font-size: 0.8125rem;
+      font-weight: 600;
+    }
+
+    .action-bar {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .btn-primary {
+      flex: 1;
+      min-height: 48px;
+      border: 1px solid var(--ink);
+      background: var(--ink);
+      color: var(--canvas);
+      font-family: inherit;
+      font-size: 0.9375rem;
+      font-weight: 700;
+      padding: 13px 24px;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--ink-hover);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.55;
+      cursor: wait;
+    }
+
+    .btn-text {
+      border: 0;
+      border-bottom: 1px solid var(--ink);
+      background: transparent;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      padding: 6px 0;
+      min-height: 36px;
+      cursor: pointer;
+      transition: color 0.15s ease, border-color 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn-text:hover {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+
+    .btn-text.copied {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+
+    /* Empty State (Pure Typographic Editorial Index, Zero Icons/Cards) */
+    .empty-stage {
+      padding-top: 4px;
+    }
+
+    .empty-heading {
+      margin: 0 0 10px;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .empty-copy {
+      margin: 0 0 28px;
+      font-size: 0.9375rem;
+      color: var(--ink-2);
+      max-width: 48ch;
+    }
+
+    .empty-index {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      border-top: 1px solid var(--ink);
+    }
+
+    .empty-index li {
+      padding: 16px 0;
+      border-bottom: 1px solid var(--rule);
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      gap: 20px;
+      align-items: baseline;
+    }
+
+    .empty-term {
+      font-size: 0.8125rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .empty-detail {
+      font-size: 0.8125rem;
+      color: var(--ink-2);
+    }
+
+    /* Result Stage: Open High-Tension Editorial Verdict */
+    .verdict-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--ink);
+      margin-bottom: 24px;
+    }
+
+    .verdict-loc {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .verdict-hero {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 16px 32px;
+      align-items: end;
+      margin-bottom: 20px;
+    }
+
+    .prob-figure {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 4.5rem;
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -0.04em;
+      color: var(--ink);
+    }
+
+    .verdict-hero.high .prob-figure {
+      color: var(--accent);
+    }
+
+    .verdict-hero.low .prob-figure {
+      color: var(--ink-2);
+    }
+
+    .verdict-summary {
+      padding-bottom: 6px;
+    }
+
+    .verdict-call {
+      font-size: 1.25rem;
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--ink);
+    }
+
+    .verdict-hero.high .verdict-call {
+      color: var(--accent);
+    }
+
+    .verdict-hero.low .verdict-call {
+      color: var(--ink-2);
+    }
+
+    .verdict-ref {
+      margin-top: 4px;
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .prob-bar-track {
+      height: 5px;
+      background: var(--track);
+      margin-bottom: 36px;
+    }
+
+    .prob-bar-fill {
+      height: 100%;
+      background: var(--ink);
+      transition: width 0.25s var(--ease-out);
+    }
+
+    .prob-bar-fill.high {
+      background: var(--accent);
+    }
+
+    .prob-bar-fill.low {
+      background: var(--rule-strong);
+    }
+
+    /* Editorial Sub-sections on Result Stage */
+    .result-block {
+      padding-top: 24px;
+      margin-top: 32px;
+      border-top: 1px solid var(--rule);
+    }
+
+    .result-block.lead-rule {
+      margin-top: 0;
+      border-top-color: var(--ink);
+    }
+
+    .sub-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .sub-h3 {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .legal-callout {
+      font-size: 0.8125rem;
+      font-weight: 700;
+      color: var(--ink-2);
+    }
+
+    .legal-callout.met {
+      color: var(--accent);
+    }
+
+    /* Signature Functional Data Viz: Statutory Threshold Ruler */
+    .ruler-scale {
+      position: relative;
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      margin-bottom: 12px;
+    }
+
+    .ruler-scale-datum {
+      position: absolute;
+      left: 66.67%;
+      transform: translateX(-50%);
+      font-family: var(--font-sans);
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    .ruler-list {
+      display: grid;
+      gap: 16px;
+    }
+
+    .ruler-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 6px;
+    }
+
+    .ruler-name {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .ruler-raw {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      margin-left: 8px;
+    }
+
+    .ruler-pct {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 0.8125rem;
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .ruler-pct.over {
+      color: var(--accent);
+    }
+
+    .ruler-track {
+      position: relative;
+      height: 6px;
+      background: var(--track);
+    }
+
+    .ruler-fill {
+      height: 100%;
+      background: var(--ink);
+      transition: width 0.25s var(--ease-out);
+    }
+
+    .ruler-fill.over {
+      background: var(--accent);
+    }
+
+    .ruler-datum {
+      position: absolute;
+      top: -4px;
+      bottom: -4px;
+      left: 66.67%;
+      width: 2px;
+      background: var(--ink);
+    }
+
+    /* Factor Bars (Strictly 2 Functional Colors: Accent Push vs Ink Pull) */
+    .factor-list {
+      display: grid;
+      gap: 16px;
+    }
+
+    .factor-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 6px;
+    }
+
+    .factor-label {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .factor-num {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      margin-left: 8px;
+    }
+
+    .factor-dir {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 0.8125rem;
+      font-weight: 700;
+      white-space: nowrap;
+      color: var(--ink);
+    }
+
+    .factor-dir.pos {
+      color: var(--accent);
+    }
+
+    .bar-track {
+      height: 5px;
+      background: var(--track);
+    }
+
+    .bar-fill {
+      height: 100%;
+      background: var(--ink);
+    }
+
+    .bar-fill.pos {
+      background: var(--accent);
+    }
+
+    .bar-fill.muted {
+      background: var(--rule-strong);
+    }
+
+    /* Provenance & Tables */
+    details.inline-disclosure {
+      margin-top: 28px;
+      padding-top: 16px;
+      border-top: 1px solid var(--rule);
+    }
+
+    details.inline-disclosure summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--ink-2);
+      padding: 6px 0;
+      user-select: none;
+    }
+
+    details.inline-disclosure summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.inline-disclosure summary:hover {
+      color: var(--ink);
+    }
+
+    details.inline-disclosure[open] .toggle-sign::before {
+      content: "−";
+    }
+
+    details.inline-disclosure:not([open]) .toggle-sign::before {
+      content: "+";
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 12px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.8125rem;
+    }
+
+    thead tr {
+      border-top: 2px solid var(--ink);
+      border-bottom: 1px solid var(--ink);
+    }
+
+    th, td {
+      padding: 11px 8px;
+      border-bottom: 1px solid var(--rule);
+      text-align: left;
+    }
+
+    tbody tr:hover {
+      background: var(--track);
+    }
+
+    th {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+
+    td.num, th.num {
+      text-align: right;
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .src-text {
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+    }
+
+    .dir-up {
+      color: var(--accent);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .dir-down {
+      color: var(--ink);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .dir-ns {
+      color: var(--ink-muted);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .footnote {
+      margin: 28px 0 0;
+      padding-top: 14px;
+      border-top: 1px solid var(--rule);
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    /* TAB 2: Independent Magazine Data-Essay Composition (Rule 05) */
+    .report-hero {
+      display: grid;
+      grid-template-columns: 5fr 7fr;
+      gap: 48px;
+      align-items: end;
+      padding-bottom: 36px;
+      border-bottom: 2px solid var(--ink);
+    }
+
+    .report-kpi-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 28px;
+      align-items: end;
+      padding-left: 36px;
+      border-left: 1px solid var(--rule);
+    }
+
+    .kpi-featured-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      margin-bottom: 4px;
+    }
+
+    .kpi-featured-val {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 2.75rem;
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+    }
+
+    .kpi-featured-sub {
+      margin-top: 6px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--ink-2);
+    }
+
+    .kpi-sub-ledger {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px 20px;
+      border-top: 1px solid var(--rule);
+      padding-top: 14px;
+    }
+
+    .kpi-mini-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .kpi-mini-val {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .essay-band {
+      display: grid;
+      grid-template-columns: 4fr 8fr;
+      gap: 56px;
+      padding: 44px 0;
+      border-bottom: 1px solid var(--rule);
+      align-items: start;
+    }
+
+    .essay-aside-copy {
+      margin: 12px 0 0;
+      font-size: 0.8125rem;
+      color: var(--ink-2);
+      max-width: 34ch;
+    }
+
+    .legend-inline {
+      margin-top: 20px;
+      padding-top: 14px;
+      border-top: 1px solid var(--rule);
+      display: grid;
+      gap: 6px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--ink-2);
+    }
+
+    .legend-accent {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .legend-ink {
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    .regime-list {
+      margin-top: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 6px;
+    }
+
+    .regime-btn {
+      border: 0;
+      border-bottom: 2px solid transparent;
+      background: transparent;
+      color: var(--ink-muted);
+      font-family: inherit;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      padding: 5px 0;
+      cursor: pointer;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .regime-btn:hover {
+      color: var(--ink);
+    }
+
+    .regime-btn.active {
+      color: var(--ink);
+      font-weight: 700;
+      border-bottom-color: var(--accent);
+    }
+
+    .appendix-band {
+      padding-top: 28px;
+    }
+
+    .fig-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 28px;
+      margin-top: 20px;
+    }
+
+    .fig-item {
+      margin: 0;
+    }
+
+    .fig-item.wide {
+      grid-column: 1 / -1;
+    }
+
+    .fig-item img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border: 1px solid var(--rule);
+      background: var(--canvas);
+    }
+
+    .fig-item figcaption {
+      margin-top: 8px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 900px) {
+      .brand-scope {
+        display: none;
+      }
+
+      .forecast-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+
+      .output-col {
+        padding-left: 0;
+        padding-top: 32px;
+        border-left: 0;
+        border-top: 2px solid var(--ink);
+      }
+
+      .report-hero {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+
+      .report-kpi-grid {
+        padding-left: 0;
+        padding-top: 24px;
+        border-left: 0;
+        border-top: 1px solid var(--rule);
+      }
+
+      .essay-band {
+        grid-template-columns: 1fr;
+        gap: 24px;
+        padding: 32px 0;
+      }
+
+      .regime-list {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 16px;
+      }
+
+      .fig-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .masthead-inner {
+        padding: 14px 16px;
+        gap: 12px;
+      }
+
+      .brand-title {
+        font-size: 0.9375rem;
+      }
+
+      .nav-tabs {
+        gap: 18px;
+      }
+
+      .nav-tab {
+        font-size: 0.8125rem;
+      }
+
+      main {
+        padding: 24px 16px 56px;
+      }
+
+      .page-lead {
+        padding-bottom: 20px;
+        margin-bottom: 28px;
+      }
+
+      .page-title {
+        font-size: 1.5rem;
+      }
+
+      .field-pair {
+        grid-template-columns: 1fr;
+        gap: 0;
+      }
+
+      .verdict-hero {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+
+      .prob-figure {
+        font-size: 3.25rem;
+      }
+
+      .empty-index li {
+        grid-template-columns: 1fr;
+        gap: 4px;
+      }
+
+      .report-kpi-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <div class="brand-group">
+        <span class="brand-title">台灣颱風假機率試算</span>
+        <span class="brand-scope" id="topScopeText">22 縣市 · 2018–2025 實測</span>
+      </div>
+
+      <nav class="nav-tabs" role="tablist" aria-label="功能分頁">
+        <button type="button" class="nav-tab active" role="tab" aria-selected="true" data-tab="predictPanel">機率試算</button>
+        <button type="button" class="nav-tab" role="tab" aria-selected="false" data-tab="weightsPanel">影響權重</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- TAB 1: PREDICT (Asymmetric 360px / 1fr Open Editorial Workspace) -->
+    <section id="predictPanel" class="panel active" role="tabpanel">
+      <div class="page-lead">
+        <h1 class="page-title">輸入預報風雨，即時試算停班停課機率</h1>
+        <p class="page-desc">依各縣市法定風雨基準與 2018–2025 年真實陸警資料建模；僅需填寫縣市與 3 項預報數值，首長與政黨參數留空自動帶入現任公開資料。</p>
+      </div>
+
+      <div class="forecast-grid">
+        <!-- Left: Control Ledger -->
+        <div class="input-col">
+          <div class="col-header">
+            <h2 class="section-h2">預報條件</h2>
+            <div class="preset-bar" aria-label="快速套用風雨情境">
+              <button type="button" class="preset-trigger" data-preset="mild">小風小雨</button>
+              <button type="button" class="preset-trigger" data-preset="borderline">接近門檻</button>
+              <button type="button" class="preset-trigger" data-preset="strong">強風豪雨</button>
+            </div>
+          </div>
+
+          <form id="predictForm" novalidate>
+            <div class="field">
+              <label for="county"><span>縣市 <span class="req" aria-hidden="true">*</span></span></label>
+              <select id="county" required></select>
+            </div>
+            <div class="county-meta" id="countyCaption">正在載入 22 縣市法定門檻與預設首長資料...</div>
+
+            <div class="field">
+              <label for="avgRain">
+                <span>24 小時預報平均雨量 (mm) <span class="req" aria-hidden="true">*</span></span>
+                <span class="live-ratio" id="rainBadge"></span>
+              </label>
+              <input id="avgRain" type="number" inputmode="decimal" step="0.1" min="0" max="3000" required placeholder="例如 180（對照縣市雨量門檻）" />
+            </div>
+
+            <div class="field-pair">
+              <div class="field">
+                <label for="avgWind">
+                  <span>平均風速 (m/s) <span class="req" aria-hidden="true">*</span></span>
+                  <span class="live-ratio" id="windBadge"></span>
+                </label>
+                <input id="avgWind" type="number" inputmode="decimal" step="0.1" min="0" max="100" required placeholder="7 級風 = 13.9" />
+              </div>
+
+              <div class="field">
+                <label for="maxGust">
+                  <span>最大陣風 (m/s) <span class="req" aria-hidden="true">*</span></span>
+                  <span class="live-ratio" id="gustBadge"></span>
+                </label>
+                <input id="maxGust" type="number" inputmode="decimal" step="0.1" min="0" max="120" required placeholder="10 級風 = 24.5" />
+              </div>
+            </div>
+
+            <details class="opt-section" id="optDrawer">
+              <summary>
+                <span>
+                  進階選填（首長政黨、性別、日期與獻金）
+                  <span class="override-note" id="overridePill"></span>
+                </span>
+                <span class="toggle-sign" aria-hidden="true"></span>
+              </summary>
+              <div class="opt-body">
+                <p class="opt-hint">留空將自動套用該縣市現任首長、監察院政治獻金與當日辦公日曆預設值。</p>
+                <div class="field-pair">
+                  <div class="field">
+                    <label for="targetDate">預測日期</label>
+                    <input id="targetDate" type="date" />
+                  </div>
+                  <div class="field">
+                    <label for="maxRain">預報最大雨量 (mm)</label>
+                    <input id="maxRain" type="number" inputmode="decimal" step="0.1" min="0" max="3500" placeholder="留空自動估算" />
+                  </div>
+                  <div class="field">
+                    <label for="mayorParty">首長政黨</label>
+                    <select id="mayorParty">
+                      <option value="">自動套用現任</option>
+                      <option value="中國國民黨">中國國民黨</option>
+                      <option value="民主進步黨">民主進步黨</option>
+                      <option value="台灣民眾黨">台灣民眾黨</option>
+                      <option value="無黨籍">無黨籍</option>
+                      <option value="其他">其他</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="mayorGender">首長性別</label>
+                    <select id="mayorGender">
+                      <option value="">自動套用現任</option>
+                      <option value="M">男</option>
+                      <option value="F">女</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="mayorAge">首長年齡</label>
+                    <input id="mayorAge" type="number" inputmode="decimal" step="0.1" min="25" max="100" placeholder="自動套用" />
+                  </div>
+                  <div class="field">
+                    <label for="corpDonation">企業政治獻金 (%)</label>
+                    <input id="corpDonation" type="number" inputmode="decimal" step="0.1" min="0" max="100" placeholder="監察院預設" />
+                  </div>
+                  <div class="field">
+                    <label for="tenureRatio">任期經歷 (%)</label>
+                    <input id="tenureRatio" type="number" inputmode="numeric" step="1" min="0" max="100" placeholder="0–100" />
+                  </div>
+                  <div class="field">
+                    <label for="weekend">是否例假日</label>
+                    <select id="weekend">
+                      <option value="">依日期自動判斷</option>
+                      <option value="0">平日</option>
+                      <option value="1">例假日</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+            </details>
+
+            <div class="err-line" id="errBox" role="alert"></div>
+
+            <div class="action-bar">
+              <button type="submit" class="btn-primary" id="submitBtn">預測放假機率</button>
+              <button type="button" class="btn-text" id="clearOptBtn">重設欄位</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Right: Open Editorial Verdict Stage -->
+        <div class="output-col" id="outputPane">
+          <div id="emptyState" class="empty-stage">
+            <h2 class="empty-heading">試算結果將顯示於此</h2>
+            <p class="empty-copy">於左側填入風雨預報，或直接點選「小風小雨／接近門檻／強風豪雨」快速範例，系統會即時拆解三項核心判讀：</p>
+            <ul class="empty-index">
+              <li>
+                <span class="empty-term">停班停課機率</span>
+                <span class="empty-detail">輸出 XGBoost 預測機率與統計基準模型對照，並提供一鍵複製摘要。</span>
+              </li>
+              <li>
+                <span class="empty-term">法定門檻對照尺</span>
+                <span class="empty-detail">以 100% 法定標準為垂直基準線，直接標出雨量、均風與陣風是否達標。</span>
+              </li>
+              <li>
+                <span class="empty-term">前三大影響因子</span>
+                <span class="empty-detail">以 TreeSHAP 拆解本次機率主要受氣象條件或首長政治因素拉抬／抑低。</span>
+              </li>
+            </ul>
+          </div>
+
+          <div id="resultView" style="display:none;" aria-live="polite">
+            <div class="verdict-head">
+              <span class="verdict-loc" id="resLocation">臺南市</span>
+              <button type="button" class="btn-text" id="copySummaryBtn">複製試算摘要</button>
+            </div>
+
+            <div class="verdict-hero" id="probHero">
+              <div class="prob-figure" id="probNum">--%</div>
+              <div class="verdict-summary">
+                <div class="verdict-call" id="verdictText"></div>
+                <div class="verdict-ref" id="logitRef"></div>
+              </div>
+            </div>
+
+            <div class="prob-bar-track" aria-hidden="true">
+              <div class="prob-bar-fill" id="probBar" style="width:0%;"></div>
+            </div>
+
+            <!-- Signature Component: Statutory Threshold Ruler -->
+            <div class="result-block lead-rule">
+              <div class="sub-row">
+                <h3 class="sub-h3">法定門檻對照尺</h3>
+                <span class="legal-callout" id="legalStatusTag"></span>
+              </div>
+              <div class="ruler-scale" aria-hidden="true">
+                <span>0%</span>
+                <span class="ruler-scale-datum">100% 法定門檻</span>
+                <span>150%+</span>
+              </div>
+              <div class="ruler-list" id="thresholdRuler"></div>
+            </div>
+
+            <!-- Top 3 Drivers -->
+            <div class="result-block">
+              <div class="sub-row">
+                <h3 class="sub-h3">前三大關鍵影響因子</h3>
+              </div>
+              <div class="factor-list" id="top3List"></div>
+            </div>
+
+            <!-- Parameter Provenance -->
+            <details class="inline-disclosure">
+              <summary>
+                <span>查看本次代入的全部參數與資料來源</span>
+                <span class="toggle-sign" aria-hidden="true"></span>
+              </summary>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>參數</th>
+                      <th class="num">數值</th>
+                      <th class="num">SHAP 影響</th>
+                      <th>來源</th>
+                    </tr>
+                  </thead>
+                  <tbody id="detailRows"></tbody>
+                </table>
+              </div>
+            </details>
+
+            <p class="footnote">推估依據 2018–2025 年全台 22 縣市氣象站實測與停班課公告訓練，實際是否停班停課以行政院人事行政總處公告為準。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: WEIGHTS & INSIGHTS (Independent Magazine Data-Essay Layout) -->
+    <section id="weightsPanel" class="panel" role="tabpanel">
+      <div class="report-hero">
+        <div>
+          <h1 class="page-title">氣象標準之外，哪些因素真正影響放假決策？</h1>
+          <p class="page-desc">整合 2018–2025 年 23 個陸上颱風警報、全台 22 縣市多測站實測與中選會／監察院公開資料，比較氣象與首長政治變項的實際權重。</p>
+        </div>
+        <div class="report-kpi-grid" id="summaryStrip"></div>
+      </div>
+
+      <!-- Asymmetric Band A: SHAP Global Weights -->
+      <div class="essay-band">
+        <div>
+          <h2 class="section-h2">決策權重排行（XGBoost SHAP）</h2>
+          <p class="essay-aside-copy">依所有真實陸警樣本計算平均絕對 SHAP 值占比，數值愈高代表該特徵在整體決策中的影響力愈大。</p>
+          <div class="legend-inline">
+            <span><span class="legend-ink">深墨黑</span> — 氣象專業與環境因素</span>
+            <span><span class="legend-accent">警戒朱紅</span> — 首長背景與選舉因素</span>
+          </div>
+        </div>
+        <div class="factor-list" id="globalWeightsList"></div>
+      </div>
+
+      <!-- Asymmetric Band B: Logistic Regression Statistical Test -->
+      <div class="essay-band">
+        <div>
+          <h2 class="section-h2">統計顯著性檢定（勝算比 Exp(B)）</h2>
+          <p class="essay-aside-copy">Exp(B) &gt; 1 代表提高放假勝算、&lt; 1 代表抑低放假勝算；可切換「未達標／已達標」檢視邊緣情境下的決策分流效應。</p>
+          <div class="regime-list" id="modelSwitch" role="group" aria-label="切換統計迴歸情境">
+            <button type="button" class="regime-btn active" data-model="model_full_available">全體樣本模型</button>
+            <button type="button" class="regime-btn" data-model="model1_weather_only">純氣象基準模型</button>
+            <button type="button" class="regime-btn" data-model="model6_below_legal_std">未達法定門檻（邊緣情境）</button>
+            <button type="button" class="regime-btn" data-model="model7_meets_legal_std">已達法定門檻</button>
+          </div>
+        </div>
+        <div class="table-wrap" style="margin-top:0;">
+          <table>
+            <thead>
+              <tr>
+                <th>參數</th>
+                <th class="num">Exp(B)</th>
+                <th class="num">p-value</th>
+                <th>統計方向</th>
+              </tr>
+            </thead>
+            <tbody id="logitRows"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Collapsible Visual Appendix -->
+      <div class="appendix-band">
+        <details class="inline-disclosure" id="chartsDisclosure" style="margin-top:0;padding-top:0;border-top:0;">
+          <summary>
+            <span>展開訓練視覺化圖表（SHAP 排行、方向分布與風雨機率曲線）</span>
+            <span class="toggle-sign" aria-hidden="true"></span>
+          </summary>
+          <div class="fig-grid" id="figGrid"></div>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const state = {
+      counties: {},
+      insights: null,
+      lastResult: null,
+      lastInputs: null,
+    };
+    const $ = (id) => document.getElementById(id);
+
+    const WX_SET = new Set(["avg_rain_ratio", "max_rain_ratio", "avg_wind_ratio", "max_gust_ratio"]);
+    const CAL_SET = new Set(["is_weekend_or_holiday"]);
+    const OPT_IDS = ["maxRain", "mayorParty", "mayorGender", "mayorAge", "corpDonation", "tenureRatio", "weekend"];
+
+    // Tab switching
+    document.querySelectorAll(".nav-tab").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".nav-tab").forEach((b) => {
+          b.classList.remove("active");
+          b.setAttribute("aria-selected", "false");
+        });
+        document.querySelectorAll(".panel").forEach((p) => p.classList.remove("active"));
+        btn.classList.add("active");
+        btn.setAttribute("aria-selected", "true");
+        $(btn.dataset.tab).classList.add("active");
+        window.scrollTo({ top: 0, behavior: "instant" });
+      });
+    });
+
+    function updateCountyCaption() {
+      const c = state.counties[$("county").value];
+      if (!c) return;
+      const d = c.defaults || {};
+      const mayorLine = d.mayor_name
+        ? `<span>現任預設：<strong>${d.mayor_name}</strong>（${d.mayor_party || ""}）</span>`
+        : "";
+      $("countyCaption").innerHTML = `
+        <span>法定門檻：雨量 <strong class="mono">${c.effective_rain_threshold_mm}mm</strong> · 均風 <strong class="mono">${c.avg_wind_threshold_ms}m/s</strong> · 陣風 <strong class="mono">${c.max_gust_threshold_ms}m/s</strong></span>
+        ${mayorLine}
+      `;
+      updateLiveBadges();
+    }
+
+    function updateLiveBadges() {
+      const c = state.counties[$("county").value];
+      if (!c) return;
+      const paint = (inputId, badgeId, std) => {
+        const raw = $(inputId).value.trim();
+        const el = $(badgeId);
+        if (raw === "" || Number.isNaN(Number(raw))) {
+          el.classList.remove("show", "over");
+          return;
+        }
+        const pct = (Number(raw) / std) * 100;
+        el.textContent = pct >= 100 ? `${pct.toFixed(0)}% 達標` : `${pct.toFixed(0)}% 標準`;
+        el.classList.add("show");
+        el.classList.toggle("over", pct >= 100);
+      };
+      paint("avgRain", "rainBadge", c.effective_rain_threshold_mm);
+      paint("avgWind", "windBadge", c.avg_wind_threshold_ms);
+      paint("maxGust", "gustBadge", c.max_gust_threshold_ms);
+    }
+
+    function updateOverrideCount() {
+      const cnt = OPT_IDS.filter((id) => $(id).value.trim() !== "").length;
+      const pill = $("overridePill");
+      if (cnt > 0) {
+        pill.textContent = `已自訂 ${cnt} 項`;
+        pill.classList.add("show");
+      } else {
+        pill.classList.remove("show");
+      }
+    }
+
+    function clearPresetHighlight() {
+      document.querySelectorAll(".preset-trigger").forEach((b) => b.classList.remove("active"));
+    }
+
+    ["avgRain", "avgWind", "maxGust"].forEach((id) => {
+      $(id).addEventListener("input", () => {
+        clearPresetHighlight();
+        updateLiveBadges();
+      });
+    });
+    OPT_IDS.forEach((id) => $(id).addEventListener("change", updateOverrideCount));
+    $("county").addEventListener("change", updateCountyCaption);
+
+    // Quick scenarios
+    const PRESETS = {
+      mild: { avgRain: 35, avgWind: 5.5, maxGust: 15.0 },
+      borderline: { avgRain: 175, avgWind: 11.2, maxGust: 23.0 },
+      strong: { avgRain: 320, avgWind: 15.5, maxGust: 34.0 },
+    };
+
+    document.querySelectorAll(".preset-trigger").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        clearPresetHighlight();
+        btn.classList.add("active");
+        const p = PRESETS[btn.dataset.preset];
+        $("avgRain").value = p.avgRain;
+        $("avgWind").value = p.avgWind;
+        $("maxGust").value = p.maxGust;
+        updateLiveBadges();
+        $("predictForm").requestSubmit();
+      });
+    });
+
+    $("clearOptBtn").addEventListener("click", () => {
+      clearPresetHighlight();
+      ["avgRain", "avgWind", "maxGust", ...OPT_IDS].forEach((id) => {
+        $(id).value = "";
+      });
+      $("targetDate").value = new Date().toISOString().slice(0, 10);
+      updateLiveBadges();
+      updateOverrideCount();
+      state.lastResult = null;
+      state.lastInputs = null;
+      $("emptyState").style.display = "block";
+      $("resultView").style.display = "none";
+      $("errBox").style.display = "none";
+    });
+
+    const numOrNull = (id) => ($(id).value.trim() === "" ? null : Number($(id).value.trim()));
+    const strOrNull = (id) => ($(id).value.trim() === "" ? null : $(id).value.trim());
+
+    function renderThresholdRuler(res, inputs) {
+      const s = res.statutory_summary;
+      const statusTag = $("legalStatusTag");
+      statusTag.textContent = s.meets_any_legal_std ? "已達法定停班課標準" : "未達法定門檻（邊緣情境）";
+      statusTag.className = `legal-callout ${s.meets_any_legal_std ? "met" : ""}`;
+
+      const items = [
+        {
+          name: "24 小時平均雨量",
+          raw: `${inputs.forecast_avg_rain_mm} / ${s.effective_rain_threshold_mm} mm`,
+          pct: Number(s.avg_rain_ratio_pct),
+        },
+        {
+          name: "平均風速",
+          raw: `${inputs.forecast_avg_wind_ms} / 13.9 m/s`,
+          pct: Number(s.avg_wind_ratio_pct),
+        },
+        {
+          name: "最大陣風",
+          raw: `${inputs.forecast_max_gust_ms} / 24.5 m/s`,
+          pct: Number(s.max_gust_ratio_pct),
+        },
+      ];
+
+      $("thresholdRuler").innerHTML = items
+        .map((item) => {
+          const over = item.pct >= 100;
+          const widthPct = Math.min(100, Math.max(2, (item.pct / 150) * 100));
+          return `
+            <div>
+              <div class="ruler-meta">
+                <div>
+                  <span class="ruler-name">${item.name}</span>
+                  <span class="ruler-raw">${item.raw}</span>
+                </div>
+                <span class="ruler-pct ${over ? "over" : ""}">${item.pct.toFixed(1)}%${over ? " 達標" : ""}</span>
+              </div>
+              <div class="ruler-track">
+                <div class="ruler-fill ${over ? "over" : ""}" style="width:${widthPct.toFixed(1)}%;"></div>
+                <div class="ruler-datum" title="100% 法定門檻"></div>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    function renderResult(res, inputs) {
+      state.lastResult = res;
+      state.lastInputs = inputs;
+
+      $("emptyState").style.display = "none";
+      $("resultView").style.display = "block";
+
+      $("resLocation").textContent = `${res.county} · ${res.date}`;
+      $("probHero").className = `verdict-hero ${res.risk_level}`;
+      $("probNum").textContent = `${res.xgb_probability_pct.toFixed(1)}%`;
+      $("verdictText").textContent = res.recommendation;
+      $("logitRef").textContent = `統計基準模型 ${res.logistic_probability_pct.toFixed(1)}%`;
+
+      const probBar = $("probBar");
+      probBar.className = `prob-bar-fill ${res.risk_level}`;
+      probBar.style.width = `${Math.min(100, Math.max(2, res.xgb_probability_pct))}%`;
+
+      $("copySummaryBtn").classList.remove("copied");
+      $("copySummaryBtn").textContent = "複製試算摘要";
+
+      renderThresholdRuler(res, inputs);
+
+      const maxAbs = Math.max(...res.top_3_factors.map((f) => Math.abs(f.shap_value)), 0.01);
+      $("top3List").innerHTML = res.top_3_factors
+        .map((f) => {
+          const pos = f.shap_value >= 0;
+          const pctW = Math.max(6, (Math.abs(f.shap_value) / maxAbs) * 100);
+          return `
+            <div>
+              <div class="factor-head">
+                <div>
+                  <span class="factor-label">${f.label_zh}</span>
+                  <span class="factor-num">${f.value}</span>
+                </div>
+                <span class="factor-dir ${pos ? "pos" : ""}">
+                  ${pos ? "↑ 推高" : "↓ 降低"} ${f.abs_share_pct}%
+                </span>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill ${pos ? "pos" : ""}" style="width:${pctW.toFixed(1)}%;"></div>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+
+      $("detailRows").innerHTML = res.all_factors
+        .map((f) => {
+          const pos = f.shap_value >= 0;
+          return `
+            <tr>
+              <td>${f.label_zh}</td>
+              <td class="num">${f.value}</td>
+              <td class="num ${pos ? "dir-up" : "dir-down"}">
+                ${pos ? "+" : ""}${f.shap_value.toFixed(3)}
+              </td>
+              <td class="src-text">${f.source}</td>
+            </tr>
+          `;
+        })
+        .join("");
+
+      if (window.matchMedia("(max-width: 900px)").matches) {
+        $("outputPane").scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+
+    $("copySummaryBtn").addEventListener("click", async () => {
+      if (!state.lastResult || !state.lastInputs) return;
+      const r = state.lastResult;
+      const s = r.statutory_summary;
+      const inp = state.lastInputs;
+      const topNames = r.top_3_factors.map((f) => f.label_zh).join("、");
+      const text = [
+        `【${r.county}颱風假機率試算｜${r.date}】`,
+        `預測機率：${r.xgb_probability_pct.toFixed(1)}%（${r.recommendation}）`,
+        `預報風雨：雨量 ${inp.forecast_avg_rain_mm}mm (${s.avg_rain_ratio_pct}%) · 均風 ${inp.forecast_avg_wind_ms}m/s (${s.avg_wind_ratio_pct}%) · 陣風 ${inp.forecast_max_gust_ms}m/s (${s.max_gust_ratio_pct}%)`,
+        `主要影響因子：${topNames}`,
+      ].join("\n");
+
+      try {
+        await navigator.clipboard.writeText(text);
+        $("copySummaryBtn").classList.add("copied");
+        $("copySummaryBtn").textContent = "已複製摘要";
+        setTimeout(() => {
+          $("copySummaryBtn").classList.remove("copied");
+          $("copySummaryBtn").textContent = "複製試算摘要";
+        }, 2000);
+      } catch {
+        $("copySummaryBtn").textContent = "無法寫入剪貼簿";
+      }
+    });
+
+    $("predictForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      $("errBox").style.display = "none";
+
+      const rainRaw = $("avgRain").value.trim();
+      const windRaw = $("avgWind").value.trim();
+      const gustRaw = $("maxGust").value.trim();
+      if (rainRaw === "" || windRaw === "" || gustRaw === "") {
+        $("errBox").textContent = "請先填寫 24 小時平均雨量、平均風速與最大陣風，或直接點選上方情境範例試算。";
+        $("errBox").style.display = "block";
+        return;
+      }
+
+      $("submitBtn").disabled = true;
+      $("submitBtn").textContent = "試算中...";
+
+      const payload = {
+        county: $("county").value,
+        forecast_avg_rain_mm: Number(rainRaw),
+        forecast_avg_wind_ms: Number(windRaw),
+        forecast_max_gust_ms: Number(gustRaw),
+        forecast_max_rain_mm: numOrNull("maxRain"),
+        date: strOrNull("targetDate"),
+        mayor_party: strOrNull("mayorParty"),
+        mayor_gender: strOrNull("mayorGender"),
+        mayor_age: numOrNull("mayorAge"),
+        tenure_ratio: numOrNull("tenureRatio"),
+        corp_donation_ratio: numOrNull("corpDonation"),
+        is_weekend_or_holiday: numOrNull("weekend"),
+      };
+
+      try {
+        const resp = await fetch("/api/predict", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        const data = await resp.json();
+        if (!resp.ok) throw new Error(data.detail || "預測失敗，請確認輸入數值是否為合理正數。");
+        renderResult(data, payload);
+      } catch (err) {
+        $("errBox").textContent = err.message;
+        $("errBox").style.display = "block";
+      } finally {
+        $("submitBtn").disabled = false;
+        $("submitBtn").textContent = "預測放假機率";
+      }
+    });
+
+    function renderLogitTable(modelKey) {
+      const rows = ((state.insights?.logistic_weights_by_model || {})[modelKey] || []).filter(
+        (r) => r.feature !== "const"
+      );
+      if (!rows.length) {
+        $("logitRows").innerHTML = `<tr><td colspan="4" style="color:var(--ink-muted);">此情境尚無模型資料</td></tr>`;
+        return;
+      }
+      $("logitRows").innerHTML = rows
+        .map((r) => {
+          const p = r.p_value;
+          const sig = p != null && p < 0.05;
+          let dirHtml = `<span class="dir-ns">無顯著差異</span>`;
+          if (sig && r.Exp_B > 1) dirHtml = `<span class="dir-up">↑ 提高機率 ${r.sig || ""}</span>`;
+          else if (sig && r.Exp_B < 1) dirHtml = `<span class="dir-down">↓ 降低機率 ${r.sig || ""}</span>`;
+          else if (p != null && p < 0.1) dirHtml = `<span class="dir-ns">邊緣顯著 †</span>`;
+          return `
+            <tr>
+              <td>${r.label_zh || r.feature}</td>
+              <td class="num"><strong>${r.Exp_B != null ? Number(r.Exp_B).toFixed(3) : "—"}</strong></td>
+              <td class="num">${p != null ? (p < 0.001 ? "&lt;0.001" : Number(p).toFixed(3)) : "—"}</td>
+              <td>${dirHtml}</td>
+            </tr>
+          `;
+        })
+        .join("");
+    }
+
+    document.querySelectorAll(".regime-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".regime-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderLogitTable(btn.dataset.model);
+      });
+    });
+
+    function renderFigures(figures) {
+      if (!figures) return;
+      const q = `?v=${Date.now()}`;
+      const specs = [
+        { src: figures.shap_bar, alt: "XGBoost SHAP 特徵權重排行長條圖", cap: "圖 1 · 各特徵平均 SHAP 權重排行", wide: false },
+        { src: figures.shap_beeswarm, alt: "XGBoost SHAP 特徵影響方向分布圖", cap: "圖 2 · 高／低數值對放假機率的推升與下拉分布", wide: false },
+        { src: figures.weather_curves, alt: "雨量與陣風相對法定基準之放假機率曲線", cap: "圖 3 · 雨量與風力比率對放假機率的變化曲線", wide: true },
+      ].filter((item) => Boolean(item.src));
+
+      $("figGrid").innerHTML = specs
+        .map(
+          (item) => `
+            <figure class="fig-item ${item.wide ? "wide" : ""}">
+              <img src="${item.src}${q}" alt="${item.alt}" loading="lazy" />
+              <figcaption>${item.cap}</figcaption>
+            </figure>
+          `
+        )
+        .join("");
+    }
+
+    function renderInsights(data) {
+      state.insights = data;
+      const sc = data.training_scope;
+      const xgb = data.metrics.xgboost_cv.stratified_kfold;
+      const xgbGrp = data.metrics.xgboost_cv.typhoon_group_kfold;
+
+      $("topScopeText").textContent = `${sc.n_counties} 縣市 · ${sc.date_range[0].slice(0, 4)}–${sc.date_range[1].slice(0, 4)} 實測`;
+
+      $("summaryStrip").innerHTML = `
+        <div>
+          <div class="kpi-featured-label">XGBoost 五折交叉驗證 ROC-AUC</div>
+          <div class="kpi-featured-val">${xgb.roc_auc}</div>
+          <div class="kpi-featured-sub">跨未知颱風分組驗證 AUC ${xgbGrp ? xgbGrp.roc_auc : "—"}</div>
+        </div>
+        <div class="kpi-sub-ledger">
+          <div>
+            <div class="kpi-mini-label">真實歷史樣本</div>
+            <div class="kpi-mini-val">${sc.n_samples.toLocaleString()} 筆</div>
+          </div>
+          <div>
+            <div class="kpi-mini-label">歷史放假比例</div>
+            <div class="kpi-mini-val">${sc.positive_rate_pct}%</div>
+          </div>
+          <div>
+            <div class="kpi-mini-label">整體準確率</div>
+            <div class="kpi-mini-val">${(xgb.accuracy * 100).toFixed(1)}%</div>
+          </div>
+          <div>
+            <div class="kpi-mini-label">涵蓋縣市</div>
+            <div class="kpi-mini-val">${sc.n_counties} 縣市</div>
+          </div>
+        </div>
+      `;
+
+      const weights = data.shap_global_weights || [];
+      const maxPct = Math.max(...weights.map((w) => w.weight_share_pct), 1);
+      $("globalWeightsList").innerHTML = weights
+        .map((w) => {
+          const isWx = WX_SET.has(w.feature);
+          const isCal = CAL_SET.has(w.feature);
+          const barClass = isWx ? "" : isCal ? "muted" : "pos";
+          const pctClass = !isWx && !isCal ? "pos" : "";
+          return `
+            <div>
+              <div class="factor-head">
+                <span class="factor-label">${w.label_zh}</span>
+                <span class="factor-dir ${pctClass}">${Number(w.weight_share_pct).toFixed(1)}%</span>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill ${barClass}" style="width:${((w.weight_share_pct / maxPct) * 100).toFixed(1)}%;"></div>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+
+      renderLogitTable("model_full_available");
+      renderFigures(data.figures);
+    }
+
+    async function init() {
+      $("targetDate").value = new Date().toISOString().slice(0, 10);
+      const [cResp, iResp] = await Promise.all([
+        fetch("/api/counties"),
+        fetch("/api/model-insights"),
+      ]);
+      const cData = await cResp.json();
+      const iData = await iResp.json();
+
+      const sel = $("county");
+      cData.counties.forEach((c) => {
+        state.counties[c.county] = c;
+        const opt = document.createElement("option");
+        opt.value = c.county;
+        opt.textContent = c.county;
+        if (c.county === "臺南市") opt.selected = true;
+        sel.appendChild(opt);
+      });
+
+      updateCountyCaption();
+      renderInsights(iData);
+    }
+
+    init().catch((err) => {
+      $("errBox").textContent = `系統資料載入失敗，請確認本機服務是否正常啟動（${err.message}）。`;
+      $("errBox").style.display = "block";
+    });
+  </script>
+</body>
+</html>

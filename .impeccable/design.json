@@ -1,0 +1,109 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-07T21:48:00+08:00",
+  "title": "Design System: 台灣各縣市颱風假決策分析與預測系統",
+  "extensions": {
+    "colorMeta": {
+      "ink-primary": {
+        "role": "primary",
+        "displayName": "Editorial Ink",
+        "canonical": "#111820",
+        "tonalRamp": ["#070A0E", "#111820", "#24303D", "#454F59", "#596470", "#8E98A4", "#D8DDE3", "#F2F4F6"]
+      },
+      "accent-vermilion": {
+        "role": "secondary",
+        "displayName": "Alert Vermilion",
+        "canonical": "#C83226",
+        "tonalRamp": ["#58110C", "#7D1B14", "#A2261C", "#C83226", "#DC554A", "#EB867E", "#F5BCB7", "#FDF1F0"]
+      },
+      "canvas-white": {
+        "role": "neutral",
+        "displayName": "Publication White",
+        "canonical": "#FFFFFF",
+        "tonalRamp": ["#111820", "#454F59", "#596470", "#8E98A4", "#B8C0C9", "#D8DDE3", "#F2F4F6", "#FFFFFF"]
+      }
+    },
+    "typographyMeta": {
+      "hero-figure": { "displayName": "Hero Probability", "purpose": "Desktop predicted day-off percentage figure." },
+      "hero-figure-mobile": { "displayName": "Hero Probability Mobile", "purpose": "Mobile predicted day-off percentage figure." },
+      "kpi-lead": { "displayName": "Lead KPI", "purpose": "Flagship ROC-AUC numeral on the Weights report." },
+      "display": { "displayName": "Editorial H1", "purpose": "Asymmetric page lead headline." },
+      "display-mobile": { "displayName": "Editorial H1 Mobile", "purpose": "Mobile page lead headline." },
+      "headline": { "displayName": "Section H2", "purpose": "Major data-band section titles." },
+      "title": { "displayName": "Sub-section Title", "purpose": "Masthead brand, verdict callout, and sub-headings." },
+      "body": { "displayName": "Editorial Body", "purpose": "Prose, descriptions, and form values." },
+      "label": { "displayName": "Control Label", "purpose": "Form labels, underlined triggers, and table cells." },
+      "caption": { "displayName": "Data Caption", "purpose": "Tabular ratios, footnotes, ruler ticks, and table headers." }
+    },
+    "shadows": [],
+    "motion": [
+      { "name": "ease-out-expo", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Threshold ruler and probability bar width transitions (220ms)." },
+      { "name": "duration-fast", "value": "150ms", "purpose": "Underline and hover ink feedback." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "600px" },
+      { "name": "md", "value": "900px" },
+      { "name": "lg", "value": "1120px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Action",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Sharp-edged solid ink submit button (border-radius: 0).",
+      "html": "<button class=\"ds-btn-primary\">預測放假機率</button>",
+      "css": ".ds-btn-primary { background: #111820; color: #FFFFFF; border: 1px solid #111820; border-radius: 0; padding: 13px 24px; font-size: 0.9375rem; font-weight: 700; cursor: pointer; transition: background 0.15s ease; } .ds-btn-primary:hover { background: #24303D; } .ds-btn-primary:focus-visible { outline: 2px solid #111820; outline-offset: 2px; }"
+    },
+    {
+      "name": "Underlined Scenario Trigger",
+      "kind": "nav",
+      "refersTo": "nav-bar",
+      "description": "Unboxed baseline text trigger with vermilion active underline.",
+      "html": "<button class=\"ds-trigger active\">接近門檻</button>",
+      "css": ".ds-trigger { background: transparent; color: #596470; border: 0; border-bottom: 2px solid transparent; border-radius: 0; padding: 6px 0; font-size: 0.8125rem; font-weight: 600; cursor: pointer; } .ds-trigger:hover { color: #111820; } .ds-trigger.active { color: #111820; border-bottom-color: #C83226; }"
+    },
+    {
+      "name": "Editorial Underline Input",
+      "kind": "input",
+      "refersTo": "input-underline",
+      "description": "Unboxed baseline numeric field without rounded rectangle borders.",
+      "html": "<input class=\"ds-input\" type=\"number\" placeholder=\"7級風 = 13.9\" />",
+      "css": ".ds-input { width: 100%; background: transparent; color: #111820; border: 0; border-bottom: 1px solid #8E98A4; border-radius: 0; padding: 10px 0; font-size: 0.9375rem; font-variant-numeric: tabular-nums; } .ds-input::placeholder { color: #596470; } .ds-input:focus { outline: none; border-bottom: 2px solid #111820; }"
+    },
+    {
+      "name": "Statutory Threshold Ruler",
+      "kind": "custom",
+      "refersTo": "input-underline",
+      "description": "Sharp-edged quantitative gauge aligned to a vertical 100% legal datum line.",
+      "html": "<div class=\"ds-ruler\"><div class=\"ds-ruler-head\"><span>最大陣風</span><span class=\"ds-ruler-pct over\">114.3% 達標</span></div><div class=\"ds-ruler-track\"><div class=\"ds-ruler-fill over\" style=\"width:76%\"></div><div class=\"ds-ruler-datum\"></div></div></div>",
+      "css": ".ds-ruler { font-size: 0.8125rem; color: #111820; } .ds-ruler-head { display: flex; justify-content: space-between; margin-bottom: 6px; font-weight: 600; } .ds-ruler-pct { font-family: \"IBM Plex Mono\", monospace; font-variant-numeric: tabular-nums; } .ds-ruler-pct.over { color: #C83226; } .ds-ruler-track { position: relative; height: 6px; background: #F2F4F6; border-radius: 0; } .ds-ruler-fill { height: 100%; background: #111820; border-radius: 0; } .ds-ruler-fill.over { background: #C83226; } .ds-ruler-datum { position: absolute; top: -4px; bottom: -4px; left: 66.67%; width: 2px; background: #111820; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Editorial Meteorological Dispatch",
+    "overview": "This interface applies strict international editorial design principles to a civic prediction utility. Every card box, rounded rectangle container, drop shadow, pill badge, decorative icon, and extraneous status color is stripped away. The entire viewport operates as an open, full-bleed white publication sheet (#FFFFFF) structured exclusively by deliberate negative space, asymmetric column proportions, high-tension typographic scale, shared baseline alignment, and crisp 1px / 2px architectural hairline rules.",
+    "keyCharacteristics": [
+      "Completely open, unboxed layout (border-radius: 0px everywhere, zero cards, zero shadows, zero side-accent bars).",
+      "Strictly restrained palette: one primary ink (#111820), one alert accent (#C83226), and neutral grays on pure white (#FFFFFF).",
+      "Strictly two font families (Noto Sans TC + IBM Plex Mono) with bold scale tension (4.5rem -> 2rem -> 1.25rem -> 0.9375rem -> 0.75rem).",
+      "Zero decorative icons, zero gradients, zero glow/glass effects, and zero capsule pill badges — every graphic stroke encodes quantitative meaning."
+    ],
+    "rules": [
+      { "name": "The Two-Color Discipline Rule", "body": "Only Deep Ink (#111820) and Alert Vermilion (#C83226) carry visual emphasis; neutrals handle every background, divider, and quiet caption. Never introduce green, amber, blue, or pastel washes to differentiate modules.", "section": "colors" },
+      { "name": "The Zero-Decoration Rule", "body": "Every line, bar, or color shift must communicate quantitative or structural state; decorative icons, tinted tags, and ornamental borders are banned.", "section": "colors" }
+    ],
+    "dos": [
+      "Do build hierarchy exclusively with negative space, asymmetric column alignment, dramatic font-size contrast, and 1px / 2px hairline rules.",
+      "Do restrict color strictly to Deep Ink (#111820), Alert Vermilion (#C83226), and neutrals on #FFFFFF.",
+      "Do give each page/tab its own narrative layout suited to its information structure.",
+      "Do maintain WCAG AA contrast (>= 4.5:1) on every caption, placeholder, table header, and footnote (#596470 or darker)."
+    ],
+    "donts": [
+      "Don't use rounded rectangle containers, card grids, nested boxes, drop shadows, or side-border accent cards.",
+      "Don't add gradients, glow effects, glassmorphism, capsule pill tags, or decorative icons.",
+      "Don't mechanically center layouts or force equal symmetric column splits where asymmetric hierarchy reads clearer.",
+      "Don't add extra accent hues or font families beyond the two-font, two-color system."
+    ]
+  }
+}

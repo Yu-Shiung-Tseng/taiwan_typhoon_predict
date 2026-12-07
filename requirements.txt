@@ -1,0 +1,26 @@
+# Core Data & HTTP
+pandas>=2.2.0
+numpy>=1.26.0
+requests>=2.31.0
+beautifulsoup4>=4.12.0
+lxml>=5.1.0
+pyyaml>=6.0.1
+python-dotenv>=1.0.1
+
+# Statistical & ML Modeling
+scikit-learn>=1.4.0
+statsmodels>=0.14.1
+xgboost>=2.0.3
+shap>=0.45.0
+joblib>=1.3.2
+
+# Visualization
+matplotlib>=3.8.0
+
+# Lightweight Web UI & REST API (Phase 4)
+fastapi>=0.115.0
+uvicorn>=0.30.0
+
+# Testing
+pytest>=8.0.0
+httpx>=0.27.0
