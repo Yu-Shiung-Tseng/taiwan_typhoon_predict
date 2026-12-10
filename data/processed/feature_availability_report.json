@@ -2,7 +2,6 @@
   "n_rows": 1474,
   "active_features": [
     "avg_rain_ratio",
-    "max_rain_ratio",
     "avg_wind_ratio",
     "max_gust_ratio",
     "is_kmt",
@@ -10,8 +9,11 @@
     "mayor_age",
     "tenure_ratio",
     "is_election_period",
-    "days_to_election",
     "corp_donation_ratio",
+    "region_central",
+    "region_south",
+    "region_east",
+    "region_offshore",
     "is_weekend_or_holiday"
   ],
   "feature_details": {
@@ -26,26 +28,15 @@
       "min": 0.0,
       "max": 199.216
     },
-    "max_rain_ratio": {
-      "status": "active",
-      "reason": "ok",
-      "non_null": 1474,
-      "coverage": 1.0,
-      "n_unique": 608,
-      "mean": 25.1323,
-      "std": 43.8815,
-      "min": 0.0,
-      "max": 442.727
-    },
     "avg_wind_ratio": {
       "status": "active",
       "reason": "ok",
       "non_null": 1474,
       "coverage": 1.0,
-      "n_unique": 1159,
-      "mean": 23.9397,
-      "std": 18.2629,
-      "min": 2.353,
+      "n_unique": 1127,
+      "mean": 23.7308,
+      "std": 18.502,
+      "min": 2.878,
       "max": 134.741
     },
     "max_gust_ratio": {
@@ -53,9 +44,9 @@
       "reason": "ok",
       "non_null": 1474,
       "coverage": 1.0,
-      "n_unique": 392,
-      "mean": 88.4153,
-      "std": 41.6786,
+      "n_unique": 363,
+      "mean": 80.4057,
+      "std": 39.5018,
       "min": 19.184,
       "max": 388.571
     },
@@ -97,9 +88,9 @@
       "reason": "ok",
       "non_null": 1474,
       "coverage": 1.0,
-      "n_unique": 49,
-      "mean": 48.3474,
-      "std": 24.2149,
+      "n_unique": 69,
+      "mean": 48.0339,
+      "std": 24.3195,
       "min": 0.0,
       "max": 100.0
     },
@@ -114,17 +105,6 @@
       "min": 0.0,
       "max": 1.0
     },
-    "days_to_election": {
-      "status": "active",
-      "reason": "ok",
-      "non_null": 1474,
-      "coverage": 1.0,
-      "n_unique": 66,
-      "mean": 815.9104,
-      "std": 348.8561,
-      "min": 83.0,
-      "max": 1228.0
-    },
     "corp_donation_ratio": {
       "status": "active",
       "reason": "ok",
@@ -135,6 +115,50 @@
       "std": 17.7359,
       "min": 0.0,
       "max": 78.16
+    },
+    "region_central": {
+      "status": "active",
+      "reason": "ok",
+      "non_null": 1474,
+      "coverage": 1.0,
+      "n_unique": 2,
+      "mean": 0.2273,
+      "std": 0.4191,
+      "min": 0.0,
+      "max": 1.0
+    },
+    "region_south": {
+      "status": "active",
+      "reason": "ok",
+      "non_null": 1474,
+      "coverage": 1.0,
+      "n_unique": 2,
+      "mean": 0.2273,
+      "std": 0.4191,
+      "min": 0.0,
+      "max": 1.0
+    },
+    "region_east": {
+      "status": "active",
+      "reason": "ok",
+      "non_null": 1474,
+      "coverage": 1.0,
+      "n_unique": 2,
+      "mean": 0.1364,
+      "std": 0.3432,
+      "min": 0.0,
+      "max": 1.0
+    },
+    "region_offshore": {
+      "status": "active",
+      "reason": "ok",
+      "non_null": 1474,
+      "coverage": 1.0,
+      "n_unique": 2,
+      "mean": 0.1364,
+      "std": 0.3432,
+      "min": 0.0,
+      "max": 1.0
     },
     "prev_casualties": {
       "status": "excluded",

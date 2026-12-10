@@ -239,14 +239,21 @@ def extract_daily_obs_from_codis_response(
     return rows
 
 
-def aggregate_station_daily_to_county(station_daily_df: pd.DataFrame) -> pd.DataFrame:
+def aggregate_station_daily_to_county(
+    station_daily_df: pd.DataFrame,
+    *,
+    wind_max_altitude_m: float | None = 500.0,
+) -> pd.DataFrame:
     """Aggregate multi-station daily observations to county-day level.
 
-    Per Chen (2024) & project spec:
+    Per Chen (2024) & project spec (with alpine wind outlier safeguard):
       - `avg_rain_mm`: arithmetic mean of valid rain readings across all 3 station types
       - `max_rain_mm`: maximum valid rain reading across all 3 station types
-      - `avg_wind_ms`: arithmetic mean of valid mean wind speeds across wind-capable stations
-      - `max_gust_ms`: maximum valid peak gust across wind-capable stations
+      - `avg_wind_ms`: arithmetic mean of valid mean wind speeds across inhabited lowland
+        wind-capable stations (`altitude < wind_max_altitude_m`, excluding unmanned alpine
+        peaks such as Yushan 3860m / Hehuanshan 3402m; falls back to all wind stations if
+        a county has no lowland stations on that date)
+      - `max_gust_ms`: maximum valid peak gust across inhabited lowland wind-capable stations
     """
     expected_cols = [
         "date",
@@ -268,11 +275,26 @@ def aggregate_station_daily_to_county(station_daily_df: pd.DataFrame) -> pd.Data
     c1_mask = df["station_type"] == "auto_C1"
     df.loc[c1_mask, ["avg_wind_ms", "max_gust_ms"]] = np.nan
 
+    has_alt = "altitude" in df.columns
+    if has_alt:
+        df["altitude"] = pd.to_numeric(df["altitude"], errors="coerce")
+
     grouped_rows: list[dict[str, Any]] = []
     for (obs_date, county), grp in df.groupby(["date", "county"], sort=True):
         rain_valid = grp["rain_mm"].dropna()
-        wind_valid = grp["avg_wind_ms"].dropna()
-        gust_valid = grp["max_gust_ms"].dropna()
+
+        # Filter alpine summit anemometers from wind/gust while keeping all rain stations
+        if has_alt and wind_max_altitude_m is not None:
+            low_grp = grp[grp["altitude"].isna() | (grp["altitude"] < float(wind_max_altitude_m))]
+            wind_valid = low_grp["avg_wind_ms"].dropna()
+            gust_valid = low_grp["max_gust_ms"].dropna()
+            if len(wind_valid) == 0:
+                wind_valid = grp["avg_wind_ms"].dropna()
+            if len(gust_valid) == 0:
+                gust_valid = grp["max_gust_ms"].dropna()
+        else:
+            wind_valid = grp["avg_wind_ms"].dropna()
+            gust_valid = grp["max_gust_ms"].dropna()
 
         grouped_rows.append(
             {
@@ -488,11 +510,23 @@ def fetch_historical_weather_for_dates(
         ],
     )
     if not station_daily_df.empty:
+        alt_lookup = (
+            sub_catalog.drop_duplicates(subset=["station_id"])
+            .set_index("station_id")["altitude"]
+            .to_dict()
+        )
+        station_daily_df["altitude"] = pd.to_numeric(
+            station_daily_df["station_id"].map(alt_lookup), errors="coerce"
+        )
         station_daily_df = station_daily_df.sort_values(
             ["date", "county", "station_type", "station_id"]
         ).reset_index(drop=True)
 
-    county_daily_df = aggregate_station_daily_to_county(station_daily_df)
+    p_cfg = load_pipeline_config()
+    wind_max_alt = p_cfg.get("weather_aggregation", {}).get("wind_max_altitude_m", 500.0)
+    county_daily_df = aggregate_station_daily_to_county(
+        station_daily_df, wind_max_altitude_m=wind_max_alt
+    )
     return station_daily_df, county_daily_df
 
 

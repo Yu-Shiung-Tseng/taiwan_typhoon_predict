@@ -47,8 +47,10 @@ from src.features.build_features import (
     summarize_feature_availability,
 )
 from src.models.evaluate import (
+    compute_calibration_summary,
     compute_classification_metrics,
     compute_vif_table,
+    compute_weather_curve_series,
     extract_statsmodels_logit_summary,
     plot_shap_beeswarm,
     plot_shap_importance_bar,
@@ -64,18 +66,30 @@ def _fit_statsmodels_logit_safe(
     y: pd.Series,
     *,
     model_name: str,
+    cluster_groups: pd.Series | None = None,
 ) -> tuple[pd.DataFrame, dict[str, Any]]:
-    """Fit statsmodels Logit with graceful fallback if small-sample separation occurs."""
+    """Fit statsmodels Logit with typhoon-clustered robust SEs when enough storms exist."""
     X_imp = X.astype(float).fillna(X.median(numeric_only=True))
     X_const = sm.add_constant(X_imp, has_constant="add")
     y_arr = y.astype(int).to_numpy()
 
     logit_model = sm.Logit(y_arr, X_const)
     fit_method = "mle"
+    se_type = "standard"
+    use_cluster = cluster_groups is not None and int(cluster_groups.nunique()) >= 5
     try:
         with warnings.catch_warnings():
             warnings.simplefilter("ignore")
-            res = logit_model.fit(disp=False, maxiter=200)
+            if use_cluster:
+                res = logit_model.fit(
+                    disp=False,
+                    maxiter=200,
+                    cov_type="cluster",
+                    cov_kwds={"groups": cluster_groups.astype(str).to_numpy()},
+                )
+                se_type = "typhoon_clustered"
+            else:
+                res = logit_model.fit(disp=False, maxiter=200)
         # Check for numerical explosion / non-convergence / NaN SEs
         if not res.mle_retvals.get("converged", False) or np.any(np.isnan(res.bse)) or np.max(np.abs(res.params)) > 25:
             raise ValueError("MLE did not cleanly converge or encountered separation")
@@ -87,6 +101,7 @@ def _fit_statsmodels_logit_safe(
             exc,
         )
         fit_method = "l1_regularized_fallback"
+        se_type = "l1_penalized"
         with warnings.catch_warnings():
             warnings.simplefilter("ignore")
             res = logit_model.fit_regularized(method="l1", alpha=0.5, disp=False, maxiter=300)
@@ -97,22 +112,22 @@ def _fit_statsmodels_logit_safe(
         n_samples=len(y_arr),
         y_true=y_arr,
         fit_method=fit_method,
+        se_type=se_type,
     )
 
 
 def _select_low_collinearity_features(
     X: pd.DataFrame,
     *,
-    vif_threshold: float = 10.0,
+    vif_threshold: float = 5.0,
 ) -> tuple[list[str], list[str]]:
-    """Drop redundant features with extreme VIF for statsmodels stability (always keeping weather ratios)."""
+    """Drop redundant features with VIF >= threshold for statsmodels stability (always keeping weather ratios)."""
     keep = list(X.columns)
     dropped: list[str] = []
     protected = set(WEATHER_RATIO_FEATURES)
 
     while len(keep) > 2:
         vif_df = compute_vif_table(X[keep].fillna(X[keep].median(numeric_only=True)))
-        # Only consider dropping non-weather collinear duplicates (e.g. days_to_election vs is_election_period)
         candidates = vif_df[~vif_df["feature"].isin(protected)].dropna(subset=["vif"])
         if candidates.empty:
             break
@@ -128,6 +143,7 @@ def _select_low_collinearity_features(
 
 
 def _build_sklearn_logistic_pipeline() -> Pipeline:
+    """Naturally calibrated (unweighted) regularized Logistic pipeline for honest probabilities."""
     return Pipeline(
         steps=[
             ("imputer", SimpleImputer(strategy="median")),
@@ -136,7 +152,7 @@ def _build_sklearn_logistic_pipeline() -> Pipeline:
                 "clf",
                 LogisticRegression(
                     C=1.0,
-                    class_weight="balanced",
+                    class_weight=None,
                     max_iter=1000,
                     random_state=42,
                 ),
@@ -146,10 +162,10 @@ def _build_sklearn_logistic_pipeline() -> Pipeline:
 
 
 def _build_xgb_pipeline(scale_pos_weight: float, n_samples: int) -> Pipeline:
-    # Conservative regularization on small MVP samples; automatically scales for full 22-county data
-    max_depth = 3 if n_samples < 300 else 4
-    min_child_weight = 2 if n_samples < 300 else 5
-    n_estimators = 80 if n_samples < 300 else 200
+    """Naturally calibrated regularized XGBoost (unweighted log-loss avoids probability inflation)."""
+    max_depth = 3
+    min_child_weight = 2 if n_samples < 300 else 8
+    n_estimators = 80 if n_samples < 300 else 150
     return Pipeline(
         steps=[
             ("imputer", SimpleImputer(strategy="median")),
@@ -162,8 +178,8 @@ def _build_xgb_pipeline(scale_pos_weight: float, n_samples: int) -> Pipeline:
                     subsample=0.85,
                     colsample_bytree=0.85,
                     min_child_weight=min_child_weight,
-                    reg_lambda=2.0,
-                    scale_pos_weight=scale_pos_weight,
+                    reg_lambda=4.0,
+                    scale_pos_weight=1.0,
                     eval_metric="logloss",
                     random_state=42,
                     n_jobs=1,
@@ -218,6 +234,7 @@ def _run_cross_validation(
             results["typhoon_group_kfold"] = {
                 "n_splits": valid_folds,
                 **compute_classification_metrics(y_arr, oof_grp),
+                "calibration_bins": compute_calibration_summary(y_arr, oof_grp),
             }
 
     return results
@@ -269,14 +286,14 @@ def train_models(
 
     if weather_active:
         tbl_m1, stats_m1 = _fit_statsmodels_logit_safe(
-            df[weather_active], y, model_name="model1_weather_only"
+            df[weather_active], y, model_name="model1_weather_only", cluster_groups=groups
         )
         logit_tables.append(tbl_m1)
         logit_fit_stats["model1_weather_only"] = stats_m1
 
     logit_full_feats, dropped_collinear = _select_low_collinearity_features(X_full)
     tbl_full, stats_full = _fit_statsmodels_logit_safe(
-        df[logit_full_feats], y, model_name="model_full_available"
+        df[logit_full_feats], y, model_name="model_full_available", cluster_groups=groups
     )
     stats_full["dropped_for_collinearity"] = dropped_collinear
     logit_tables.append(tbl_full)
@@ -290,11 +307,12 @@ def train_models(
         ):
             sub = df[df["meets_any_legal_std"] == regime_val]
             sub_y = sub["is_holiday"]
+            sub_groups = sub["typhoon_id"].astype(str) if "typhoon_id" in sub.columns else None
             if len(sub) >= 15 and sub_y.nunique() == 2 and min(sub_y.value_counts()) >= 3:
                 sub_active, _ = summarize_feature_availability(sub, tuple(logit_full_feats))
                 if sub_active:
                     tbl_sub, stats_sub = _fit_statsmodels_logit_safe(
-                        sub[sub_active], sub_y, model_name=regime_name
+                        sub[sub_active], sub_y, model_name=regime_name, cluster_groups=sub_groups
                     )
                     logit_tables.append(tbl_sub)
                     logit_fit_stats[regime_name] = stats_sub
@@ -353,6 +371,7 @@ def train_models(
     plot_weather_probability_curves(
         final_logit_pipe, X_full, figures_dir / "weather_probability_curves.png"
     )
+    weather_curves_data = compute_weather_curve_series(final_logit_pipe, X_full)
 
     # 6. Export Feature Defaults & Unified Model Metadata (for Phase 4 CLI & Web UI)
     defaults = build_inference_defaults(df)
@@ -365,7 +384,8 @@ def train_models(
         "n_positive": n_pos,
         "n_negative": n_neg,
         "positive_rate": round(n_pos / len(df), 4),
-        "scale_pos_weight": scale_pos_weight,
+        "scale_pos_weight": 1.0,
+        "calibration_note": "Unweighted log-loss (scale_pos_weight=1.0, class_weight=None) for calibrated probabilities.",
         "counties_trained": sorted(df["county"].unique().tolist()),
         "date_range": [str(df["date"].min()), str(df["date"].max())],
         "active_features": active_features,
@@ -374,10 +394,12 @@ def train_models(
         "excluded_features": {
             k: v["reason"] for k, v in availability_report.items() if v["status"] != "active"
         },
+        "vif_table": vif_df.replace({np.nan: None}).to_dict(orient="records"),
         "logistic_statsmodels": logit_fit_stats,
         "logistic_sklearn_cv": logit_cv,
         "xgboost_cv": xgb_cv,
         "shap_top_features": shap_imp_df.to_dict(orient="records"),
+        "weather_curves_data": weather_curves_data,
     }
     (models_dir / "model_metadata.json").write_text(
         json.dumps(metadata, ensure_ascii=False, indent=2), encoding="utf-8"

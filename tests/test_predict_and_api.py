@@ -113,9 +113,16 @@ def test_fastapi_endpoints_predict_counties_and_insights(tmp_path: Path) -> None
     )
     assert r_bad.status_code == 422
 
-    # Insights endpoint returns SHAP weights & Logistic Exp(B) tables
+    # Insights endpoint returns SHAP weights, Logistic Exp(B), VIF & curves
     r_ins = client.get("/api/model-insights")
     assert r_ins.status_code == 200
     ins = r_ins.json()
     assert len(ins["shap_global_weights"]) > 0
     assert "model_full_available" in ins["logistic_weights_by_model"]
+    assert "weather_curves_data" in ins
+
+    # Historical typhoon list endpoint works cleanly
+    r_typh = client.get("/api/typhoons")
+    assert r_typh.status_code == 200
+    assert "typhoons" in r_typh.json()
+    assert client.get("/api/typhoons/UNKNOWN_9999").status_code == 404

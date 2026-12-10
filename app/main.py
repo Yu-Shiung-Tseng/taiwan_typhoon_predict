@@ -130,6 +130,19 @@ def create_app(*, predictor: TyphoonDayOffPredictor | None = None) -> FastAPI:
         pred = _get_predictor()
         return pred.get_model_insights()
 
+    @app.get("/api/typhoons")
+    def list_typhoons() -> dict[str, Any]:
+        pred = _get_predictor()
+        return {"typhoons": pred.list_historical_typhoons()}
+
+    @app.get("/api/typhoons/{typhoon_id}")
+    def get_typhoon_replay(typhoon_id: str, obs_date: str | None = None) -> dict[str, Any]:
+        pred = _get_predictor()
+        try:
+            return pred.get_typhoon_replay(typhoon_id, obs_date=obs_date)
+        except ValueError as exc:
+            raise HTTPException(status_code=404, detail=str(exc)) from exc
+
     return app
 
 

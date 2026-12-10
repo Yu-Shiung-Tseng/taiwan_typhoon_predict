@@ -1,45 +1,50 @@
 ﻿model,feature,label_zh,B,SE,p_value,sig,Exp_B,Exp_B_CI_low,Exp_B_CI_high
-model1_weather_only,const,常數 (Intercept),-4.3434,0.2453,0.0,***,0.013,0.008,0.021
-model1_weather_only,avg_rain_ratio,平均降雨量比標準 (%),0.0842,0.0118,0.0,***,1.0879,1.063,1.1133
-model1_weather_only,max_rain_ratio,最大降雨量比標準 (%),-0.0049,0.0038,0.197118,,0.9951,0.9878,1.0025
-model1_weather_only,avg_wind_ratio,平均風力比標準 (%),0.0209,0.0043,1e-06,***,1.0211,1.0125,1.0297
-model1_weather_only,max_gust_ratio,最大陣風比標準 (%),0.0192,0.0025,0.0,***,1.0194,1.0145,1.0244
-model_full_available,const,常數 (Intercept),-4.7519,1.0735,1e-05,***,0.0086,0.0011,0.0708
-model_full_available,avg_rain_ratio,平均降雨量比標準 (%),0.094,0.0125,0.0,***,1.0986,1.072,1.1258
-model_full_available,max_rain_ratio,最大降雨量比標準 (%),-0.0085,0.004,0.033536,*,0.9915,0.9838,0.9993
-model_full_available,avg_wind_ratio,平均風力比標準 (%),0.0188,0.0051,0.000199,***,1.019,1.009,1.0292
-model_full_available,max_gust_ratio,最大陣風比標準 (%),0.0213,0.0027,0.0,***,1.0215,1.0161,1.0269
-model_full_available,is_kmt,國民黨籍首長,-0.7891,0.1889,2.9e-05,***,0.4542,0.3137,0.6578
-model_full_available,mayor_gender_female,女性首長,0.6433,0.1941,0.000916,***,1.9028,1.3008,2.7834
-model_full_available,mayor_age,首長當下年齡,0.0323,0.011,0.003243,**,1.0328,1.0109,1.0553
-model_full_available,tenure_ratio,現任經歷比率 (%),-0.0003,0.0085,0.972236,,0.9997,0.9831,1.0166
-model_full_available,is_election_period,選舉年或其前一年,-0.8972,0.3338,0.007192,**,0.4077,0.212,0.7843
-model_full_available,days_to_election,距下次縣市長選舉天數,-0.001,0.0006,0.104078,,0.999,0.9977,1.0002
-model_full_available,corp_donation_ratio,企業政治獻金比率 (%),-0.0024,0.0049,0.624405,,0.9976,0.9882,1.0072
-model_full_available,is_weekend_or_holiday,當日是否例假日,-1.0429,0.247,2.4e-05,***,0.3524,0.2172,0.5719
-model6_below_legal_std,const,常數 (Intercept),-5.6304,1.773,0.001495,**,0.0036,0.0001,0.1159
-model6_below_legal_std,avg_rain_ratio,平均降雨量比標準 (%),0.137,0.027,0.0,***,1.1468,1.0876,1.2092
-model6_below_legal_std,max_rain_ratio,最大降雨量比標準 (%),-0.0191,0.0108,0.075891,†,0.981,0.9605,1.002
-model6_below_legal_std,avg_wind_ratio,平均風力比標準 (%),0.0155,0.0101,0.12609,,1.0156,0.9957,1.0359
-model6_below_legal_std,max_gust_ratio,最大陣風比標準 (%),0.0254,0.0078,0.001108,**,1.0257,1.0102,1.0415
-model6_below_legal_std,is_kmt,國民黨籍首長,-0.7649,0.3262,0.019038,*,0.4654,0.2455,0.882
-model6_below_legal_std,mayor_gender_female,女性首長,1.0633,0.3177,0.000817,***,2.8958,1.5537,5.3973
-model6_below_legal_std,mayor_age,首長當下年齡,0.0291,0.0186,0.117963,,1.0295,0.9927,1.0677
-model6_below_legal_std,tenure_ratio,現任經歷比率 (%),0.0073,0.0132,0.577291,,1.0074,0.9817,1.0337
-model6_below_legal_std,is_election_period,選舉年或其前一年,-0.676,0.5055,0.181121,,0.5086,0.1888,1.3699
-model6_below_legal_std,days_to_election,距下次縣市長選舉天數,-0.0009,0.001,0.385852,,0.9991,0.9972,1.0011
-model6_below_legal_std,corp_donation_ratio,企業政治獻金比率 (%),-0.004,0.0072,0.574813,,0.996,0.9821,1.0101
-model6_below_legal_std,is_weekend_or_holiday,當日是否例假日,-1.6921,0.4433,0.000135,***,0.1841,0.0772,0.439
-model7_meets_legal_std,const,常數 (Intercept),-2.0672,1.7598,0.240126,,0.1265,0.004,3.9828
-model7_meets_legal_std,avg_rain_ratio,平均降雨量比標準 (%),0.07,0.0142,1e-06,***,1.0725,1.043,1.1028
-model7_meets_legal_std,max_rain_ratio,最大降雨量比標準 (%),-0.0052,0.0043,0.224506,,0.9948,0.9864,1.0032
-model7_meets_legal_std,avg_wind_ratio,平均風力比標準 (%),0.0169,0.0062,0.006363,**,1.017,1.0048,1.0294
-model7_meets_legal_std,max_gust_ratio,最大陣風比標準 (%),0.0127,0.004,0.001521,**,1.0128,1.0049,1.0207
-model7_meets_legal_std,is_kmt,國民黨籍首長,-0.979,0.249,8.4e-05,***,0.3757,0.2306,0.612
-model7_meets_legal_std,mayor_gender_female,女性首長,0.2703,0.2549,0.288929,,1.3104,0.7951,2.1597
-model7_meets_legal_std,mayor_age,首長當下年齡,0.0296,0.0143,0.037688,*,1.0301,1.0017,1.0593
-model7_meets_legal_std,tenure_ratio,現任經歷比率 (%),-0.0094,0.0145,0.519598,,0.9907,0.9629,1.0193
-model7_meets_legal_std,is_election_period,選舉年或其前一年,-1.2558,0.4689,0.007406,**,0.2849,0.1136,0.7141
-model7_meets_legal_std,days_to_election,距下次縣市長選舉天數,-0.0017,0.001,0.102986,,0.9983,0.9964,1.0003
-model7_meets_legal_std,corp_donation_ratio,企業政治獻金比率 (%),0.0017,0.0071,0.813308,,1.0017,0.9879,1.0156
-model7_meets_legal_std,is_weekend_or_holiday,當日是否例假日,-0.5027,0.316,0.111637,,0.6049,0.3256,1.1237
+model1_weather_only,const,常數 (Intercept),-4.4325,0.4833,0.0,***,0.0119,0.0046,0.0306
+model1_weather_only,avg_rain_ratio,平均降雨量比標準 (%),0.072,0.0123,0.0,***,1.0747,1.049,1.101
+model1_weather_only,avg_wind_ratio,平均風力比標準 (%),0.0145,0.0036,6.1e-05,***,1.0146,1.0074,1.0218
+model1_weather_only,max_gust_ratio,最大陣風比標準 (%),0.0238,0.0045,0.0,***,1.024,1.0151,1.0331
+model_full_available,const,常數 (Intercept),-6.0598,0.7095,0.0,***,0.0023,0.0006,0.0094
+model_full_available,avg_rain_ratio,平均降雨量比標準 (%),0.0726,0.011,0.0,***,1.0753,1.0523,1.0988
+model_full_available,avg_wind_ratio,平均風力比標準 (%),0.0237,0.0075,0.001524,**,1.024,1.0091,1.0391
+model_full_available,max_gust_ratio,最大陣風比標準 (%),0.0233,0.0045,0.0,***,1.0236,1.0146,1.0326
+model_full_available,is_kmt,國民黨籍首長,-0.3744,0.1946,0.054372,†,0.6877,0.4696,1.0071
+model_full_available,mayor_gender_female,女性首長,0.4744,0.2614,0.069561,†,1.6071,0.9628,2.6825
+model_full_available,mayor_age,首長當下年齡,0.0231,0.0109,0.034243,*,1.0234,1.0017,1.0455
+model_full_available,tenure_ratio,現任經歷比率 (%),0.0101,0.0146,0.489635,,1.0101,0.9817,1.0394
+model_full_available,is_election_period,選舉年或其前一年,-0.5681,0.8735,0.515472,,0.5666,0.1023,3.1392
+model_full_available,corp_donation_ratio,企業政治獻金比率 (%),-0.0058,0.005,0.242251,,0.9942,0.9846,1.0039
+model_full_available,region_central,中部縣市（相對北部）,0.2646,0.3831,0.489859,,1.3029,0.6149,2.7607
+model_full_available,region_south,南部縣市（相對北部）,0.7986,0.4535,0.07825,†,2.2224,0.9137,5.4056
+model_full_available,region_east,東部縣市（相對北部）,0.1769,0.4259,0.677987,,1.1935,0.5179,2.7502
+model_full_available,region_offshore,離島縣市（相對北部）,-0.3344,0.4737,0.480314,,0.7158,0.2828,1.8115
+model_full_available,is_weekend_or_holiday,當日是否例假日,-1.0494,0.4788,0.0284,*,0.3502,0.137,0.895
+model6_below_legal_std,const,常數 (Intercept),-5.8209,1.0852,0.0,***,0.003,0.0004,0.0249
+model6_below_legal_std,avg_rain_ratio,平均降雨量比標準 (%),0.0765,0.0159,2e-06,***,1.0795,1.0463,1.1137
+model6_below_legal_std,avg_wind_ratio,平均風力比標準 (%),0.0082,0.0112,0.462353,,1.0083,0.9864,1.0307
+model6_below_legal_std,max_gust_ratio,最大陣風比標準 (%),0.035,0.0097,0.000303,***,1.0356,1.0161,1.0554
+model6_below_legal_std,is_kmt,國民黨籍首長,-0.2351,0.2773,0.396576,,0.7905,0.459,1.3613
+model6_below_legal_std,mayor_gender_female,女性首長,1.024,0.2988,0.000609,***,2.7844,1.5503,5.0007
+model6_below_legal_std,mayor_age,首長當下年齡,0.004,0.0125,0.751134,,1.004,0.9796,1.029
+model6_below_legal_std,tenure_ratio,現任經歷比率 (%),0.0112,0.0149,0.452992,,1.0113,0.9821,1.0413
+model6_below_legal_std,is_election_period,選舉年或其前一年,-0.1074,0.9618,0.911104,,0.8982,0.1363,5.9167
+model6_below_legal_std,corp_donation_ratio,企業政治獻金比率 (%),-0.0045,0.0054,0.411865,,0.9955,0.985,1.0062
+model6_below_legal_std,region_central,中部縣市（相對北部）,-0.4829,0.5757,0.401586,,0.617,0.1996,1.9069
+model6_below_legal_std,region_south,南部縣市（相對北部）,0.5192,0.5903,0.379102,,1.6807,0.5285,5.3447
+model6_below_legal_std,region_east,東部縣市（相對北部）,-0.0301,0.4479,0.946478,,0.9704,0.4034,2.3345
+model6_below_legal_std,region_offshore,離島縣市（相對北部）,0.0555,0.5312,0.91683,,1.057,0.3732,2.9941
+model6_below_legal_std,is_weekend_or_holiday,當日是否例假日,-1.5107,0.5823,0.009472,**,0.2207,0.0705,0.6911
+model7_meets_legal_std,const,常數 (Intercept),-5.7406,1.13,0.0,***,0.0032,0.0004,0.0294
+model7_meets_legal_std,avg_rain_ratio,平均降雨量比標準 (%),0.0655,0.0105,0.0,***,1.0677,1.0459,1.0899
+model7_meets_legal_std,avg_wind_ratio,平均風力比標準 (%),0.0208,0.0077,0.007071,**,1.021,1.0057,1.0366
+model7_meets_legal_std,max_gust_ratio,最大陣風比標準 (%),0.0151,0.0061,0.013351,*,1.0152,1.0031,1.0274
+model7_meets_legal_std,is_kmt,國民黨籍首長,-0.1901,0.3229,0.555957,,0.8268,0.4391,1.557
+model7_meets_legal_std,mayor_gender_female,女性首長,-0.6417,0.4527,0.156383,,0.5264,0.2167,1.2785
+model7_meets_legal_std,mayor_age,首長當下年齡,0.035,0.0173,0.042421,*,1.0356,1.0012,1.0713
+model7_meets_legal_std,tenure_ratio,現任經歷比率 (%),0.0098,0.0143,0.492318,,1.0099,0.9819,1.0386
+model7_meets_legal_std,is_election_period,選舉年或其前一年,-1.0715,0.7755,0.167062,,0.3425,0.0749,1.5659
+model7_meets_legal_std,corp_donation_ratio,企業政治獻金比率 (%),-0.004,0.0085,0.640931,,0.9961,0.9796,1.0128
+model7_meets_legal_std,region_central,中部縣市（相對北部）,1.5976,0.6375,0.012217,*,4.941,1.4162,17.2384
+model7_meets_legal_std,region_south,南部縣市（相對北部）,1.8453,0.4867,0.00015,***,6.3297,2.4382,16.4323
+model7_meets_legal_std,region_east,東部縣市（相對北部）,0.6333,0.5409,0.241709,,1.8837,0.6525,5.4381
+model7_meets_legal_std,region_offshore,離島縣市（相對北部）,-0.019,0.5655,0.973157,,0.9812,0.3239,2.9724
+model7_meets_legal_std,is_weekend_or_holiday,當日是否例假日,-0.4894,0.4443,0.270619,,0.613,0.2566,1.4642

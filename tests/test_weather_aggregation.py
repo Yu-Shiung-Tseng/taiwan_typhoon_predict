@@ -156,3 +156,40 @@ def test_aggregate_station_daily_to_county_does_not_dilute_wind_with_rain_statio
     assert row["n_wind_stations_valid"] == 2
     assert row["n_gust_stations_valid"] == 2
     assert row["n_stations_queried"] == 4
+
+
+def test_aggregate_excludes_alpine_peak_wind_while_keeping_mountain_rain() -> None:
+    mock_df = pd.DataFrame(
+        [
+            {
+                "date": "2024-07-25",
+                "county": "南投縣",
+                "station_id": "C0H890",
+                "station_name": "埔里",
+                "station_type": "auto_C0",
+                "altitude": 440.0,
+                "rain_mm": 120.0,
+                "avg_wind_ms": 6.0,
+                "max_gust_ms": 16.0,
+            },
+            {
+                "date": "2024-07-25",
+                "county": "南投縣",
+                "station_id": "467550",
+                "station_name": "玉山",
+                "station_type": "cwb",
+                "altitude": 3844.8,
+                "rain_mm": 280.0,
+                "avg_wind_ms": 22.0,
+                "max_gust_ms": 48.0,
+            },
+        ]
+    )
+    agg = aggregate_station_daily_to_county(mock_df, wind_max_altitude_m=500.0)
+    row = agg.iloc[0]
+    # Rain includes BOTH plain + mountain stations: (120 + 280) / 2 = 200
+    assert row["avg_rain_mm"] == pytest.approx(200.0)
+    assert row["max_rain_mm"] == pytest.approx(280.0)
+    # Wind/gust excludes 3845m Yushan peak -> reflects inhabited Puli (440m)
+    assert row["avg_wind_ms"] == pytest.approx(6.0)
+    assert row["max_gust_ms"] == pytest.approx(16.0)

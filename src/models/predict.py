@@ -28,6 +28,7 @@ from src.features.build_features import (
     FEATURE_LABELS_ZH,
     build_weather_ratios_for_record,
     compute_election_features,
+    compute_region_controls,
 )
 from src.utils.config_loader import (
     get_county_rain_threshold,
@@ -94,6 +95,10 @@ class TyphoonDayOffPredictor:
                 for _, r in cal_df.iterrows()
                 if pd.notna(r["is_weekend_or_holiday"])
             }
+
+        # Optional historical features dataset for authentic typhoon replay on the Taiwan map
+        self._history_path = root / self.pipeline_cfg["paths"]["processed_dir"] / "features_dataset.csv"
+        self._history_df: pd.DataFrame | None = None
 
     def get_county_profile(self, county: str, *, as_of_date: str | None = None) -> dict[str, Any]:
         """Return statutory thresholds + latest real mayor/background defaults for a county."""
@@ -243,6 +248,12 @@ class TyphoonDayOffPredictor:
             float(is_weekend_or_holiday) if is_weekend_or_holiday is not None else float(auto_weekend),
             "使用者輸入" if is_weekend_or_holiday is not None else "依預測日期自動推算",
         )
+        # Macro-region controls (Northern Taiwan = reference baseline)
+        region_flags = compute_region_controls(canon_county, self.thresholds_cfg)
+        region_zh = str(self.thresholds_cfg["counties"].get(canon_county, {}).get("region", "北部"))
+        for r_col, r_val in region_flags.items():
+            _set_feature(r_col, r_val, f"{canon_county}分區 ({region_zh})")
+
         _set_feature("prev_casualties", prev_casualties, "使用者輸入")
         _set_feature("prev_agri_loss", prev_agri_loss, "使用者輸入")
 
@@ -289,12 +300,12 @@ class TyphoonDayOffPredictor:
             )
         factor_rows.sort(key=lambda x: abs(x["shap_value"]), reverse=True)
 
-        # Risk tier interpretation
-        if xgb_prob >= 0.70:
+        # Calibrated risk tier interpretation (aligned with ~22.9% historical base rate)
+        if xgb_prob >= 0.60:
             tier = "高機率停班停課"
             tier_level = "high"
-        elif xgb_prob >= 0.40:
-            tier = "邊緣拉鋸區間（高度取決於最新預報與首長裁量）"
+        elif xgb_prob >= 0.30:
+            tier = "邊緣拉鋸區間（取決最新預報與首長裁量）"
             tier_level = "medium"
         else:
             tier = "偏低機率（傾向正常上班上課）"
@@ -352,11 +363,107 @@ class TyphoonDayOffPredictor:
             },
             "shap_global_weights": self.metadata.get("shap_top_features", []),
             "logistic_weights_by_model": logit_by_model,
+            "vif_table": self.metadata.get("vif_table", []),
+            "weather_curves_data": self.metadata.get("weather_curves_data", {}),
+            "calibration_bins": self.metadata.get("xgboost_cv", {})
+            .get("typhoon_group_kfold", {})
+            .get("calibration_bins", []),
             "figures": {
                 "shap_bar": "/figures/shap_importance_bar.png",
                 "shap_beeswarm": "/figures/shap_summary_beeswarm.png",
                 "weather_curves": "/figures/weather_probability_curves.png",
             },
+        }
+
+    def _load_history_df(self) -> pd.DataFrame:
+        if self._history_df is None:
+            if not self._history_path.exists():
+                self._history_df = pd.DataFrame()
+            else:
+                self._history_df = pd.read_csv(
+                    self._history_path, dtype={"date": str, "typhoon_id": str}
+                )
+        return self._history_df
+
+    def list_historical_typhoons(self) -> list[dict[str, Any]]:
+        """List real historical land-warning typhoons (2018-2025) for interactive map replay."""
+        df = self._load_history_df()
+        if df.empty:
+            return []
+        items: list[dict[str, Any]] = []
+        for tid, grp in df.groupby("typhoon_id", sort=False):
+            dates = sorted(grp["date"].unique().tolist())
+            day_counts = grp.groupby("date")["is_holiday"].sum()
+            peak_date = str(day_counts.idxmax())
+            peak_holidays = int(day_counts.max())
+            total_county_holidays = int(grp["is_holiday"].sum())
+            items.append(
+                {
+                    "typhoon_id": str(tid),
+                    "typhoon_name": str(grp["typhoon_name"].iloc[0]),
+                    "typhoon_name_en": str(grp["typhoon_name_en"].iloc[0]) if "typhoon_name_en" in grp.columns else "",
+                    "intensity": str(grp["intensity"].iloc[0]) if "intensity" in grp.columns else "",
+                    "year": int(str(dates[0])[:4]),
+                    "dates": dates,
+                    "peak_date": peak_date,
+                    "peak_holidays": peak_holidays,
+                    "total_county_holidays": total_county_holidays,
+                }
+            )
+        items.sort(key=lambda x: (x["peak_date"], x["typhoon_id"]), reverse=True)
+        return items
+
+    def get_typhoon_replay(self, typhoon_id: str, *, obs_date: str | None = None) -> dict[str, Any]:
+        """Return 22-county actual observations, DGPA announcements, and model probabilities for a real typhoon day."""
+        df = self._load_history_df()
+        if df.empty:
+            raise ValueError("Historical dataset is not available.")
+        sub = df[df["typhoon_id"].astype(str) == str(typhoon_id)].copy()
+        if sub.empty:
+            raise ValueError(f"Unknown typhoon_id: {typhoon_id}")
+
+        dates = sorted(sub["date"].unique().tolist())
+        if obs_date and obs_date in dates:
+            target_d = obs_date
+        else:
+            day_counts = sub.groupby("date")["is_holiday"].sum()
+            target_d = str(day_counts.idxmax())
+
+        day_df = sub[sub["date"] == target_d].copy()
+        X_day = day_df.reindex(columns=self.active_features).astype(float)
+        xgb_probs = self.xgb_pipe.predict_proba(X_day)[:, 1]
+        logit_probs = self.logit_pipe.predict_proba(X_day)[:, 1]
+
+        counties_out: list[dict[str, Any]] = []
+        for (_, row), xp, lp in zip(day_df.iterrows(), xgb_probs.tolist(), logit_probs.tolist()):
+            counties_out.append(
+                {
+                    "county": str(row["county"]),
+                    "actual_holiday": int(row["is_holiday"]),
+                    "xgb_probability_pct": round(float(xp) * 100.0, 1),
+                    "logistic_probability_pct": round(float(lp) * 100.0, 1),
+                    "avg_rain_mm": round(float(row["avg_rain_mm"]), 1) if pd.notna(row["avg_rain_mm"]) else 0.0,
+                    "avg_wind_ms": round(float(row["avg_wind_ms"]), 1) if pd.notna(row["avg_wind_ms"]) else 0.0,
+                    "max_gust_ms": round(float(row["max_gust_ms"]), 1) if pd.notna(row["max_gust_ms"]) else 0.0,
+                    "avg_rain_ratio_pct": round(float(row["avg_rain_ratio"]), 1) if pd.notna(row["avg_rain_ratio"]) else 0.0,
+                    "avg_wind_ratio_pct": round(float(row["avg_wind_ratio"]), 1) if pd.notna(row["avg_wind_ratio"]) else 0.0,
+                    "max_gust_ratio_pct": round(float(row["max_gust_ratio"]), 1) if pd.notna(row["max_gust_ratio"]) else 0.0,
+                    "meets_any_legal_std": bool(row.get("meets_any_legal_std", 0) >= 1),
+                    "mayor_name": str(row.get("mayor_name", "")),
+                    "mayor_party": str(row.get("mayor_party", "")),
+                    "raw_announcement": str(row.get("raw_announcement", "")) if pd.notna(row.get("raw_announcement")) else "",
+                }
+            )
+
+        return {
+            "typhoon_id": str(typhoon_id),
+            "typhoon_name": str(day_df["typhoon_name"].iloc[0]),
+            "typhoon_name_en": str(day_df["typhoon_name_en"].iloc[0]) if "typhoon_name_en" in day_df.columns else "",
+            "intensity": str(day_df["intensity"].iloc[0]) if "intensity" in day_df.columns else "",
+            "date": target_d,
+            "available_dates": dates,
+            "n_actual_holidays": int(day_df["is_holiday"].sum()),
+            "counties": counties_out,
         }
 
 

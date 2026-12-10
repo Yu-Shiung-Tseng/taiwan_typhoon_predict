@@ -34,7 +34,7 @@ Unlike generic weather apps that only show raw rainfall/wind forecasts, this too
 
 ## Brand Commitments
 
-- **Visual direction (user-confirmed):** Strict Editorial Design (編輯式設計) — open unboxed white publication canvas (`border-radius: 0`), asymmetric column proportions, bold typographic size tension, hairline rules and deliberate negative space, strictly 1 primary ink (`#111820`) + 1 alert accent (`#C83226`) + neutrals, maximum 2 font families (`Noto Sans TC` + `IBM Plex Mono`), zero cards, zero shadows, zero pills, zero decorative icons, and independent narrative layouts per tab while preserving the 4-required-field simplicity.
+- **Visual direction (user-confirmed):** Taiwanese Maritime Isobar Cartography — real interactive 22-county Taiwan SVG map on a Pacific sea-chart ocean frame (`#DCE6EC`), live-first (no blank empty state), Taiwanese Beaufort wind-grade and rainfall sliders, 23-typhoon historical replay, and unified native SVG calibration & weather-curve charts matching the exact page typography and colors.
 - **Language:** Traditional Chinese (`zh-Hant`), plain, direct civic tone free of academic jargon on the primary screen.
 
 ## Evidence on Hand

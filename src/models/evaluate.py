@@ -126,6 +126,58 @@ def compute_classification_metrics(
     }
 
 
+def compute_calibration_summary(
+    y_true: np.ndarray | pd.Series,
+    y_prob: np.ndarray | pd.Series,
+    *,
+    n_bins: int = 5,
+) -> list[dict[str, Any]]:
+    """Compute binned probability calibration table (predicted mean vs actual holiday rate)."""
+    yt = np.asarray(y_true, dtype=int)
+    yp = np.asarray(y_prob, dtype=float)
+    edges = np.linspace(0.0, 1.0, n_bins + 1)
+    bins: list[dict[str, Any]] = []
+    for i in range(n_bins):
+        lo, hi = float(edges[i]), float(edges[i + 1])
+        mask = (yp >= lo) & (yp <= hi if i == n_bins - 1 else yp < hi)
+        cnt = int(mask.sum())
+        bins.append(
+            {
+                "bin_label": f"{int(lo * 100)}–{int(hi * 100)}%",
+                "count": cnt,
+                "mean_predicted_pct": round(float(yp[mask].mean()) * 100.0, 1) if cnt > 0 else None,
+                "actual_holiday_pct": round(float(yt[mask].mean()) * 100.0, 1) if cnt > 0 else None,
+            }
+        )
+    return bins
+
+
+def compute_weather_curve_series(
+    model_pipeline: Any,
+    X_ref: pd.DataFrame,
+    *,
+    n_points: int = 41,
+) -> dict[str, Any]:
+    """Return structured weather-ratio probability curves for native SVG rendering."""
+    wx_cols = [c for c in ("avg_rain_ratio", "avg_wind_ratio", "max_gust_ratio") if c in X_ref.columns]
+    baseline = X_ref.median(numeric_only=True)
+    # Set binary macro-region & weekend controls to clean baseline (weekday, Northern Taiwan)
+    for bcol in ("is_weekend_or_holiday", "region_central", "region_south", "region_east", "region_offshore"):
+        if bcol in baseline.index:
+            baseline[bcol] = 0.0
+    grid = np.linspace(0.0, 160.0, n_points)
+    series: dict[str, list[float]] = {}
+    for col in wx_cols:
+        sim = pd.DataFrame([baseline.to_dict()] * len(grid))[X_ref.columns]
+        sim[col] = grid
+        probs = model_pipeline.predict_proba(sim)[:, 1] * 100.0
+        series[col] = [round(float(v), 2) for v in probs]
+    return {
+        "x_ratios": [round(float(x), 1) for x in grid],
+        "series": series,
+    }
+
+
 def extract_statsmodels_logit_summary(
     result: Any,
     *,
@@ -133,6 +185,7 @@ def extract_statsmodels_logit_summary(
     n_samples: int,
     y_true: np.ndarray,
     fit_method: str = "mle",
+    se_type: str = "standard",
 ) -> tuple[pd.DataFrame, dict[str, Any]]:
     """Build Chen (2024 Table 4)-style B, S.E., p-value, Exp(B), and goodness-of-fit summary."""
     params = result.params
@@ -185,6 +238,7 @@ def extract_statsmodels_logit_summary(
     fit_stats: dict[str, Any] = {
         "model": model_name,
         "fit_method": fit_method,
+        "se_type": se_type,
         "n_samples": int(n_samples),
         "log_likelihood": round(llf, 3) if not np.isnan(llf) else None,
         "neg2_log_likelihood": round(-2.0 * llf, 3) if not np.isnan(llf) else None,

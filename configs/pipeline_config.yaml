@@ -61,6 +61,9 @@ weather_aggregation:
   wind_station_types:
     - surface_manned     # 局屬地面氣象站 (46xxxx)
     - auto_weather       # 自動氣象站 (C0xxxx)；自動雨量站無風速儀器，不可補 0
+  # 排除高海拔高山無人稜線測站（如玉山風口 3860m、奇萊稜線 3344m）對平地通勤風速/陣風之干擾；
+  # 降雨量仍納入全縣市平地＋山區所有測站，與法定平地/山區均值基準一致。
+  wind_max_altitude_m: 500.0
   # 中央氣象署常見缺值／異常標記
   missing_tokens:
     - ""

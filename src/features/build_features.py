@@ -44,9 +44,16 @@ logger = logging.getLogger(__name__)
 
 WEATHER_RATIO_FEATURES: tuple[str, ...] = (
     "avg_rain_ratio",
-    "max_rain_ratio",
     "avg_wind_ratio",
     "max_gust_ratio",
+)
+
+# Retained in features_dataset.csv for diagnostic inspection, excluded from model training:
+# - `max_rain_ratio`: high collinearity with `avg_rain_ratio` (VIF > 5 -> negative sign flip)
+# - `days_to_election`: only 66 unique dates across 8 years -> tree models memorize storm dates
+DIAGNOSTIC_ONLY_FEATURES: tuple[str, ...] = (
+    "max_rain_ratio",
+    "days_to_election",
 )
 
 POLITICAL_FEATURES: tuple[str, ...] = (
@@ -55,8 +62,14 @@ POLITICAL_FEATURES: tuple[str, ...] = (
     "mayor_age",
     "tenure_ratio",
     "is_election_period",
-    "days_to_election",
     "corp_donation_ratio",
+)
+
+REGION_CONTROL_FEATURES: tuple[str, ...] = (
+    "region_central",
+    "region_south",
+    "region_east",
+    "region_offshore",
 )
 
 DISASTER_MEMORY_FEATURES: tuple[str, ...] = (
@@ -78,6 +91,7 @@ OPTIONAL_LINKAGE_FEATURES: tuple[str, ...] = ("neighbor_holiday_flag",)
 ALL_MODEL_FEATURES: tuple[str, ...] = (
     WEATHER_RATIO_FEATURES
     + POLITICAL_FEATURES
+    + REGION_CONTROL_FEATURES
     + DISASTER_MEMORY_FEATURES
     + SOCIOECON_CONTROL_FEATURES
 )
@@ -95,6 +109,10 @@ FEATURE_LABELS_ZH: dict[str, str] = {
     "is_election_period": "選舉年或其前一年",
     "days_to_election": "距下次縣市長選舉天數",
     "corp_donation_ratio": "企業政治獻金比率 (%)",
+    "region_central": "中部縣市（相對北部）",
+    "region_south": "南部縣市（相對北部）",
+    "region_east": "東部縣市（相對北部）",
+    "region_offshore": "離島縣市（相對北部）",
     "prev_casualties": "前次陸警傷亡失蹤數",
     "prev_agri_loss": "前次陸警農產損失 (千萬元)",
     "dependency_ratio": "前一年扶養比 (%)",
@@ -105,6 +123,24 @@ FEATURE_LABELS_ZH: dict[str, str] = {
     "is_weekend_or_holiday": "當日是否例假日",
     "neighbor_holiday_flag": "相鄰縣市連動放假",
 }
+
+_REGION_CODE_MAP: dict[str, str] = {
+    "中部": "region_central",
+    "南部": "region_south",
+    "東部": "region_east",
+    "離島": "region_offshore",
+}
+
+
+def compute_region_controls(county: str, thresholds_cfg: dict[str, Any] | None = None) -> dict[str, float]:
+    """Return macro-region indicator flags (Northern Taiwan = reference baseline)."""
+    cfg = thresholds_cfg if thresholds_cfg is not None else load_county_thresholds()
+    canon = normalize_county(county)
+    region_zh = str(cfg["counties"].get(canon, {}).get("region", "北部"))
+    return {
+        col: (1.0 if _REGION_CODE_MAP.get(region_zh) == col else 0.0)
+        for col in REGION_CONTROL_FEATURES
+    }
 
 
 def compute_election_features(
@@ -310,6 +346,12 @@ def build_features(
     elec_pairs = [compute_election_features(d, election_dates) for d in df["date"]]
     df["is_election_period"] = [p[0] for p in elec_pairs]
     df["days_to_election"] = [p[1] for p in elec_pairs]
+
+    # 2b. Macro-region control indicators (Northern Taiwan = baseline)
+    region_rows = [compute_region_controls(c, t_cfg) for c in df["county"]]
+    region_df = pd.DataFrame(region_rows, index=df.index)
+    for col in REGION_CONTROL_FEATURES:
+        df[col] = region_df[col]
 
     # 3. Coerce remaining numeric modeling columns cleanly
     numeric_cols = (

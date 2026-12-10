@@ -7,20 +7,34 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&family=Noto+Sans+TC:wght@400;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
   <style>
     :root {
-      --ink: #111820;
-      --ink-hover: #24303d;
-      --accent: #c83226;
+      --navy: #102a3a;
+      --navy-hover: #0a1c27;
+      --masthead-sub: #c5d6e0;
       --canvas: #ffffff;
-      --track: #f2f4f6;
-      --rule: #d8dde3;
-      --rule-strong: #8e98a4;
-      --ink-2: #454f59;
-      --ink-muted: #596470;
+      --sea: #dce6ec;
+      --graticule: #b9cbd6;
+      --land: #f2f4f6;
+      --land-hover: #e2e9ee;
+      --track: #e8eef2;
+      --rule: #cfd8df;
+      --rule-strong: #7a8e9d;
+      --ink: #102a3a;
+      --ink-2: #3d5263;
+      --ink-muted: #526675;
+
+      --crimson: #b5231b;
+      --coral: #de6a49;
+      --crimson-wash: #fceceb;
+      --ochre: #9a4d00;
+      --ochre-fill: #e5a94e;
+      --ochre-wash: #fdf4e6;
+      --teal: #145e52;
+      --teal-wash: #e8f3f0;
 
       --font-sans: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
       --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
@@ -29,33 +43,31 @@
 
     *, *::before, *::after {
       box-sizing: border-box;
-      border-radius: 0px;
     }
 
     ::selection {
-      background: var(--ink);
+      background: var(--navy);
       color: var(--canvas);
     }
 
     html {
       scroll-behavior: smooth;
-      text-underline-offset: 4px;
+      text-underline-offset: 3px;
     }
 
     body {
       margin: 0;
       font-family: var(--font-sans);
       font-size: 0.9375rem;
-      font-weight: 400;
-      line-height: 1.65;
+      line-height: 1.6;
       color: var(--ink);
       background: var(--canvas);
-      caret-color: var(--ink);
+      caret-color: var(--navy);
       -webkit-font-smoothing: antialiased;
     }
 
     :focus-visible {
-      outline: 2px solid var(--ink);
+      outline: 2px solid var(--navy);
       outline-offset: 2px;
     }
 
@@ -64,85 +76,90 @@
       font-variant-numeric: tabular-nums;
     }
 
-    /* Open Editorial Masthead */
+    /* Top Maritime Masthead */
     .masthead {
       position: sticky;
       top: 0;
-      z-index: 30;
-      background: var(--canvas);
-      border-bottom: 2px solid var(--ink);
+      z-index: 40;
+      background: var(--navy);
+      color: var(--canvas);
+      border-bottom: 1px solid var(--navy-hover);
     }
 
     .masthead-inner {
-      max-width: 1120px;
+      max-width: 1200px;
       margin: 0 auto;
-      padding: 18px 32px;
+      padding: 12px 24px;
       display: flex;
-      align-items: baseline;
+      align-items: center;
       justify-content: space-between;
-      gap: 24px;
+      gap: 16px;
     }
 
-    .brand-group {
+    .brand-block {
       display: flex;
       align-items: baseline;
-      gap: 16px;
+      gap: 14px;
       min-width: 0;
     }
 
     .brand-title {
-      font-size: 1rem;
+      font-size: 0.9375rem;
       font-weight: 700;
-      letter-spacing: -0.015em;
-      color: var(--ink);
+      color: var(--canvas);
       white-space: nowrap;
+      letter-spacing: -0.01em;
     }
 
-    .brand-scope {
+    .brand-meta {
       font-family: var(--font-mono);
       font-variant-numeric: tabular-nums;
       font-size: 0.75rem;
       font-weight: 600;
-      color: var(--ink-muted);
+      color: var(--masthead-sub);
       white-space: nowrap;
     }
 
-    .nav-tabs {
+    .main-tabs {
       display: flex;
-      align-items: baseline;
-      gap: 28px;
+      gap: 20px;
       flex-shrink: 0;
     }
 
-    .nav-tab {
+    .main-tab {
       border: 0;
       border-bottom: 2px solid transparent;
       background: transparent;
-      color: var(--ink-muted);
+      color: var(--masthead-sub);
       font-family: inherit;
-      font-size: 0.9375rem;
+      font-size: 0.8125rem;
       font-weight: 600;
-      padding: 4px 0 6px;
+      padding: 6px 0;
       cursor: pointer;
       transition: color 0.15s ease, border-color 0.15s ease;
       white-space: nowrap;
     }
 
-    .nav-tab:hover {
-      color: var(--ink);
+    .main-tab:hover {
+      color: var(--canvas);
     }
 
-    .nav-tab.active {
-      color: var(--ink);
+    .main-tab.active {
+      color: var(--canvas);
       font-weight: 700;
-      border-bottom-color: var(--accent);
+      border-bottom-color: var(--ochre-fill);
     }
 
-    /* Main Editorial Canvas */
+    .main-tab:focus-visible {
+      outline: 2px solid var(--canvas);
+      outline-offset: 2px;
+    }
+
+    /* Main Workspace Container */
     main {
-      max-width: 1120px;
+      max-width: 1200px;
       margin: 0 auto;
-      padding: 40px 32px 72px;
+      padding: 24px 24px 64px;
     }
 
     .panel {
@@ -153,508 +170,690 @@
       display: block;
     }
 
-    /* Page Lead (Asymmetric Left-Weighted Headline, Deliberate Negative Space) */
-    .page-lead {
-      padding-bottom: 28px;
-      margin-bottom: 40px;
-      border-bottom: 1px solid var(--rule);
-    }
-
-    .page-title {
-      margin: 0 0 10px;
-      font-size: 2rem;
-      font-weight: 700;
-      line-height: 1.25;
-      letter-spacing: -0.025em;
-      color: var(--ink);
-      max-width: 24ch;
-    }
-
-    .page-desc {
-      margin: 0;
-      font-size: 0.9375rem;
-      color: var(--ink-2);
-      max-width: 58ch;
-    }
-
-    /* TAB 1: Asymmetric 360px / 1fr Open Editorial Workspace */
-    .forecast-grid {
-      display: grid;
-      grid-template-columns: minmax(300px, 360px) 1fr;
-      gap: 56px;
-      align-items: start;
-    }
-
-    .input-col {
-      min-width: 0;
-    }
-
-    .output-col {
-      min-width: 0;
-      padding-left: 56px;
-      border-left: 1px solid var(--rule);
-      scroll-margin-top: 76px;
-    }
-
-    .col-header {
+    /* Mode Strip Above Map Workbench */
+    .mode-strip {
       display: flex;
       align-items: baseline;
       justify-content: space-between;
       gap: 16px;
-      padding-bottom: 12px;
+      flex-wrap: wrap;
+      padding-bottom: 16px;
       margin-bottom: 24px;
-      border-bottom: 1px solid var(--ink);
+      border-bottom: 1px solid var(--rule);
     }
 
-    .section-h2 {
-      margin: 0;
-      font-size: 1.25rem;
-      font-weight: 700;
-      line-height: 1.35;
-      letter-spacing: -0.015em;
-      color: var(--ink);
-    }
-
-    /* Inline Underlined Scenario Triggers (Zero Pill Buttons) */
-    .preset-bar {
+    .mode-heading-group {
       display: flex;
       align-items: baseline;
-      gap: 16px;
+      gap: 24px;
       flex-wrap: wrap;
     }
 
-    .preset-trigger {
+    .page-h1 {
+      margin: 0;
+      font-size: 1.75rem;
+      font-weight: 700;
+      line-height: 1.3;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .mode-switch {
+      display: inline-flex;
+      gap: 16px;
+    }
+
+    .mode-btn {
       border: 0;
       border-bottom: 2px solid transparent;
       background: transparent;
       color: var(--ink-muted);
       font-family: inherit;
-      font-size: 0.8125rem;
-      font-weight: 600;
-      padding: 4px 0;
-      min-height: 32px;
-      cursor: pointer;
-      transition: color 0.15s ease, border-color 0.15s ease;
-    }
-
-    .preset-trigger:hover {
-      color: var(--ink);
-    }
-
-    .preset-trigger.active {
-      color: var(--ink);
-      font-weight: 700;
-      border-bottom-color: var(--accent);
-    }
-
-    /* Open Underline Inputs (Zero Rounded Rectangles) */
-    .field {
-      margin-bottom: 22px;
-    }
-
-    .field-pair {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 24px;
-    }
-
-    .field label {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 8px;
-      font-size: 0.8125rem;
-      font-weight: 600;
-      color: var(--ink);
-      margin-bottom: 4px;
-    }
-
-    .req {
-      color: var(--accent);
-      margin-left: 2px;
-    }
-
-    .live-ratio {
-      font-family: var(--font-mono);
-      font-variant-numeric: tabular-nums;
-      font-size: 0.75rem;
-      font-weight: 600;
-      color: var(--ink-muted);
-      display: none;
-    }
-
-    .live-ratio.show {
-      display: inline;
-    }
-
-    .live-ratio.over {
-      color: var(--accent);
-      font-weight: 700;
-    }
-
-    input, select {
-      width: 100%;
-      min-height: 44px;
-      font-family: var(--font-sans);
       font-size: 0.9375rem;
-      padding: 10px 0;
-      border: 0;
-      border-bottom: 1px solid var(--rule-strong);
-      background: transparent;
-      color: var(--ink);
-      transition: border-color 0.15s ease;
-    }
-
-    input[type="number"], input[type="date"] {
-      font-family: var(--font-mono);
-      font-variant-numeric: tabular-nums;
-    }
-
-    input::placeholder {
-      font-family: var(--font-sans);
-      color: var(--ink-muted);
-      opacity: 1;
-      font-size: 0.8125rem;
-    }
-
-    input:hover, select:hover {
-      border-bottom-color: var(--ink);
-    }
-
-    input:focus, select:focus {
-      outline: none;
-      border-bottom: 2px solid var(--ink);
-      padding-bottom: 9px;
-    }
-
-    .county-meta {
-      margin: -12px 0 26px;
-      padding: 10px 0 12px;
-      border-bottom: 1px solid var(--rule);
-      font-size: 0.75rem;
-      font-weight: 600;
-      color: var(--ink-2);
-      display: grid;
-      gap: 4px;
-    }
-
-    .county-meta strong {
-      color: var(--ink);
-      font-weight: 700;
-    }
-
-    /* Hairline Optional Disclosure */
-    details.opt-section {
-      margin: 26px 0 28px;
-      border-top: 1px solid var(--rule);
-      border-bottom: 1px solid var(--rule);
-    }
-
-    details.opt-section summary {
-      list-style: none;
-      cursor: pointer;
-      padding: 14px 0;
-      min-height: 44px;
-      font-size: 0.8125rem;
-      font-weight: 600;
-      color: var(--ink-2);
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 12px;
-      user-select: none;
-    }
-
-    details.opt-section summary::-webkit-details-marker {
-      display: none;
-    }
-
-    details.opt-section summary:hover {
-      color: var(--ink);
-    }
-
-    .toggle-sign {
-      font-family: var(--font-mono);
-      font-size: 1rem;
-      font-weight: 600;
-      color: var(--ink);
-      line-height: 1;
-    }
-
-    details.opt-section[open] .toggle-sign::before {
-      content: "−";
-    }
-
-    details.opt-section:not([open]) .toggle-sign::before {
-      content: "+";
-    }
-
-    .override-note {
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      font-weight: 700;
-      color: var(--accent);
-      margin-left: 8px;
-      display: none;
-    }
-
-    .override-note.show {
-      display: inline;
-    }
-
-    .opt-body {
-      padding: 4px 0 18px;
-    }
-
-    .opt-hint {
-      margin: 0 0 18px;
-      font-size: 0.75rem;
-      font-weight: 600;
-      color: var(--ink-muted);
-    }
-
-    /* Asymmetric Action Bar */
-    .err-line {
-      display: none;
-      margin: 0 0 16px;
-      padding: 8px 0;
-      border-top: 1px solid var(--accent);
-      border-bottom: 1px solid var(--accent);
-      color: var(--accent);
-      font-size: 0.8125rem;
-      font-weight: 600;
-    }
-
-    .action-bar {
-      display: flex;
-      align-items: center;
-      gap: 24px;
-    }
-
-    .btn-primary {
-      flex: 1;
-      min-height: 48px;
-      border: 1px solid var(--ink);
-      background: var(--ink);
-      color: var(--canvas);
-      font-family: inherit;
-      font-size: 0.9375rem;
-      font-weight: 700;
-      padding: 13px 24px;
-      cursor: pointer;
-      transition: background 0.15s ease;
-    }
-
-    .btn-primary:hover {
-      background: var(--ink-hover);
-    }
-
-    .btn-primary:disabled {
-      opacity: 0.55;
-      cursor: wait;
-    }
-
-    .btn-text {
-      border: 0;
-      border-bottom: 1px solid var(--ink);
-      background: transparent;
-      color: var(--ink);
-      font-family: inherit;
-      font-size: 0.8125rem;
       font-weight: 600;
       padding: 6px 0;
       min-height: 36px;
       cursor: pointer;
       transition: color 0.15s ease, border-color 0.15s ease;
-      white-space: nowrap;
     }
 
-    .btn-text:hover {
-      color: var(--accent);
-      border-bottom-color: var(--accent);
-    }
-
-    .btn-text.copied {
-      color: var(--accent);
-      border-bottom-color: var(--accent);
-    }
-
-    /* Empty State (Pure Typographic Editorial Index, Zero Icons/Cards) */
-    .empty-stage {
-      padding-top: 4px;
-    }
-
-    .empty-heading {
-      margin: 0 0 10px;
-      font-size: 1.25rem;
-      font-weight: 700;
+    .mode-btn:hover {
       color: var(--ink);
     }
 
-    .empty-copy {
-      margin: 0 0 28px;
-      font-size: 0.9375rem;
-      color: var(--ink-2);
-      max-width: 48ch;
-    }
-
-    .empty-index {
-      margin: 0;
-      padding: 0;
-      list-style: none;
-      border-top: 1px solid var(--ink);
-    }
-
-    .empty-index li {
-      padding: 16px 0;
-      border-bottom: 1px solid var(--rule);
-      display: grid;
-      grid-template-columns: 140px 1fr;
-      gap: 20px;
-      align-items: baseline;
-    }
-
-    .empty-term {
-      font-size: 0.8125rem;
-      font-weight: 700;
+    .mode-btn.active {
       color: var(--ink);
+      font-weight: 700;
+      border-bottom-color: var(--crimson);
     }
 
-    .empty-detail {
-      font-size: 0.8125rem;
-      color: var(--ink-2);
-    }
-
-    /* Result Stage: Open High-Tension Editorial Verdict */
-    .verdict-head {
+    .benchmark-strip {
       display: flex;
       align-items: baseline;
-      justify-content: space-between;
-      gap: 16px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--ink);
-      margin-bottom: 24px;
+      gap: 14px;
+      flex-wrap: wrap;
     }
 
-    .verdict-loc {
-      font-size: 1rem;
-      font-weight: 700;
-      color: var(--ink);
-    }
-
-    .verdict-hero {
-      display: grid;
-      grid-template-columns: auto 1fr;
-      gap: 16px 32px;
-      align-items: end;
-      margin-bottom: 20px;
-    }
-
-    .prob-figure {
-      font-family: var(--font-mono);
-      font-variant-numeric: tabular-nums;
-      font-size: 4.5rem;
-      font-weight: 700;
-      line-height: 1;
-      letter-spacing: -0.04em;
-      color: var(--ink);
-    }
-
-    .verdict-hero.high .prob-figure {
-      color: var(--accent);
-    }
-
-    .verdict-hero.low .prob-figure {
-      color: var(--ink-2);
-    }
-
-    .verdict-summary {
-      padding-bottom: 6px;
-    }
-
-    .verdict-call {
-      font-size: 1.25rem;
-      font-weight: 700;
-      line-height: 1.3;
-      color: var(--ink);
-    }
-
-    .verdict-hero.high .verdict-call {
-      color: var(--accent);
-    }
-
-    .verdict-hero.low .verdict-call {
-      color: var(--ink-2);
-    }
-
-    .verdict-ref {
-      margin-top: 4px;
-      font-family: var(--font-mono);
-      font-variant-numeric: tabular-nums;
+    .benchmark-label {
       font-size: 0.75rem;
       font-weight: 600;
       color: var(--ink-muted);
     }
 
-    .prob-bar-track {
-      height: 5px;
-      background: var(--track);
-      margin-bottom: 36px;
+    .bench-btn {
+      border: 0;
+      border-bottom: 1px solid var(--rule-strong);
+      background: transparent;
+      color: var(--ink-2);
+      font-family: inherit;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      padding: 4px 0;
+      cursor: pointer;
+      transition: color 0.15s ease, border-color 0.15s ease;
     }
 
-    .prob-bar-fill {
-      height: 100%;
-      background: var(--ink);
-      transition: width 0.25s var(--ease-out);
+    .bench-btn:hover, .bench-btn.active {
+      color: var(--crimson);
+      border-bottom-color: var(--crimson);
     }
 
-    .prob-bar-fill.high {
-      background: var(--accent);
+    /* Asymmetric Cartographic Workbench (Left Taiwan Map / Right Live Decision Panel) */
+    .workbench {
+      display: grid;
+      grid-template-columns: minmax(340px, 430px) 1fr;
+      gap: 40px;
+      align-items: start;
     }
 
-    .prob-bar-fill.low {
-      background: var(--rule-strong);
+    /* Left Column: Taiwan Maritime Sea-Chart Map */
+    .map-stage {
+      min-width: 0;
     }
 
-    /* Editorial Sub-sections on Result Stage */
-    .result-block {
-      padding-top: 24px;
-      margin-top: 32px;
-      border-top: 1px solid var(--rule);
+    .replay-toolbar {
+      display: none;
+      margin-bottom: 14px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--rule);
     }
 
-    .result-block.lead-rule {
-      margin-top: 0;
-      border-top-color: var(--ink);
+    .replay-toolbar.show {
+      display: block;
     }
 
-    .sub-row {
+    .replay-row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .replay-select {
+      flex: 1;
+      min-width: 180px;
+      min-height: 40px;
+      font-family: var(--font-sans);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--ink);
+      background: var(--canvas);
+      border: 1px solid var(--rule-strong);
+      border-radius: 2px;
+      padding: 6px 10px;
+    }
+
+    .date-strip {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .date-btn {
+      border: 1px solid var(--rule);
+      border-radius: 2px;
+      background: var(--canvas);
+      color: var(--ink-2);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 5px 9px;
+      min-height: 32px;
+      cursor: pointer;
+    }
+
+    .date-btn:hover {
+      border-color: var(--navy);
+      color: var(--ink);
+    }
+
+    .date-btn.active {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: var(--canvas);
+    }
+
+    .layer-toggle {
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .layer-btn {
+      border: 0;
+      border-bottom: 2px solid transparent;
+      background: transparent;
+      color: var(--ink-muted);
+      font-family: inherit;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 3px 0;
+      cursor: pointer;
+    }
+
+    .layer-btn.active {
+      color: var(--ink);
+      font-weight: 700;
+      border-bottom-color: var(--navy);
+    }
+
+    .map-frame {
+      background: var(--sea);
+      border: 1px solid var(--graticule);
+      padding: 12px;
+      position: relative;
+    }
+
+    .map-header-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 6px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--ink-2);
+    }
+
+    .map-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      user-select: none;
+    }
+
+    .county-poly {
+      fill: var(--land);
+      fill-rule: evenodd;
+      stroke: var(--ink-muted);
+      stroke-width: 0.85;
+      stroke-linejoin: round;
+      cursor: pointer;
+      transition: fill 0.18s var(--ease-out), stroke-width 0.12s ease;
+    }
+
+    .county-poly:hover {
+      filter: brightness(0.95);
+      stroke: var(--navy);
+      stroke-width: 1.6;
+    }
+
+    .county-poly.selected {
+      stroke: var(--navy);
+      stroke-width: 2.3;
+    }
+
+    .graticule-line {
+      stroke: var(--graticule);
+      stroke-width: 0.7;
+      stroke-dasharray: 3 3;
+    }
+
+    .graticule-text {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 600;
+      fill: var(--ink-muted);
+    }
+
+    .inset-rect {
+      fill: var(--sea);
+      stroke: var(--rule-strong);
+      stroke-width: 0.9;
+      stroke-dasharray: 2 2;
+    }
+
+    .inset-label {
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      font-weight: 700;
+      fill: var(--ink-2);
+    }
+
+    .map-hover-readout {
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px solid var(--graticule);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--ink);
+      min-height: 28px;
+    }
+
+    .map-legend {
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .legend-swatches {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .swatch-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .swatch-box {
+      width: 12px;
+      height: 10px;
+      display: inline-block;
+      border: 1px solid var(--rule-strong);
+    }
+
+    /* Right Column: Live Forecast / Replay Decision Stage */
+    .decision-stage {
+      min-width: 0;
+      scroll-margin-top: 68px;
+    }
+
+    .verdict-header {
       display: flex;
       align-items: baseline;
       justify-content: space-between;
       gap: 12px;
       flex-wrap: wrap;
-      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--navy);
+      margin-bottom: 18px;
     }
 
-    .sub-h3 {
-      margin: 0;
-      font-size: 1rem;
+    .county-picker-inline {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .county-select-inline {
+      font-family: var(--font-sans);
+      font-size: 1.1875rem;
+      font-weight: 700;
+      color: var(--ink);
+      background: transparent;
+      border: 0;
+      border-bottom: 1px solid var(--rule-strong);
+      padding: 2px 4px 2px 0;
+      min-height: 36px;
+      cursor: pointer;
+    }
+
+    .county-brief {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .link-action {
+      border: 0;
+      border-bottom: 1px solid var(--navy);
+      background: transparent;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      padding: 3px 0;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .link-action:hover {
+      color: var(--crimson);
+      border-bottom-color: var(--crimson);
+    }
+
+    .link-action.done {
+      color: var(--teal);
+      border-bottom-color: var(--teal);
+    }
+
+    /* Hero Probability Readout */
+    .prob-row {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 12px 28px;
+      align-items: end;
+      margin-bottom: 14px;
+    }
+
+    .prob-big {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 3.5rem;
+      font-weight: 700;
+      line-height: 1.02;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+    }
+
+    .prob-row.high .prob-big { color: var(--crimson); }
+    .prob-row.medium .prob-big { color: var(--ochre); }
+    .prob-row.low .prob-big { color: var(--teal); }
+
+    .prob-detail {
+      padding-bottom: 4px;
+    }
+
+    .verdict-text {
+      font-size: 1.1875rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+
+    .prob-row.high .verdict-text { color: var(--crimson); }
+    .prob-row.medium .verdict-text { color: var(--ochre); }
+    .prob-row.low .verdict-text { color: var(--teal); }
+
+    .logit-compare {
+      margin-top: 4px;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .meter-track {
+      height: 6px;
+      background: var(--track);
+      margin-bottom: 24px;
+    }
+
+    .meter-fill {
+      height: 100%;
+      background: var(--navy);
+      transition: width 0.2s var(--ease-out);
+    }
+
+    .meter-fill.high { background: var(--crimson); }
+    .meter-fill.medium { background: var(--ochre-fill); }
+    .meter-fill.low { background: var(--teal); }
+
+    /* Taiwanese Beaufort & Rain Interactive Controls */
+    .controls-block {
+      padding: 20px 0 22px;
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+      margin-bottom: 24px;
+    }
+
+    .slider-item {
+      margin-bottom: 18px;
+    }
+
+    .slider-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .slider-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+
+    .slider-name {
+      font-size: 0.8125rem;
       font-weight: 700;
       color: var(--ink);
     }
 
-    .legal-callout {
+    .slider-status {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--ink-2);
+    }
+
+    .slider-status.over {
+      color: var(--crimson);
+      font-weight: 700;
+    }
+
+    .slider-row {
+      display: grid;
+      grid-template-columns: 1fr 94px;
+      gap: 14px;
+      align-items: center;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      margin: 0;
+      accent-color: var(--navy);
+      cursor: pointer;
+      height: 28px;
+    }
+
+    .num-inline {
+      width: 100%;
+      min-height: 36px;
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
       font-size: 0.8125rem;
+      font-weight: 600;
+      text-align: right;
+      padding: 6px 8px;
+      border: 1px solid var(--rule-strong);
+      border-radius: 2px;
+      background: var(--canvas);
+      color: var(--ink);
+    }
+
+    .num-inline:focus {
+      outline: none;
+      border-color: var(--navy);
+    }
+
+    .slider-ticks {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      margin-top: 2px;
+      padding-right: 108px;
+    }
+
+    .tick-legal {
+      color: var(--crimson);
+      font-weight: 700;
+    }
+
+    /* Optional Political What-If Disclosure */
+    details.drawer {
+      margin-top: 18px;
+      padding-top: 12px;
+      border-top: 1px solid var(--rule);
+    }
+
+    details.drawer summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      font-size: 0.8125rem;
+      font-weight: 700;
+      color: var(--ink-2);
+      padding: 6px 0;
+      user-select: none;
+    }
+
+    details.drawer summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.drawer summary:hover {
+      color: var(--ink);
+    }
+
+    .drawer-sign {
+      font-family: var(--font-mono);
+      font-size: 0.9375rem;
+      color: var(--ink);
+    }
+
+    details.drawer[open] .drawer-sign::before { content: "−"; }
+    details.drawer:not([open]) .drawer-sign::before { content: "+"; }
+
+    .opt-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px 20px;
+      padding-top: 12px;
+    }
+
+    .opt-field label {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--ink-2);
+      margin-bottom: 4px;
+    }
+
+    .opt-field input, .opt-field select {
+      width: 100%;
+      min-height: 38px;
+      font-family: var(--font-sans);
+      font-size: 0.8125rem;
+      padding: 6px 8px;
+      border: 1px solid var(--rule-strong);
+      border-radius: 2px;
+      background: var(--canvas);
+      color: var(--ink);
+    }
+
+    .opt-field input::placeholder {
+      color: var(--ink-muted);
+      opacity: 1;
+    }
+
+    .override-count {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--crimson);
+      margin-left: 8px;
+      display: none;
+    }
+
+    .override-count.show {
+      display: inline;
+    }
+
+    /* Balanced Full-Width Analytical Breakdown Below Map Workbench */
+    .breakdown-band {
+      margin-top: 28px;
+      padding-top: 24px;
+      border-top: 1px solid var(--rule);
+    }
+
+    .breakdown-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: start;
+    }
+
+    .replay-table-band {
+      display: none;
+      margin-top: 28px;
+      padding-top: 24px;
+      border-top: 1px solid var(--rule);
+    }
+
+    .replay-table-band.show {
+      display: block;
+    }
+
+    .breakdown-band.hide {
+      display: none;
+    }
+
+    /* Statutory Threshold Ruler + Top-3 SHAP */
+    .sub-block {
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid var(--rule);
+    }
+
+    .sub-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .section-h2 {
+      margin: 0;
+      font-size: 1.1875rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .sub-h3 {
+      margin: 0;
+      font-size: 0.9375rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .legal-note {
+      font-size: 0.75rem;
       font-weight: 700;
       color: var(--ink-2);
     }
 
-    .legal-callout.met {
-      color: var(--accent);
+    .legal-note.met {
+      color: var(--crimson);
     }
 
-    /* Signature Functional Data Viz: Statutory Threshold Ruler */
     .ruler-scale {
       position: relative;
       display: flex;
@@ -663,10 +862,10 @@
       font-size: 0.75rem;
       font-weight: 600;
       color: var(--ink-muted);
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
-    .ruler-scale-datum {
+    .ruler-datum-lbl {
       position: absolute;
       left: 66.67%;
       transform: translateX(-50%);
@@ -675,170 +874,177 @@
       font-weight: 700;
     }
 
-    .ruler-list {
+    .bar-stack {
       display: grid;
-      gap: 16px;
+      gap: 13px;
     }
 
-    .ruler-meta {
+    .bar-head {
       display: flex;
       justify-content: space-between;
       align-items: baseline;
-      gap: 12px;
-      margin-bottom: 6px;
+      gap: 10px;
+      font-size: 0.8125rem;
+      margin-bottom: 5px;
     }
 
-    .ruler-name {
-      font-size: 0.8125rem;
+    .bar-name {
       font-weight: 600;
       color: var(--ink);
     }
 
-    .ruler-raw {
+    .bar-sub {
       font-family: var(--font-mono);
       font-size: 0.75rem;
-      font-weight: 600;
       color: var(--ink-muted);
-      margin-left: 8px;
+      margin-left: 6px;
     }
 
-    .ruler-pct {
+    .bar-val {
       font-family: var(--font-mono);
       font-variant-numeric: tabular-nums;
       font-size: 0.8125rem;
       font-weight: 700;
-      color: var(--ink);
       white-space: nowrap;
+      color: var(--ink);
     }
 
-    .ruler-pct.over {
-      color: var(--accent);
-    }
+    .bar-val.pos { color: var(--crimson); }
+    .bar-val.neg { color: var(--teal); }
 
     .ruler-track {
       position: relative;
-      height: 6px;
+      height: 7px;
       background: var(--track);
     }
 
     .ruler-fill {
       height: 100%;
-      background: var(--ink);
-      transition: width 0.25s var(--ease-out);
+      background: var(--navy);
+      transition: width 0.2s var(--ease-out);
     }
 
-    .ruler-fill.over {
-      background: var(--accent);
-    }
+    .ruler-fill.over { background: var(--crimson); }
 
-    .ruler-datum {
+    .ruler-tick {
       position: absolute;
-      top: -4px;
-      bottom: -4px;
+      top: -3px;
+      bottom: -3px;
       left: 66.67%;
       width: 2px;
-      background: var(--ink);
+      background: var(--navy);
     }
 
-    /* Factor Bars (Strictly 2 Functional Colors: Accent Push vs Ink Pull) */
-    .factor-list {
-      display: grid;
-      gap: 16px;
-    }
-
-    .factor-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 12px;
-      margin-bottom: 6px;
-    }
-
-    .factor-label {
-      font-size: 0.8125rem;
-      font-weight: 600;
-      color: var(--ink);
-    }
-
-    .factor-num {
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      font-weight: 600;
-      color: var(--ink-muted);
-      margin-left: 8px;
-    }
-
-    .factor-dir {
-      font-family: var(--font-mono);
-      font-variant-numeric: tabular-nums;
-      font-size: 0.8125rem;
-      font-weight: 700;
-      white-space: nowrap;
-      color: var(--ink);
-    }
-
-    .factor-dir.pos {
-      color: var(--accent);
-    }
-
-    .bar-track {
-      height: 5px;
+    .thin-track {
+      height: 6px;
       background: var(--track);
     }
 
-    .bar-fill {
+    .thin-fill {
       height: 100%;
-      background: var(--ink);
+      background: var(--navy);
     }
 
-    .bar-fill.pos {
-      background: var(--accent);
-    }
+    .thin-fill.pos { background: var(--crimson); }
+    .thin-fill.neg { background: var(--teal); }
+    .thin-fill.ochre { background: var(--ochre-fill); }
+    .thin-fill.muted { background: var(--rule-strong); }
 
-    .bar-fill.muted {
-      background: var(--rule-strong);
-    }
-
-    /* Provenance & Tables */
-    details.inline-disclosure {
-      margin-top: 28px;
-      padding-top: 16px;
-      border-top: 1px solid var(--rule);
-    }
-
-    details.inline-disclosure summary {
-      list-style: none;
-      cursor: pointer;
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 12px;
-      font-size: 0.8125rem;
-      font-weight: 600;
-      color: var(--ink-2);
-      padding: 6px 0;
-      user-select: none;
-    }
-
-    details.inline-disclosure summary::-webkit-details-marker {
+    /* Replay Detail Panel */
+    .replay-panel {
       display: none;
     }
 
-    details.inline-disclosure summary:hover {
+    .replay-panel.show {
+      display: block;
+    }
+
+    .forecast-panel.hide {
+      display: none;
+    }
+
+    .replay-banner {
+      padding: 14px 16px;
+      background: var(--land);
+      border-left: 3px solid var(--navy);
+      margin-bottom: 20px;
+    }
+
+    .replay-banner.holiday {
+      background: var(--crimson-wash);
+      border-left-color: var(--crimson);
+    }
+
+    .replay-verdict-line {
+      font-size: 1.1875rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+
+    .replay-banner.holiday .replay-verdict-line {
+      color: var(--crimson);
+    }
+
+    .replay-quote {
+      font-size: 0.8125rem;
+      color: var(--ink-2);
+      margin: 6px 0 0;
+    }
+
+    .replay-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      padding: 16px 0;
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+      margin-bottom: 20px;
+    }
+
+    .rm-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .rm-val {
+      font-family: var(--font-mono);
+      font-size: 1.1875rem;
+      font-weight: 700;
       color: var(--ink);
     }
 
-    details.inline-disclosure[open] .toggle-sign::before {
-      content: "−";
+    .btn-navy {
+      border: 1px solid var(--navy);
+      background: var(--navy);
+      color: var(--canvas);
+      font-family: inherit;
+      font-size: 0.8125rem;
+      font-weight: 700;
+      padding: 11px 18px;
+      border-radius: 2px;
+      cursor: pointer;
     }
 
-    details.inline-disclosure:not([open]) .toggle-sign::before {
-      content: "+";
+    .btn-navy:hover {
+      background: var(--navy-hover);
     }
 
+    .err-line {
+      display: none;
+      margin: 0 0 14px;
+      padding: 8px 12px;
+      background: var(--crimson-wash);
+      color: var(--crimson);
+      font-size: 0.8125rem;
+      font-weight: 600;
+    }
+
+    /* Tables */
     .table-wrap {
       overflow-x: auto;
-      margin-top: 12px;
+      margin-top: 10px;
     }
 
     table {
@@ -848,18 +1054,18 @@
     }
 
     thead tr {
-      border-top: 2px solid var(--ink);
-      border-bottom: 1px solid var(--ink);
+      border-top: 2px solid var(--navy);
+      border-bottom: 1px solid var(--navy);
     }
 
     th, td {
-      padding: 11px 8px;
+      padding: 9px 8px;
       border-bottom: 1px solid var(--rule);
       text-align: left;
     }
 
     tbody tr:hover {
-      background: var(--track);
+      background: var(--land);
     }
 
     th {
@@ -876,142 +1082,127 @@
       white-space: nowrap;
     }
 
-    .src-text {
-      font-size: 0.75rem;
-      color: var(--ink-muted);
-    }
-
-    .dir-up {
-      color: var(--accent);
-      font-weight: 700;
-      white-space: nowrap;
-    }
-
-    .dir-down {
-      color: var(--ink);
-      font-weight: 700;
-      white-space: nowrap;
-    }
-
-    .dir-ns {
-      color: var(--ink-muted);
-      font-weight: 600;
-      white-space: nowrap;
-    }
+    .dir-up { color: var(--crimson); font-weight: 700; white-space: nowrap; }
+    .dir-down { color: var(--teal); font-weight: 700; white-space: nowrap; }
+    .dir-ns { color: var(--ink-muted); font-weight: 600; white-space: nowrap; }
 
     .footnote {
-      margin: 28px 0 0;
-      padding-top: 14px;
+      margin: 22px 0 0;
+      padding-top: 12px;
       border-top: 1px solid var(--rule);
       font-size: 0.75rem;
       font-weight: 600;
       color: var(--ink-muted);
     }
 
-    /* TAB 2: Independent Magazine Data-Essay Composition (Rule 05) */
-    .report-hero {
+    /* TAB 2: Analytical Report with Native SVG Charts */
+    .report-head {
       display: grid;
       grid-template-columns: 5fr 7fr;
-      gap: 48px;
+      gap: 36px;
       align-items: end;
-      padding-bottom: 36px;
-      border-bottom: 2px solid var(--ink);
+      padding-bottom: 28px;
+      border-bottom: 2px solid var(--navy);
     }
 
-    .report-kpi-grid {
+    .report-desc {
+      margin: 10px 0 0;
+      font-size: 0.9375rem;
+      color: var(--ink-2);
+      max-width: 52ch;
+    }
+
+    .kpi-band {
       display: grid;
-      grid-template-columns: 1.15fr 1fr;
-      gap: 28px;
-      align-items: end;
-      padding-left: 36px;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 24px;
+      padding-left: 28px;
       border-left: 1px solid var(--rule);
+      align-items: end;
     }
 
-    .kpi-featured-label {
+    .kpi-hero-label {
       font-size: 0.75rem;
-      font-weight: 600;
+      font-weight: 700;
       color: var(--ink-muted);
-      margin-bottom: 4px;
     }
 
-    .kpi-featured-val {
+    .kpi-hero-val {
       font-family: var(--font-mono);
-      font-variant-numeric: tabular-nums;
-      font-size: 2.75rem;
+      font-size: 2.25rem;
       font-weight: 700;
-      line-height: 1.05;
-      letter-spacing: -0.03em;
+      line-height: 1.08;
+      letter-spacing: -0.025em;
       color: var(--ink);
     }
 
-    .kpi-featured-sub {
-      margin-top: 6px;
+    .kpi-hero-sub {
+      margin-top: 4px;
       font-size: 0.75rem;
       font-weight: 600;
       color: var(--ink-2);
     }
 
-    .kpi-sub-ledger {
+    .kpi-mini-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 14px 20px;
-      border-top: 1px solid var(--rule);
-      padding-top: 14px;
+      gap: 12px 18px;
     }
 
-    .kpi-mini-label {
+    .kpi-mini-k {
       font-size: 0.75rem;
       font-weight: 600;
       color: var(--ink-muted);
     }
 
-    .kpi-mini-val {
+    .kpi-mini-v {
       font-family: var(--font-mono);
-      font-variant-numeric: tabular-nums;
-      font-size: 1rem;
+      font-size: 0.9375rem;
       font-weight: 700;
       color: var(--ink);
     }
 
-    .essay-band {
+    /* Dual Native SVG Diagnostic Charts */
+    .svg-charts-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 36px;
+      padding: 32px 0;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .chart-caption {
+      margin: 6px 0 14px;
+      font-size: 0.8125rem;
+      color: var(--ink-2);
+    }
+
+    .chart-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      background: var(--land);
+      border: 1px solid var(--rule);
+    }
+
+    .essay-row {
       display: grid;
       grid-template-columns: 4fr 8fr;
-      gap: 56px;
-      padding: 44px 0;
+      gap: 44px;
+      padding: 36px 0;
       border-bottom: 1px solid var(--rule);
       align-items: start;
     }
 
-    .essay-aside-copy {
-      margin: 12px 0 0;
+    .essay-note {
+      margin: 10px 0 0;
       font-size: 0.8125rem;
       color: var(--ink-2);
       max-width: 34ch;
     }
 
-    .legend-inline {
-      margin-top: 20px;
-      padding-top: 14px;
-      border-top: 1px solid var(--rule);
-      display: grid;
-      gap: 6px;
-      font-size: 0.75rem;
-      font-weight: 600;
-      color: var(--ink-2);
-    }
-
-    .legend-accent {
-      color: var(--accent);
-      font-weight: 700;
-    }
-
-    .legend-ink {
-      color: var(--ink);
-      font-weight: 700;
-    }
-
-    .regime-list {
-      margin-top: 20px;
+    .regime-nav {
+      margin-top: 16px;
       display: flex;
       flex-direction: column;
       align-items: flex-start;
@@ -1026,246 +1217,221 @@
       font-family: inherit;
       font-size: 0.8125rem;
       font-weight: 600;
-      padding: 5px 0;
+      padding: 4px 0;
       cursor: pointer;
-      transition: color 0.15s ease, border-color 0.15s ease;
     }
 
-    .regime-btn:hover {
-      color: var(--ink);
-    }
-
+    .regime-btn:hover { color: var(--ink); }
     .regime-btn.active {
       color: var(--ink);
       font-weight: 700;
-      border-bottom-color: var(--accent);
+      border-bottom-color: var(--crimson);
     }
 
-    .appendix-band {
-      padding-top: 28px;
-    }
-
-    .fig-grid {
+    .method-list {
+      margin: 12px 0 0;
+      padding-left: 18px;
+      font-size: 0.8125rem;
+      color: var(--ink-2);
       display: grid;
-      grid-template-columns: 1.15fr 1fr;
-      gap: 28px;
-      margin-top: 20px;
-    }
-
-    .fig-item {
-      margin: 0;
-    }
-
-    .fig-item.wide {
-      grid-column: 1 / -1;
-    }
-
-    .fig-item img {
-      display: block;
-      width: 100%;
-      height: auto;
-      border: 1px solid var(--rule);
-      background: var(--canvas);
-    }
-
-    .fig-item figcaption {
-      margin-top: 8px;
-      font-size: 0.75rem;
-      font-weight: 600;
-      color: var(--ink-muted);
+      gap: 8px;
     }
 
     /* Responsive Breakpoints */
-    @media (max-width: 900px) {
-      .brand-scope {
-        display: none;
-      }
-
-      .forecast-grid {
-        grid-template-columns: 1fr;
-        gap: 40px;
-      }
-
-      .output-col {
-        padding-left: 0;
-        padding-top: 32px;
-        border-left: 0;
-        border-top: 2px solid var(--ink);
-      }
-
-      .report-hero {
-        grid-template-columns: 1fr;
-        gap: 28px;
-      }
-
-      .report-kpi-grid {
-        padding-left: 0;
-        padding-top: 24px;
-        border-left: 0;
-        border-top: 1px solid var(--rule);
-      }
-
-      .essay-band {
-        grid-template-columns: 1fr;
-        gap: 24px;
-        padding: 32px 0;
-      }
-
-      .regime-list {
-        flex-direction: row;
-        flex-wrap: wrap;
-        gap: 16px;
-      }
-
-      .fig-grid {
-        grid-template-columns: 1fr;
-      }
+    @media (max-width: 960px) {
+      .brand-meta { display: none; }
+      .workbench { grid-template-columns: 1fr; gap: 28px; }
+      .breakdown-grid { grid-template-columns: 1fr; gap: 28px; }
+      .report-head { grid-template-columns: 1fr; gap: 24px; }
+      .kpi-band { padding-left: 0; padding-top: 20px; border-left: 0; border-top: 1px solid var(--rule); }
+      .svg-charts-grid { grid-template-columns: 1fr; gap: 28px; }
+      .essay-row { grid-template-columns: 1fr; gap: 20px; }
+      .regime-nav { flex-direction: row; flex-wrap: wrap; gap: 14px; }
     }
 
-    @media (max-width: 600px) {
-      .masthead-inner {
-        padding: 14px 16px;
-        gap: 12px;
-      }
-
-      .brand-title {
-        font-size: 0.9375rem;
-      }
-
-      .nav-tabs {
-        gap: 18px;
-      }
-
-      .nav-tab {
-        font-size: 0.8125rem;
-      }
-
-      main {
-        padding: 24px 16px 56px;
-      }
-
-      .page-lead {
-        padding-bottom: 20px;
-        margin-bottom: 28px;
-      }
-
-      .page-title {
-        font-size: 1.5rem;
-      }
-
-      .field-pair {
-        grid-template-columns: 1fr;
-        gap: 0;
-      }
-
-      .verdict-hero {
-        grid-template-columns: 1fr;
-        gap: 8px;
-      }
-
-      .prob-figure {
-        font-size: 3.25rem;
-      }
-
-      .empty-index li {
-        grid-template-columns: 1fr;
-        gap: 4px;
-      }
-
-      .report-kpi-grid {
-        grid-template-columns: 1fr;
-      }
+    @media (max-width: 640px) {
+      .masthead-inner { padding: 10px 14px; }
+      main { padding: 18px 14px 48px; }
+      .page-h1 { font-size: 1.1875rem; }
+      .prob-big { font-size: 2.75rem; }
+      .prob-row { grid-template-columns: 1fr; gap: 6px; }
+      .slider-row { grid-template-columns: 1fr 78px; gap: 10px; }
+      .slider-ticks { padding-right: 88px; }
+      .opt-grid { grid-template-columns: 1fr; }
+      .replay-metrics { grid-template-columns: 1fr; gap: 10px; }
+      .kpi-band { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
   <header class="masthead">
     <div class="masthead-inner">
-      <div class="brand-group">
-        <span class="brand-title">台灣颱風假機率試算</span>
-        <span class="brand-scope" id="topScopeText">22 縣市 · 2018–2025 實測</span>
+      <div class="brand-block">
+        <span class="brand-title">台灣颱風假決策分析</span>
+        <span class="brand-meta" id="topScopeText">22 縣市 · 2018–2025 · 23 場真實陸警</span>
       </div>
-
-      <nav class="nav-tabs" role="tablist" aria-label="功能分頁">
-        <button type="button" class="nav-tab active" role="tab" aria-selected="true" data-tab="predictPanel">機率試算</button>
-        <button type="button" class="nav-tab" role="tab" aria-selected="false" data-tab="weightsPanel">影響權重</button>
+      <nav class="main-tabs" role="tablist" aria-label="主要檢視">
+        <button type="button" class="main-tab active" role="tab" aria-selected="true" data-tab="mapPanel">全台互動圖台</button>
+        <button type="button" class="main-tab" role="tab" aria-selected="false" data-tab="insightsPanel">決策因子與檢驗</button>
       </nav>
     </div>
   </header>
 
   <main>
-    <!-- TAB 1: PREDICT (Asymmetric 360px / 1fr Open Editorial Workspace) -->
-    <section id="predictPanel" class="panel active" role="tabpanel">
-      <div class="page-lead">
-        <h1 class="page-title">輸入預報風雨，即時試算停班停課機率</h1>
-        <p class="page-desc">依各縣市法定風雨基準與 2018–2025 年真實陸警資料建模；僅需填寫縣市與 3 項預報數值，首長與政黨參數留空自動帶入現任公開資料。</p>
+    <!-- TAB 1: INTERACTIVE TAIWAN MAP + BEAUFORT SIMULATOR + TYPHOON REPLAY -->
+    <section id="mapPanel" class="panel active" role="tabpanel">
+      <div class="mode-strip">
+        <div class="mode-heading-group">
+          <h1 class="page-h1" id="workspaceTitle">全台停班停課圖台</h1>
+          <div class="mode-switch" role="group" aria-label="切換操作模式">
+            <button type="button" class="mode-btn active" data-mode="forecast">即時風雨試算</button>
+            <button type="button" class="mode-btn" data-mode="replay">歷史颱風重播</button>
+          </div>
+        </div>
+
+        <div class="benchmark-strip" id="benchmarkStrip">
+          <span class="benchmark-label">實測案例載入：</span>
+          <button type="button" class="bench-btn" data-case="danas_tn">2025 丹娜絲 · 臺南</button>
+          <button type="button" class="bench-btn" data-case="gaemi_kh">2024 凱米 · 高雄</button>
+          <button type="button" class="bench-btn" data-case="usagi_tp">2024 天兔 · 臺北</button>
+        </div>
       </div>
 
-      <div class="forecast-grid">
-        <!-- Left: Control Ledger -->
-        <div class="input-col">
-          <div class="col-header">
-            <h2 class="section-h2">預報條件</h2>
-            <div class="preset-bar" aria-label="快速套用風雨情境">
-              <button type="button" class="preset-trigger" data-preset="mild">小風小雨</button>
-              <button type="button" class="preset-trigger" data-preset="borderline">接近門檻</button>
-              <button type="button" class="preset-trigger" data-preset="strong">強風豪雨</button>
+      <div class="workbench">
+        <!-- LEFT: Real 22-County Interactive Taiwan Map -->
+        <div class="map-stage">
+          <div class="replay-toolbar" id="replayToolbar">
+            <div class="replay-row">
+              <select id="typhoonSelect" class="replay-select" aria-label="選擇歷史陸警颱風"></select>
+            </div>
+            <div class="date-strip" id="replayDateStrip"></div>
+            <div class="layer-toggle">
+              <span>地圖著色：</span>
+              <button type="button" class="layer-btn active" data-layer="actual">人事總處實際公告</button>
+              <button type="button" class="layer-btn" data-layer="prob">模型校準機率</button>
             </div>
           </div>
 
-          <form id="predictForm" novalidate>
-            <div class="field">
-              <label for="county"><span>縣市 <span class="req" aria-hidden="true">*</span></span></label>
-              <select id="county" required></select>
+          <div class="map-frame">
+            <div class="map-header-line">
+              <span id="mapCaption">點擊地圖任一縣市切換門檻與首長背景</span>
+              <span class="mono" id="mapSubStat"></span>
             </div>
-            <div class="county-meta" id="countyCaption">正在載入 22 縣市法定門檻與預設首長資料...</div>
+            <svg id="taiwanSvg" class="map-svg" viewBox="0 0 420 560" role="img" aria-label="台灣 22 縣市互動地圖"></svg>
+            <div class="map-hover-readout" id="mapReadout">
+              <span>載入台灣 22 縣市圖層中...</span>
+            </div>
+          </div>
 
-            <div class="field">
-              <label for="avgRain">
-                <span>24 小時預報平均雨量 (mm) <span class="req" aria-hidden="true">*</span></span>
-                <span class="live-ratio" id="rainBadge"></span>
-              </label>
-              <input id="avgRain" type="number" inputmode="decimal" step="0.1" min="0" max="3000" required placeholder="例如 180（對照縣市雨量門檻）" />
+          <div class="map-legend" id="mapLegend">
+            <div class="legend-swatches">
+              <span class="swatch-item"><span class="swatch-box" style="background:#dce7ed;"></span>低 &lt;30%</span>
+              <span class="swatch-item"><span class="swatch-box" style="background:#e5a94e;"></span>拉鋸 30–59%</span>
+              <span class="swatch-item"><span class="swatch-box" style="background:#de6a49;"></span>高 60–79%</span>
+              <span class="swatch-item"><span class="swatch-box" style="background:#b5231b;"></span>極高 ≥80%</span>
+            </div>
+            <span class="mono">平地風速 &lt;500m</span>
+          </div>
+        </div>
+
+        <!-- RIGHT: Live Decision Panel (Never Blank!) -->
+        <div class="decision-stage" id="decisionStage">
+          <div class="err-line" id="errBox" role="alert"></div>
+
+          <!-- MODE A: LIVE FORECAST SIMULATOR -->
+          <div class="forecast-panel" id="forecastPanel">
+            <div class="verdict-header">
+              <div class="county-picker-inline">
+                <select id="countySelect" class="county-select-inline" aria-label="選擇試算縣市"></select>
+                <span class="county-brief" id="countyBrief">載入縣市基準中...</span>
+              </div>
+              <button type="button" class="link-action" id="copyBtn">複製試算摘要</button>
             </div>
 
-            <div class="field-pair">
-              <div class="field">
-                <label for="avgWind">
-                  <span>平均風速 (m/s) <span class="req" aria-hidden="true">*</span></span>
-                  <span class="live-ratio" id="windBadge"></span>
-                </label>
-                <input id="avgWind" type="number" inputmode="decimal" step="0.1" min="0" max="100" required placeholder="7 級風 = 13.9" />
+            <div class="prob-row" id="probHero">
+              <div class="prob-big" id="probNum">--%</div>
+              <div class="prob-detail">
+                <div class="verdict-text" id="verdictText">載入即時校準機率...</div>
+                <div class="logit-compare" id="logitRef"></div>
+              </div>
+            </div>
+            <div class="meter-track" aria-hidden="true">
+              <div class="meter-fill" id="probBar" style="width:0%;"></div>
+            </div>
+
+            <!-- Interactive Taiwanese Beaufort & Rainfall Sliders -->
+            <div class="controls-block">
+              <div class="slider-item">
+                <div class="slider-head">
+                  <label for="rainRange" class="slider-name">24 小時預報平均雨量</label>
+                  <span class="slider-status" id="rainStatus"></span>
+                </div>
+                <div class="slider-row">
+                  <input id="rainRange" type="range" min="0" max="500" step="5" value="120" />
+                  <input id="avgRain" class="num-inline" type="number" min="0" max="3000" step="1" value="120" aria-label="24 小時平均雨量 (mm)" />
+                </div>
+                <div class="slider-ticks">
+                  <span>0mm</span>
+                  <span>大雨 80</span>
+                  <span>豪雨 200</span>
+                  <span class="tick-legal" id="rainLegalTick">門檻 350mm</span>
+                </div>
               </div>
 
-              <div class="field">
-                <label for="maxGust">
-                  <span>最大陣風 (m/s) <span class="req" aria-hidden="true">*</span></span>
-                  <span class="live-ratio" id="gustBadge"></span>
-                </label>
-                <input id="maxGust" type="number" inputmode="decimal" step="0.1" min="0" max="120" required placeholder="10 級風 = 24.5" />
+              <div class="slider-item">
+                <div class="slider-head">
+                  <label for="windGrade" class="slider-name">預報平均風力（蒲福風級）</label>
+                  <span class="slider-status" id="windStatus"></span>
+                </div>
+                <div class="slider-row">
+                  <input id="windGrade" type="range" min="0" max="12" step="1" value="6" />
+                  <input id="avgWind" class="num-inline" type="number" min="0" max="100" step="0.1" value="11.2" aria-label="預報平均風速 (m/s)" />
+                </div>
+                <div class="slider-ticks">
+                  <span>微風 3 級</span>
+                  <span class="tick-legal">7 級 (13.9 m/s 達標)</span>
+                  <span>12 級</span>
+                </div>
               </div>
-            </div>
 
-            <details class="opt-section" id="optDrawer">
-              <summary>
-                <span>
-                  進階選填（首長政黨、性別、日期與獻金）
-                  <span class="override-note" id="overridePill"></span>
-                </span>
-                <span class="toggle-sign" aria-hidden="true"></span>
-              </summary>
-              <div class="opt-body">
-                <p class="opt-hint">留空將自動套用該縣市現任首長、監察院政治獻金與當日辦公日曆預設值。</p>
-                <div class="field-pair">
-                  <div class="field">
+              <div class="slider-item">
+                <div class="slider-head">
+                  <label for="gustGrade" class="slider-name">預報最大陣風（蒲福風級）</label>
+                  <span class="slider-status" id="gustStatus"></span>
+                </div>
+                <div class="slider-row">
+                  <input id="gustGrade" type="range" min="3" max="15" step="1" value="9" />
+                  <input id="maxGust" class="num-inline" type="number" min="0" max="120" step="0.1" value="23.0" aria-label="預報最大陣風 (m/s)" />
+                </div>
+                <div class="slider-ticks">
+                  <span>5 級</span>
+                  <span class="tick-legal">10 級 (24.5 m/s 達標)</span>
+                  <span>15 級</span>
+                </div>
+              </div>
+
+              <details class="drawer" id="whatIfDrawer">
+                <summary>
+                  <span>
+                    反事實情境覆寫（首長政黨、性別、日期與假日）
+                    <span class="override-count" id="overrideCount"></span>
+                  </span>
+                  <span class="drawer-sign" aria-hidden="true"></span>
+                </summary>
+                <div class="opt-grid">
+                  <div class="opt-field">
                     <label for="targetDate">預測日期</label>
                     <input id="targetDate" type="date" />
                   </div>
-                  <div class="field">
-                    <label for="maxRain">預報最大雨量 (mm)</label>
-                    <input id="maxRain" type="number" inputmode="decimal" step="0.1" min="0" max="3500" placeholder="留空自動估算" />
+                  <div class="opt-field">
+                    <label for="weekend">當日屬性</label>
+                    <select id="weekend">
+                      <option value="">依日期自動判斷</option>
+                      <option value="0">平日（上班日）</option>
+                      <option value="1">例假日（週六日／國定假日）</option>
+                    </select>
                   </div>
-                  <div class="field">
+                  <div class="opt-field">
                     <label for="mayorParty">首長政黨</label>
                     <select id="mayorParty">
                       <option value="">自動套用現任</option>
@@ -1273,10 +1439,9 @@
                       <option value="民主進步黨">民主進步黨</option>
                       <option value="台灣民眾黨">台灣民眾黨</option>
                       <option value="無黨籍">無黨籍</option>
-                      <option value="其他">其他</option>
                     </select>
                   </div>
-                  <div class="field">
+                  <div class="opt-field">
                     <label for="mayorGender">首長性別</label>
                     <select id="mayorGender">
                       <option value="">自動套用現任</option>
@@ -1284,157 +1449,160 @@
                       <option value="F">女</option>
                     </select>
                   </div>
-                  <div class="field">
+                  <div class="opt-field">
                     <label for="mayorAge">首長年齡</label>
-                    <input id="mayorAge" type="number" inputmode="decimal" step="0.1" min="25" max="100" placeholder="自動套用" />
+                    <input id="mayorAge" type="number" step="0.5" min="25" max="95" placeholder="留空套用現任" />
                   </div>
-                  <div class="field">
+                  <div class="opt-field">
                     <label for="corpDonation">企業政治獻金 (%)</label>
-                    <input id="corpDonation" type="number" inputmode="decimal" step="0.1" min="0" max="100" placeholder="監察院預設" />
-                  </div>
-                  <div class="field">
-                    <label for="tenureRatio">任期經歷 (%)</label>
-                    <input id="tenureRatio" type="number" inputmode="numeric" step="1" min="0" max="100" placeholder="0–100" />
-                  </div>
-                  <div class="field">
-                    <label for="weekend">是否例假日</label>
-                    <select id="weekend">
-                      <option value="">依日期自動判斷</option>
-                      <option value="0">平日</option>
-                      <option value="1">例假日</option>
-                    </select>
+                    <input id="corpDonation" type="number" step="0.5" min="0" max="100" placeholder="監察院公開預設" />
                   </div>
                 </div>
-              </div>
-            </details>
-
-            <div class="err-line" id="errBox" role="alert"></div>
-
-            <div class="action-bar">
-              <button type="submit" class="btn-primary" id="submitBtn">預測放假機率</button>
-              <button type="button" class="btn-text" id="clearOptBtn">重設欄位</button>
+                <div style="margin-top:12px;">
+                  <button type="button" class="link-action" id="resetOverridesBtn">恢復為現任預設值</button>
+                </div>
+              </details>
             </div>
-          </form>
+
+            <p class="footnote" style="margin-top:14px;">機率經未加權 log-loss 校準（跨未知颱風 Brier 0.1126）；本系統以歷史實際觀測訓練、推論輸入預報值，實際停班課仍以人事行政總處公告為準。</p>
+          </div>
+
+          <!-- MODE B: HISTORICAL TYPHOON REPLAY DETAIL -->
+          <div class="replay-panel" id="replayPanel">
+            <div class="verdict-header">
+              <div>
+                <span class="section-h2" id="replayCountyTitle">臺南市</span>
+                <span class="county-brief" id="replayTyphoonMeta" style="margin-left:10px;"></span>
+              </div>
+              <span class="mono" style="font-size:0.75rem;color:var(--ink-muted);" id="replayNationalCount"></span>
+            </div>
+
+            <div class="replay-banner" id="replayBanner">
+              <div class="replay-verdict-line" id="replayActualText">載入真實颱風紀錄...</div>
+              <div class="mono" style="font-size:0.8125rem;color:var(--ink-2);" id="replayModelCompare"></div>
+              <p class="replay-quote" id="replayAnnouncement"></p>
+            </div>
+
+            <div class="replay-metrics" id="replayMetrics"></div>
+
+            <button type="button" class="btn-navy" id="loadIntoSimulatorBtn">以此縣市實測風雨載入試算器微調 →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Full-Width Breakdown Below Workbench (Forecast Mode) -->
+      <div class="breakdown-band" id="forecastBreakdown">
+        <div class="breakdown-grid">
+          <div>
+            <div class="sub-head">
+              <h2 class="sub-h3">法定門檻對照尺</h2>
+              <span class="legal-note" id="legalNote"></span>
+            </div>
+            <div class="ruler-scale" aria-hidden="true">
+              <span>0%</span>
+              <span class="ruler-datum-lbl">100% 法定門檻</span>
+              <span>150%+</span>
+            </div>
+            <div class="bar-stack" id="thresholdRuler"></div>
+          </div>
+
+          <div>
+            <div class="sub-head">
+              <h2 class="sub-h3">本次推估前三大影響因子（TreeSHAP）</h2>
+            </div>
+            <div class="bar-stack" id="top3List"></div>
+          </div>
         </div>
 
-        <!-- Right: Open Editorial Verdict Stage -->
-        <div class="output-col" id="outputPane">
-          <div id="emptyState" class="empty-stage">
-            <h2 class="empty-heading">試算結果將顯示於此</h2>
-            <p class="empty-copy">於左側填入風雨預報，或直接點選「小風小雨／接近門檻／強風豪雨」快速範例，系統會即時拆解三項核心判讀：</p>
-            <ul class="empty-index">
-              <li>
-                <span class="empty-term">停班停課機率</span>
-                <span class="empty-detail">輸出 XGBoost 預測機率與統計基準模型對照，並提供一鍵複製摘要。</span>
-              </li>
-              <li>
-                <span class="empty-term">法定門檻對照尺</span>
-                <span class="empty-detail">以 100% 法定標準為垂直基準線，直接標出雨量、均風與陣風是否達標。</span>
-              </li>
-              <li>
-                <span class="empty-term">前三大影響因子</span>
-                <span class="empty-detail">以 TreeSHAP 拆解本次機率主要受氣象條件或首長政治因素拉抬／抑低。</span>
-              </li>
-            </ul>
+        <details class="drawer" style="margin-top:24px;">
+          <summary>
+            <span>查看全部 14 項代入參數與資料來源</span>
+            <span class="drawer-sign" aria-hidden="true"></span>
+          </summary>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>參數</th>
+                  <th class="num">數值</th>
+                  <th class="num">SHAP 影響</th>
+                  <th>來源</th>
+                </tr>
+              </thead>
+              <tbody id="detailRows"></tbody>
+            </table>
           </div>
+        </details>
+      </div>
 
-          <div id="resultView" style="display:none;" aria-live="polite">
-            <div class="verdict-head">
-              <span class="verdict-loc" id="resLocation">臺南市</span>
-              <button type="button" class="btn-text" id="copySummaryBtn">複製試算摘要</button>
-            </div>
-
-            <div class="verdict-hero" id="probHero">
-              <div class="prob-figure" id="probNum">--%</div>
-              <div class="verdict-summary">
-                <div class="verdict-call" id="verdictText"></div>
-                <div class="verdict-ref" id="logitRef"></div>
-              </div>
-            </div>
-
-            <div class="prob-bar-track" aria-hidden="true">
-              <div class="prob-bar-fill" id="probBar" style="width:0%;"></div>
-            </div>
-
-            <!-- Signature Component: Statutory Threshold Ruler -->
-            <div class="result-block lead-rule">
-              <div class="sub-row">
-                <h3 class="sub-h3">法定門檻對照尺</h3>
-                <span class="legal-callout" id="legalStatusTag"></span>
-              </div>
-              <div class="ruler-scale" aria-hidden="true">
-                <span>0%</span>
-                <span class="ruler-scale-datum">100% 法定門檻</span>
-                <span>150%+</span>
-              </div>
-              <div class="ruler-list" id="thresholdRuler"></div>
-            </div>
-
-            <!-- Top 3 Drivers -->
-            <div class="result-block">
-              <div class="sub-row">
-                <h3 class="sub-h3">前三大關鍵影響因子</h3>
-              </div>
-              <div class="factor-list" id="top3List"></div>
-            </div>
-
-            <!-- Parameter Provenance -->
-            <details class="inline-disclosure">
-              <summary>
-                <span>查看本次代入的全部參數與資料來源</span>
-                <span class="toggle-sign" aria-hidden="true"></span>
-              </summary>
-              <div class="table-wrap">
-                <table>
-                  <thead>
-                    <tr>
-                      <th>參數</th>
-                      <th class="num">數值</th>
-                      <th class="num">SHAP 影響</th>
-                      <th>來源</th>
-                    </tr>
-                  </thead>
-                  <tbody id="detailRows"></tbody>
-                </table>
-              </div>
-            </details>
-
-            <p class="footnote">推估依據 2018–2025 年全台 22 縣市氣象站實測與停班課公告訓練，實際是否停班停課以行政院人事行政總處公告為準。</p>
-          </div>
+      <!-- Full-Width 22-County Replay Ledger (Replay Mode) -->
+      <div class="replay-table-band" id="replayTableBand">
+        <div class="sub-head">
+          <h2 class="sub-h3">該日全台 22 縣市實際公告 vs. 模型校準機率</h2>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>縣市</th>
+                <th class="num">均雨 (mm)</th>
+                <th class="num">陣風 (m/s)</th>
+                <th class="num">模型機率</th>
+                <th>實際公告</th>
+              </tr>
+            </thead>
+            <tbody id="replayAllCountiesBody"></tbody>
+          </table>
         </div>
       </div>
     </section>
 
-    <!-- TAB 2: WEIGHTS & INSIGHTS (Independent Magazine Data-Essay Layout) -->
-    <section id="weightsPanel" class="panel" role="tabpanel">
-      <div class="report-hero">
+    <!-- TAB 2: HONEST MODEL VALIDATION & NATIVE SVG ANALYTICS -->
+    <section id="insightsPanel" class="panel" role="tabpanel">
+      <div class="report-head">
         <div>
-          <h1 class="page-title">氣象標準之外，哪些因素真正影響放假決策？</h1>
-          <p class="page-desc">整合 2018–2025 年 23 個陸上颱風警報、全台 22 縣市多測站實測與中選會／監察院公開資料，比較氣象與首長政治變項的實際權重。</p>
+          <h1 class="page-h1">決策因子權重與嚴格驗證報告</h1>
+          <p class="report-desc">以「跨未知颱風分組驗證（TyphoonGroupKFold）」取代會洩漏日期的隨機切分，並排除高山無人測站風速雜訊、剔除日期記憶特徵，搭配颱風群聚穩健標準誤檢驗各變項真實影響力。</p>
         </div>
-        <div class="report-kpi-grid" id="summaryStrip"></div>
+        <div class="kpi-band" id="kpiBand"></div>
       </div>
 
-      <!-- Asymmetric Band A: SHAP Global Weights -->
-      <div class="essay-band">
+      <!-- Native SVG Charts: Reliability Calibration + Weather Probability Curves -->
+      <div class="svg-charts-grid">
         <div>
-          <h2 class="section-h2">決策權重排行（XGBoost SHAP）</h2>
-          <p class="essay-aside-copy">依所有真實陸警樣本計算平均絕對 SHAP 值占比，數值愈高代表該特徵在整體決策中的影響力愈大。</p>
-          <div class="legend-inline">
-            <span><span class="legend-ink">深墨黑</span> — 氣象專業與環境因素</span>
-            <span><span class="legend-accent">警戒朱紅</span> — 首長背景與選舉因素</span>
+          <h2 class="section-h2">機率校準檢驗（Reliability Calibration）</h2>
+          <p class="chart-caption">檢驗「跨未知颱風」模型輸出的預測機率是否貼近歷史真實放假比例（越貼近虛線 45° 對角線代表機率越誠實可信）。</p>
+          <svg id="calibrationSvg" class="chart-svg" viewBox="0 0 480 280" role="img" aria-label="機率校準可靠度曲線圖"></svg>
+        </div>
+        <div>
+          <h2 class="section-h2">單一氣象指標變動之放假機率曲線</h2>
+          <p class="chart-caption">固定其餘條件為平日北部中位數，分別變動雨量、平均風與陣風相對法定門檻比率（0%–160%）之校準機率變化。</p>
+          <svg id="curvesSvg" class="chart-svg" viewBox="0 0 480 280" role="img" aria-label="氣象指標對放假機率曲線圖"></svg>
+        </div>
+      </div>
+
+      <!-- SHAP Global Weights -->
+      <div class="essay-row">
+        <div>
+          <h2 class="section-h2">XGBoost SHAP 決策權重排行</h2>
+          <p class="essay-note">移除日期洩漏變數後，最大陣風、平均雨量與平均風力穩居前三大權重（合計逾 66%），台灣地理分區、例假日與首長特徵次之。</p>
+          <div style="margin-top:16px;font-size:0.75rem;font-weight:600;color:var(--ink-2);display:grid;gap:4px;">
+            <span><strong style="color:var(--navy);">深海藍</strong> — 氣象專業指標</span>
+            <span><strong style="color:var(--crimson);">警戒朱紅</strong> — 首長與選舉變數</span>
+            <span><strong style="color:var(--ochre);">琥珀色</strong> — 例假日環境變數</span>
+            <span><strong style="color:var(--ink-muted);">灰藍色</strong> — 台灣五大地理分區控制</span>
           </div>
         </div>
-        <div class="factor-list" id="globalWeightsList"></div>
+        <div class="bar-stack" id="globalWeightsList"></div>
       </div>
 
-      <!-- Asymmetric Band B: Logistic Regression Statistical Test -->
-      <div class="essay-band">
+      <!-- Clustered-SE Logistic Regression -->
+      <div class="essay-row">
         <div>
-          <h2 class="section-h2">統計顯著性檢定（勝算比 Exp(B)）</h2>
-          <p class="essay-aside-copy">Exp(B) &gt; 1 代表提高放假勝算、&lt; 1 代表抑低放假勝算；可切換「未達標／已達標」檢視邊緣情境下的決策分流效應。</p>
-          <div class="regime-list" id="modelSwitch" role="group" aria-label="切換統計迴歸情境">
-            <button type="button" class="regime-btn active" data-model="model_full_available">全體樣本模型</button>
+          <h2 class="section-h2">統計顯著性檢定（颱風群聚標準誤）</h2>
+          <p class="essay-note">採用 <code>cov_type="cluster"</code> 依颱風分群修正標準誤，並控制台灣分區差異，避免 22 縣市同日連動與特定強颱年份造成假顯著。全數特徵 VIF 均低於 3.1。</p>
+          <div class="regime-nav" id="regimeNav" role="group" aria-label="切換統計迴歸情境">
+            <button type="button" class="regime-btn active" data-model="model_full_available">全體樣本（含分區控制）</button>
             <button type="button" class="regime-btn" data-model="model1_weather_only">純氣象基準模型</button>
             <button type="button" class="regime-btn" data-model="model6_below_legal_std">未達法定門檻（邊緣情境）</button>
             <button type="button" class="regime-btn" data-model="model7_meets_legal_std">已達法定門檻</button>
@@ -1446,7 +1614,7 @@
               <tr>
                 <th>參數</th>
                 <th class="num">Exp(B)</th>
-                <th class="num">p-value</th>
+                <th class="num">Cluster p</th>
                 <th>統計方向</th>
               </tr>
             </thead>
@@ -1455,36 +1623,113 @@
         </div>
       </div>
 
-      <!-- Collapsible Visual Appendix -->
-      <div class="appendix-band">
-        <details class="inline-disclosure" id="chartsDisclosure" style="margin-top:0;padding-top:0;border-top:0;">
-          <summary>
-            <span>展開訓練視覺化圖表（SHAP 排行、方向分布與風雨機率曲線）</span>
-            <span class="toggle-sign" aria-hidden="true"></span>
-          </summary>
-          <div class="fig-grid" id="figGrid"></div>
-        </details>
+      <!-- Transparent Methodology & Limitations -->
+      <div class="essay-row" style="border-bottom:0;padding-bottom:16px;">
+        <div>
+          <h2 class="section-h2">方法論把關與資料限制揭露</h2>
+          <p class="essay-note">主動公開模型假設與尚未補齊之資料邊界，供外部檢核與學術對照。</p>
+        </div>
+        <div>
+          <ul class="method-list">
+            <li><strong>高海拔測站濾波</strong>：風力與陣風聚合排除海拔 ≥ 500 公尺高山無人站（如玉山風口 3,860m、奇萊稜線 3,344m），避免高山陣風誤觸平地停班課門檻；雨量仍納全縣市平地＋山區所有測站。</li>
+            <li><strong>杜絕時間洩漏與共線變號</strong>：已自訓練特徵剔除僅 66 個唯一日期的 <code>days_to_election</code>（避免樹模型死背颱風日）與高度共線的 <code>max_rain_ratio</code>；全部 14 項特徵最大 VIF = <span class="mono" id="maxVifText">3.04</span>（均 &lt; 5）。</li>
+            <li><strong>事前預報 vs. 事後實測邊界</strong>：訓練集使用 CODiS 歷史實測觀測值，推論輸入為決策前夕預報值；若颱風路徑突然轉向減速，實測值可能低於決策當下預報。</li>
+            <li><strong>待補官方靜態資料</strong>：前次災害傷亡／農損（<code>disaster_history.csv</code>）與縣市年度社經 5 項指標（<code>county_socioecon.csv</code>）目前尚未混充假資料，維持合法缺值待後續接軌官方檔案。</li>
+          </ul>
+        </div>
       </div>
     </section>
   </main>
 
   <script>
-    const state = {
-      counties: {},
-      insights: null,
-      lastResult: null,
-      lastInputs: null,
+    // Official Taiwan CWA Beaufort wind scale -> representative m/s
+    const BEAUFORT_AVG = [
+      { g: 0, ms: 0.2, name: "無風" },
+      { g: 1, ms: 1.0, name: "軟風" },
+      { g: 2, ms: 2.4, name: "輕風" },
+      { g: 3, ms: 4.4, name: "微風" },
+      { g: 4, ms: 6.7, name: "和風" },
+      { g: 5, ms: 9.3, name: "清風" },
+      { g: 6, ms: 12.3, name: "強風" },
+      { g: 7, ms: 13.9, name: "疾風 · 達標" },
+      { g: 8, ms: 18.9, name: "大風 · 達標" },
+      { g: 9, ms: 22.6, name: "烈風 · 達標" },
+      { g: 10, ms: 26.5, name: "狂風 · 達標" },
+      { g: 11, ms: 30.5, name: "暴風 · 達標" },
+      { g: 12, ms: 34.8, name: "颶風 · 達標" },
+    ];
+    const BEAUFORT_GUST = [
+      { g: 3, ms: 4.4, name: "微風" },
+      { g: 4, ms: 6.7, name: "和風" },
+      { g: 5, ms: 9.3, name: "清風" },
+      { g: 6, ms: 12.3, name: "強風" },
+      { g: 7, ms: 15.5, name: "疾風" },
+      { g: 8, ms: 18.9, name: "大風" },
+      { g: 9, ms: 22.6, name: "烈風" },
+      { g: 10, ms: 24.5, name: "狂風 · 達標" },
+      { g: 11, ms: 30.5, name: "暴風 · 達標" },
+      { g: 12, ms: 34.8, name: "颶風 · 達標" },
+      { g: 13, ms: 39.2, name: "強陣風 · 達標" },
+      { g: 14, ms: 43.8, name: "劇烈陣風 · 達標" },
+      { g: 15, ms: 48.6, name: "極端陣風 · 達標" },
+    ];
+
+    const BENCHMARK_CASES = {
+      danas_tn: { county: "臺南市", rain: 145, wind: 11.4, gust: 26.8, label: "2025 丹娜絲 · 臺南" },
+      gaemi_kh: { county: "高雄市", rain: 315, wind: 14.8, gust: 32.5, label: "2024 凱米 · 高雄" },
+      usagi_tp: { county: "臺北市", rain: 28, wind: 4.6, gust: 13.8, label: "2024 天兔 · 臺北" },
     };
+
+    const WX_SET = new Set(["avg_rain_ratio", "avg_wind_ratio", "max_gust_ratio"]);
+    const REG_SET = new Set(["region_central", "region_south", "region_east", "region_offshore"]);
+    const CAL_SET = new Set(["is_weekend_or_holiday"]);
+    const OPT_IDS = ["mayorParty", "mayorGender", "mayorAge", "corpDonation", "weekend"];
+
+    const state = {
+      mode: "forecast",        // "forecast" | "replay"
+      mapLayer: "actual",      // "actual" | "prob"
+      selectedCounty: "臺南市",
+      counties: {},
+      mapData: null,
+      insights: null,
+      typhoons: [],
+      currentReplay: null,
+      lastPrediction: null,
+      lastInputs: null,
+      debounceTimer: null,
+    };
+
     const $ = (id) => document.getElementById(id);
 
-    const WX_SET = new Set(["avg_rain_ratio", "max_rain_ratio", "avg_wind_ratio", "max_gust_ratio"]);
-    const CAL_SET = new Set(["is_weekend_or_holiday"]);
-    const OPT_IDS = ["maxRain", "mayorParty", "mayorGender", "mayorAge", "corpDonation", "tenureRatio", "weekend"];
+    function nearestBeaufort(ms, table) {
+      let best = table[0];
+      let bestDiff = Math.abs(ms - best.ms);
+      for (const item of table) {
+        const d = Math.abs(ms - item.ms);
+        if (d < bestDiff) { best = item; bestDiff = d; }
+      }
+      return best;
+    }
 
-    // Tab switching
-    document.querySelectorAll(".nav-tab").forEach((btn) => {
+    function rainGradeLabel(mm) {
+      if (mm >= 500) return "超大豪雨";
+      if (mm >= 350) return "大豪雨";
+      if (mm >= 200) return "豪雨";
+      if (mm >= 80) return "大雨";
+      return "一般降雨";
+    }
+
+    function probColor(pct) {
+      if (pct >= 80) return "#b5231b";
+      if (pct >= 60) return "#de6a49";
+      if (pct >= 30) return "#e5a94e";
+      return "#dce7ed";
+    }
+
+    // Main Top Tabs
+    document.querySelectorAll(".main-tab").forEach((btn) => {
       btn.addEventListener("click", () => {
-        document.querySelectorAll(".nav-tab").forEach((b) => {
+        document.querySelectorAll(".main-tab").forEach((b) => {
           b.classList.remove("active");
           b.setAttribute("aria-selected", "false");
         });
@@ -1496,269 +1741,394 @@
       });
     });
 
-    function updateCountyCaption() {
-      const c = state.counties[$("county").value];
-      if (!c) return;
-      const d = c.defaults || {};
-      const mayorLine = d.mayor_name
-        ? `<span>現任預設：<strong>${d.mayor_name}</strong>（${d.mayor_party || ""}）</span>`
-        : "";
-      $("countyCaption").innerHTML = `
-        <span>法定門檻：雨量 <strong class="mono">${c.effective_rain_threshold_mm}mm</strong> · 均風 <strong class="mono">${c.avg_wind_threshold_ms}m/s</strong> · 陣風 <strong class="mono">${c.max_gust_threshold_ms}m/s</strong></span>
-        ${mayorLine}
-      `;
-      updateLiveBadges();
-    }
-
-    function updateLiveBadges() {
-      const c = state.counties[$("county").value];
-      if (!c) return;
-      const paint = (inputId, badgeId, std) => {
-        const raw = $(inputId).value.trim();
-        const el = $(badgeId);
-        if (raw === "" || Number.isNaN(Number(raw))) {
-          el.classList.remove("show", "over");
-          return;
-        }
-        const pct = (Number(raw) / std) * 100;
-        el.textContent = pct >= 100 ? `${pct.toFixed(0)}% 達標` : `${pct.toFixed(0)}% 標準`;
-        el.classList.add("show");
-        el.classList.toggle("over", pct >= 100);
-      };
-      paint("avgRain", "rainBadge", c.effective_rain_threshold_mm);
-      paint("avgWind", "windBadge", c.avg_wind_threshold_ms);
-      paint("maxGust", "gustBadge", c.max_gust_threshold_ms);
-    }
-
-    function updateOverrideCount() {
-      const cnt = OPT_IDS.filter((id) => $(id).value.trim() !== "").length;
-      const pill = $("overridePill");
-      if (cnt > 0) {
-        pill.textContent = `已自訂 ${cnt} 項`;
-        pill.classList.add("show");
+    // Mode Switch (Live Forecast vs Historical Typhoon Replay)
+    function setMode(mode) {
+      state.mode = mode;
+      document.querySelectorAll(".mode-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.mode === mode);
+      });
+      const isReplay = mode === "replay";
+      $("replayToolbar").classList.toggle("show", isReplay);
+      $("benchmarkStrip").style.display = isReplay ? "none" : "flex";
+      $("forecastPanel").classList.toggle("hide", isReplay);
+      $("forecastBreakdown").classList.toggle("hide", isReplay);
+      $("replayPanel").classList.toggle("show", isReplay);
+      $("replayTableBand").classList.toggle("show", isReplay);
+      $("workspaceTitle").textContent = isReplay ? "歷史颱風全台重播" : "全台停班停課圖台";
+      updateMapColors();
+      updateMapLegend();
+      if (isReplay) {
+        renderReplayDetail();
       } else {
-        pill.classList.remove("show");
+        schedulePredict(true);
       }
     }
 
-    function clearPresetHighlight() {
-      document.querySelectorAll(".preset-trigger").forEach((b) => b.classList.remove("active"));
+    document.querySelectorAll(".mode-btn").forEach((btn) => {
+      btn.addEventListener("click", () => setMode(btn.dataset.mode));
+    });
+
+    // Build Interactive Taiwan SVG Map
+    function buildTaiwanMap(mapData) {
+      state.mapData = mapData;
+      const svg = $("taiwanSvg");
+      const NS = "http://www.w3.org/2000/svg";
+      svg.innerHTML = "";
+
+      // Cartographic graticule lines (Taiwan Strait & Pacific coords)
+      const gGrid = document.createElementNS(NS, "g");
+      [
+        { y: 74, lbl: "25°N" },
+        { y: 220, lbl: "24°N" },
+        { y: 366, lbl: "23°N" },
+        { y: 512, lbl: "22°N" },
+      ].forEach((lat) => {
+        const line = document.createElementNS(NS, "line");
+        line.setAttribute("x1", "0");
+        line.setAttribute("x2", "420");
+        line.setAttribute("y1", String(lat.y));
+        line.setAttribute("y2", String(lat.y));
+        line.setAttribute("class", "graticule-line");
+        gGrid.appendChild(line);
+
+        const txt = document.createElementNS(NS, "text");
+        txt.setAttribute("x", "388");
+        txt.setAttribute("y", String(lat.y - 4));
+        txt.setAttribute("class", "graticule-text");
+        txt.textContent = lat.lbl;
+        gGrid.appendChild(txt);
+      });
+
+      [
+        { x: 128, lbl: "120°E", tx: 131, anchor: "start" },
+        { x: 258, lbl: "121°E", tx: 261, anchor: "start" },
+        { x: 388, lbl: "122°E", tx: 384, anchor: "end" },
+      ].forEach((lon) => {
+        const line = document.createElementNS(NS, "line");
+        line.setAttribute("x1", String(lon.x));
+        line.setAttribute("x2", String(lon.x));
+        line.setAttribute("y1", "0");
+        line.setAttribute("y2", "560");
+        line.setAttribute("class", "graticule-line");
+        gGrid.appendChild(line);
+
+        const txt = document.createElementNS(NS, "text");
+        txt.setAttribute("x", String(lon.tx));
+        txt.setAttribute("y", "552");
+        txt.setAttribute("text-anchor", lon.anchor);
+        txt.setAttribute("class", "graticule-text");
+        txt.textContent = lon.lbl;
+        gGrid.appendChild(txt);
+      });
+      svg.appendChild(gGrid);
+
+      // Offshore Inset Frames (連江、金門、澎湖)
+      const gInsets = document.createElementNS(NS, "g");
+      mapData.insets.forEach((box) => {
+        const rect = document.createElementNS(NS, "rect");
+        rect.setAttribute("x", String(box.x));
+        rect.setAttribute("y", String(box.y));
+        rect.setAttribute("width", String(box.w));
+        rect.setAttribute("height", String(box.h));
+        rect.setAttribute("class", "inset-rect");
+        gInsets.appendChild(rect);
+
+        const lbl = document.createElementNS(NS, "text");
+        lbl.setAttribute("x", String(box.x + 5));
+        lbl.setAttribute("y", String(box.y + 13));
+        lbl.setAttribute("class", "inset-label");
+        lbl.textContent = box.county.replace("縣", "");
+        gInsets.appendChild(lbl);
+      });
+      svg.appendChild(gInsets);
+
+      // 22 County Polygons
+      const gCounties = document.createElementNS(NS, "g");
+      gCounties.id = "mapCountiesGroup";
+      mapData.counties.forEach((item) => {
+        const path = document.createElementNS(NS, "path");
+        path.setAttribute("d", item.d);
+        path.setAttribute("class", "county-poly");
+        path.setAttribute("data-county", item.county);
+        path.setAttribute("tabindex", "0");
+        path.setAttribute("role", "button");
+        path.setAttribute("aria-label", `選擇 ${item.county}`);
+
+        path.addEventListener("mouseenter", () => renderMapHover(item.county));
+        path.addEventListener("mouseleave", () => renderMapHover(state.selectedCounty));
+        path.addEventListener("click", () => selectCounty(item.county, true));
+        path.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            selectCounty(item.county, true);
+          }
+        });
+        gCounties.appendChild(path);
+      });
+      svg.appendChild(gCounties);
     }
 
-    ["avgRain", "avgWind", "maxGust"].forEach((id) => {
-      $(id).addEventListener("input", () => {
-        clearPresetHighlight();
-        updateLiveBadges();
+    function updateMapLegend() {
+      const leg = $("mapLegend");
+      if (state.mode === "replay" && state.mapLayer === "actual") {
+        leg.innerHTML = `
+          <div class="legend-swatches">
+            <span class="swatch-item"><span class="swatch-box" style="background:#b5231b;"></span>實際停班停課</span>
+            <span class="swatch-item"><span class="swatch-box" style="background:#dce7ed;"></span>照常上班上課</span>
+          </div>
+          <span class="mono">人事行政總處歷史公告</span>
+        `;
+      } else {
+        leg.innerHTML = `
+          <div class="legend-swatches">
+            <span class="swatch-item"><span class="swatch-box" style="background:#dce7ed;"></span>低 &lt;30%</span>
+            <span class="swatch-item"><span class="swatch-box" style="background:#e5a94e;"></span>拉鋸 30–59%</span>
+            <span class="swatch-item"><span class="swatch-box" style="background:#de6a49;"></span>高 60–79%</span>
+            <span class="swatch-item"><span class="swatch-box" style="background:#b5231b;"></span>極高 ≥80%</span>
+          </div>
+          <span class="mono">平地風速 &lt;500m</span>
+        `;
+      }
+    }
+
+    function updateMapColors() {
+      const replayMap = {};
+      if (state.currentReplay) {
+        state.currentReplay.counties.forEach((c) => { replayMap[c.county] = c; });
+      }
+
+      document.querySelectorAll(".county-poly").forEach((el) => {
+        const county = el.dataset.county;
+        const isSel = county === state.selectedCounty;
+        el.classList.toggle("selected", isSel);
+
+        if (state.mode === "replay" && replayMap[county]) {
+          const rec = replayMap[county];
+          if (state.mapLayer === "actual") {
+            el.style.fill = rec.actual_holiday === 1 ? "#b5231b" : "#dce7ed";
+          } else {
+            el.style.fill = probColor(rec.xgb_probability_pct);
+          }
+        } else if (state.mode === "forecast") {
+          if (isSel && state.lastPrediction && state.lastPrediction.county === county) {
+            el.style.fill = probColor(state.lastPrediction.xgb_probability_pct);
+          } else if (replayMap[county]) {
+            // Subtle background context from latest real split storm so Taiwan feels alive
+            el.style.fill = replayMap[county].actual_holiday === 1 ? "#e9d4d2" : "#f2f4f6";
+          } else {
+            el.style.fill = "#f2f4f6";
+          }
+        }
+      });
+
+      // Bring selected polygon to front for clean 2.3px outline
+      const selEl = document.querySelector(`.county-poly[data-county="${state.selectedCounty}"]`);
+      if (selEl && selEl.parentNode) selEl.parentNode.appendChild(selEl);
+
+      if (state.mode === "replay" && state.currentReplay) {
+        $("mapCaption").textContent = `${state.currentReplay.typhoon_name}颱風 · ${state.currentReplay.date}`;
+        $("mapSubStat").textContent = `實際放假 ${state.currentReplay.n_actual_holidays}/22 縣市`;
+      } else {
+        $("mapCaption").textContent = "點擊地圖任一縣市切換基準與即時試算";
+        $("mapSubStat").textContent = `目前：${state.selectedCounty}`;
+      }
+      renderMapHover(state.selectedCounty);
+    }
+
+    function renderMapHover(county) {
+      const c = state.counties[county];
+      if (!c) return;
+      if (state.mode === "replay" && state.currentReplay) {
+        const rec = state.currentReplay.counties.find((x) => x.county === county);
+        if (rec) {
+          $("mapReadout").innerHTML = `
+            <span><strong>${county}</strong> · ${rec.actual_holiday ? "實際停班課" : "照常上班課"}</span>
+            <span class="mono">雨 ${rec.avg_rain_mm}mm · 陣風 ${rec.max_gust_ms}m/s · 預測 ${rec.xgb_probability_pct}%</span>
+          `;
+          return;
+        }
+      }
+      const d = c.defaults || {};
+      $("mapReadout").innerHTML = `
+        <span><strong>${county}</strong> · 現任 ${d.mayor_name || "—"}（${d.mayor_party || ""}）</span>
+        <span class="mono">雨量門檻 ${c.effective_rain_threshold_mm}mm</span>
+      `;
+    }
+
+    function selectCounty(county, scrollMobile = false) {
+      if (!state.counties[county]) return;
+      state.selectedCounty = county;
+      $("countySelect").value = county;
+      updateCountyHeader();
+      updateSliderReadouts();
+      updateMapColors();
+      if (state.mode === "replay") {
+        renderReplayDetail();
+      } else {
+        schedulePredict(true);
+      }
+      if (scrollMobile && window.matchMedia("(max-width: 960px)").matches) {
+        $("decisionStage").scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+
+    function updateCountyHeader() {
+      const c = state.counties[state.selectedCounty];
+      if (!c) return;
+      const d = c.defaults || {};
+      $("countyBrief").textContent = `雨量門檻 ${c.effective_rain_threshold_mm}mm · 現任：${d.mayor_name || "—"}（${d.mayor_party || ""}）`;
+      $("rainLegalTick").textContent = `門檻 ${c.effective_rain_threshold_mm}mm`;
+    }
+
+    function updateSliderReadouts() {
+      const c = state.counties[state.selectedCounty];
+      if (!c) return;
+      const rain = Number($("avgRain").value) || 0;
+      const wind = Number($("avgWind").value) || 0;
+      const gust = Number($("maxGust").value) || 0;
+
+      const rainPct = (rain / c.effective_rain_threshold_mm) * 100;
+      $("rainStatus").textContent = `${rain.toFixed(0)} mm（${rainGradeLabel(rain)} · ${rainPct.toFixed(0)}%${rainPct >= 100 ? " 達標" : ""}）`;
+      $("rainStatus").classList.toggle("over", rainPct >= 100);
+
+      const wB = nearestBeaufort(wind, BEAUFORT_AVG);
+      const wPct = (wind / 13.9) * 100;
+      $("windStatus").textContent = `${wB.g} 級（${wind.toFixed(1)} m/s · ${wPct.toFixed(0)}%${wPct >= 100 ? " 達標" : ""}）`;
+      $("windStatus").classList.toggle("over", wPct >= 100);
+
+      const gB = nearestBeaufort(gust, BEAUFORT_GUST);
+      const gPct = (gust / 24.5) * 100;
+      $("gustStatus").textContent = `${gB.g} 級（${gust.toFixed(1)} m/s · ${gPct.toFixed(0)}%${gPct >= 100 ? " 達標" : ""}）`;
+      $("gustStatus").classList.toggle("over", gPct >= 100);
+    }
+
+    function updateOverrideBadge() {
+      const cnt = OPT_IDS.filter((id) => $(id).value.trim() !== "").length;
+      const el = $("overrideCount");
+      if (cnt > 0) {
+        el.textContent = `已覆寫 ${cnt} 項`;
+        el.classList.add("show");
+      } else {
+        el.classList.remove("show");
+      }
+    }
+
+    // Two-way sync between sliders and numeric inputs
+    $("rainRange").addEventListener("input", () => {
+      $("avgRain").value = $("rainRange").value;
+      clearBenchActive();
+      updateSliderReadouts();
+      schedulePredict(false);
+    });
+    $("avgRain").addEventListener("input", () => {
+      const v = Number($("avgRain").value);
+      if (!Number.isNaN(v)) $("rainRange").value = Math.min(500, Math.max(0, v));
+      clearBenchActive();
+      updateSliderReadouts();
+      schedulePredict(false);
+    });
+
+    $("windGrade").addEventListener("input", () => {
+      const item = BEAUFORT_AVG[Number($("windGrade").value)] || BEAUFORT_AVG[6];
+      $("avgWind").value = item.ms;
+      clearBenchActive();
+      updateSliderReadouts();
+      schedulePredict(false);
+    });
+    $("avgWind").addEventListener("input", () => {
+      const v = Number($("avgWind").value);
+      if (!Number.isNaN(v)) $("windGrade").value = nearestBeaufort(v, BEAUFORT_AVG).g;
+      clearBenchActive();
+      updateSliderReadouts();
+      schedulePredict(false);
+    });
+
+    $("gustGrade").addEventListener("input", () => {
+      const g = Number($("gustGrade").value);
+      const item = BEAUFORT_GUST.find((x) => x.g === g) || BEAUFORT_GUST[6];
+      $("maxGust").value = item.ms;
+      clearBenchActive();
+      updateSliderReadouts();
+      schedulePredict(false);
+    });
+    $("maxGust").addEventListener("input", () => {
+      const v = Number($("maxGust").value);
+      if (!Number.isNaN(v)) $("gustGrade").value = nearestBeaufort(v, BEAUFORT_GUST).g;
+      clearBenchActive();
+      updateSliderReadouts();
+      schedulePredict(false);
+    });
+
+    $("countySelect").addEventListener("change", () => selectCounty($("countySelect").value, false));
+    ["targetDate", ...OPT_IDS].forEach((id) => {
+      $(id).addEventListener("change", () => {
+        updateOverrideBadge();
+        schedulePredict(true);
       });
     });
-    OPT_IDS.forEach((id) => $(id).addEventListener("change", updateOverrideCount));
-    $("county").addEventListener("change", updateCountyCaption);
 
-    // Quick scenarios
-    const PRESETS = {
-      mild: { avgRain: 35, avgWind: 5.5, maxGust: 15.0 },
-      borderline: { avgRain: 175, avgWind: 11.2, maxGust: 23.0 },
-      strong: { avgRain: 320, avgWind: 15.5, maxGust: 34.0 },
-    };
-
-    document.querySelectorAll(".preset-trigger").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        clearPresetHighlight();
-        btn.classList.add("active");
-        const p = PRESETS[btn.dataset.preset];
-        $("avgRain").value = p.avgRain;
-        $("avgWind").value = p.avgWind;
-        $("maxGust").value = p.maxGust;
-        updateLiveBadges();
-        $("predictForm").requestSubmit();
-      });
-    });
-
-    $("clearOptBtn").addEventListener("click", () => {
-      clearPresetHighlight();
-      ["avgRain", "avgWind", "maxGust", ...OPT_IDS].forEach((id) => {
-        $(id).value = "";
-      });
+    $("resetOverridesBtn").addEventListener("click", () => {
+      OPT_IDS.forEach((id) => { $(id).value = ""; });
       $("targetDate").value = new Date().toISOString().slice(0, 10);
-      updateLiveBadges();
-      updateOverrideCount();
-      state.lastResult = null;
-      state.lastInputs = null;
-      $("emptyState").style.display = "block";
-      $("resultView").style.display = "none";
-      $("errBox").style.display = "none";
+      updateOverrideBadge();
+      schedulePredict(true);
     });
+
+    function clearBenchActive() {
+      document.querySelectorAll(".bench-btn").forEach((b) => b.classList.remove("active"));
+    }
+
+    document.querySelectorAll(".bench-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        clearBenchActive();
+        btn.classList.add("active");
+        const c = BENCHMARK_CASES[btn.dataset.case];
+        applyInputsAndPredict(c.county, c.rain, c.wind, c.gust);
+      });
+    });
+
+    function applyInputsAndPredict(county, rain, wind, gust) {
+      state.selectedCounty = county;
+      $("countySelect").value = county;
+      $("avgRain").value = rain;
+      $("rainRange").value = Math.min(500, Math.max(0, rain));
+      $("avgWind").value = wind;
+      $("windGrade").value = nearestBeaufort(wind, BEAUFORT_AVG).g;
+      $("maxGust").value = gust;
+      $("gustGrade").value = nearestBeaufort(gust, BEAUFORT_GUST).g;
+      updateCountyHeader();
+      updateSliderReadouts();
+      schedulePredict(true);
+    }
 
     const numOrNull = (id) => ($(id).value.trim() === "" ? null : Number($(id).value.trim()));
     const strOrNull = (id) => ($(id).value.trim() === "" ? null : $(id).value.trim());
 
-    function renderThresholdRuler(res, inputs) {
-      const s = res.statutory_summary;
-      const statusTag = $("legalStatusTag");
-      statusTag.textContent = s.meets_any_legal_std ? "已達法定停班課標準" : "未達法定門檻（邊緣情境）";
-      statusTag.className = `legal-callout ${s.meets_any_legal_std ? "met" : ""}`;
-
-      const items = [
-        {
-          name: "24 小時平均雨量",
-          raw: `${inputs.forecast_avg_rain_mm} / ${s.effective_rain_threshold_mm} mm`,
-          pct: Number(s.avg_rain_ratio_pct),
-        },
-        {
-          name: "平均風速",
-          raw: `${inputs.forecast_avg_wind_ms} / 13.9 m/s`,
-          pct: Number(s.avg_wind_ratio_pct),
-        },
-        {
-          name: "最大陣風",
-          raw: `${inputs.forecast_max_gust_ms} / 24.5 m/s`,
-          pct: Number(s.max_gust_ratio_pct),
-        },
-      ];
-
-      $("thresholdRuler").innerHTML = items
-        .map((item) => {
-          const over = item.pct >= 100;
-          const widthPct = Math.min(100, Math.max(2, (item.pct / 150) * 100));
-          return `
-            <div>
-              <div class="ruler-meta">
-                <div>
-                  <span class="ruler-name">${item.name}</span>
-                  <span class="ruler-raw">${item.raw}</span>
-                </div>
-                <span class="ruler-pct ${over ? "over" : ""}">${item.pct.toFixed(1)}%${over ? " 達標" : ""}</span>
-              </div>
-              <div class="ruler-track">
-                <div class="ruler-fill ${over ? "over" : ""}" style="width:${widthPct.toFixed(1)}%;"></div>
-                <div class="ruler-datum" title="100% 法定門檻"></div>
-              </div>
-            </div>
-          `;
-        })
-        .join("");
+    function schedulePredict(immediate) {
+      if (state.debounceTimer) clearTimeout(state.debounceTimer);
+      state.debounceTimer = setTimeout(runLivePredict, immediate ? 10 : 120);
     }
 
-    function renderResult(res, inputs) {
-      state.lastResult = res;
-      state.lastInputs = inputs;
-
-      $("emptyState").style.display = "none";
-      $("resultView").style.display = "block";
-
-      $("resLocation").textContent = `${res.county} · ${res.date}`;
-      $("probHero").className = `verdict-hero ${res.risk_level}`;
-      $("probNum").textContent = `${res.xgb_probability_pct.toFixed(1)}%`;
-      $("verdictText").textContent = res.recommendation;
-      $("logitRef").textContent = `統計基準模型 ${res.logistic_probability_pct.toFixed(1)}%`;
-
-      const probBar = $("probBar");
-      probBar.className = `prob-bar-fill ${res.risk_level}`;
-      probBar.style.width = `${Math.min(100, Math.max(2, res.xgb_probability_pct))}%`;
-
-      $("copySummaryBtn").classList.remove("copied");
-      $("copySummaryBtn").textContent = "複製試算摘要";
-
-      renderThresholdRuler(res, inputs);
-
-      const maxAbs = Math.max(...res.top_3_factors.map((f) => Math.abs(f.shap_value)), 0.01);
-      $("top3List").innerHTML = res.top_3_factors
-        .map((f) => {
-          const pos = f.shap_value >= 0;
-          const pctW = Math.max(6, (Math.abs(f.shap_value) / maxAbs) * 100);
-          return `
-            <div>
-              <div class="factor-head">
-                <div>
-                  <span class="factor-label">${f.label_zh}</span>
-                  <span class="factor-num">${f.value}</span>
-                </div>
-                <span class="factor-dir ${pos ? "pos" : ""}">
-                  ${pos ? "↑ 推高" : "↓ 降低"} ${f.abs_share_pct}%
-                </span>
-              </div>
-              <div class="bar-track">
-                <div class="bar-fill ${pos ? "pos" : ""}" style="width:${pctW.toFixed(1)}%;"></div>
-              </div>
-            </div>
-          `;
-        })
-        .join("");
-
-      $("detailRows").innerHTML = res.all_factors
-        .map((f) => {
-          const pos = f.shap_value >= 0;
-          return `
-            <tr>
-              <td>${f.label_zh}</td>
-              <td class="num">${f.value}</td>
-              <td class="num ${pos ? "dir-up" : "dir-down"}">
-                ${pos ? "+" : ""}${f.shap_value.toFixed(3)}
-              </td>
-              <td class="src-text">${f.source}</td>
-            </tr>
-          `;
-        })
-        .join("");
-
-      if (window.matchMedia("(max-width: 900px)").matches) {
-        $("outputPane").scrollIntoView({ behavior: "smooth", block: "start" });
-      }
-    }
-
-    $("copySummaryBtn").addEventListener("click", async () => {
-      if (!state.lastResult || !state.lastInputs) return;
-      const r = state.lastResult;
-      const s = r.statutory_summary;
-      const inp = state.lastInputs;
-      const topNames = r.top_3_factors.map((f) => f.label_zh).join("、");
-      const text = [
-        `【${r.county}颱風假機率試算｜${r.date}】`,
-        `預測機率：${r.xgb_probability_pct.toFixed(1)}%（${r.recommendation}）`,
-        `預報風雨：雨量 ${inp.forecast_avg_rain_mm}mm (${s.avg_rain_ratio_pct}%) · 均風 ${inp.forecast_avg_wind_ms}m/s (${s.avg_wind_ratio_pct}%) · 陣風 ${inp.forecast_max_gust_ms}m/s (${s.max_gust_ratio_pct}%)`,
-        `主要影響因子：${topNames}`,
-      ].join("\n");
-
-      try {
-        await navigator.clipboard.writeText(text);
-        $("copySummaryBtn").classList.add("copied");
-        $("copySummaryBtn").textContent = "已複製摘要";
-        setTimeout(() => {
-          $("copySummaryBtn").classList.remove("copied");
-          $("copySummaryBtn").textContent = "複製試算摘要";
-        }, 2000);
-      } catch {
-        $("copySummaryBtn").textContent = "無法寫入剪貼簿";
-      }
-    });
-
-    $("predictForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      $("errBox").style.display = "none";
-
-      const rainRaw = $("avgRain").value.trim();
-      const windRaw = $("avgWind").value.trim();
-      const gustRaw = $("maxGust").value.trim();
-      if (rainRaw === "" || windRaw === "" || gustRaw === "") {
-        $("errBox").textContent = "請先填寫 24 小時平均雨量、平均風速與最大陣風，或直接點選上方情境範例試算。";
+    async function runLivePredict() {
+      const rain = Number($("avgRain").value);
+      const wind = Number($("avgWind").value);
+      const gust = Number($("maxGust").value);
+      if (Number.isNaN(rain) || Number.isNaN(wind) || Number.isNaN(gust) || rain < 0 || wind < 0 || gust < 0) {
+        $("errBox").textContent = "風速與雨量須為非負數值。";
         $("errBox").style.display = "block";
         return;
       }
-
-      $("submitBtn").disabled = true;
-      $("submitBtn").textContent = "試算中...";
+      $("errBox").style.display = "none";
 
       const payload = {
-        county: $("county").value,
-        forecast_avg_rain_mm: Number(rainRaw),
-        forecast_avg_wind_ms: Number(windRaw),
-        forecast_max_gust_ms: Number(gustRaw),
-        forecast_max_rain_mm: numOrNull("maxRain"),
+        county: state.selectedCounty,
+        forecast_avg_rain_mm: rain,
+        forecast_avg_wind_ms: wind,
+        forecast_max_gust_ms: gust,
         date: strOrNull("targetDate"),
         mayor_party: strOrNull("mayorParty"),
         mayor_gender: strOrNull("mayorGender"),
         mayor_age: numOrNull("mayorAge"),
-        tenure_ratio: numOrNull("tenureRatio"),
         corp_donation_ratio: numOrNull("corpDonation"),
         is_weekend_or_holiday: numOrNull("weekend"),
       };
@@ -1770,16 +2140,295 @@
           body: JSON.stringify(payload),
         });
         const data = await resp.json();
-        if (!resp.ok) throw new Error(data.detail || "預測失敗，請確認輸入數值是否為合理正數。");
-        renderResult(data, payload);
+        if (!resp.ok) throw new Error(data.detail || "推估失敗");
+        renderPrediction(data, payload);
       } catch (err) {
         $("errBox").textContent = err.message;
         $("errBox").style.display = "block";
-      } finally {
-        $("submitBtn").disabled = false;
-        $("submitBtn").textContent = "預測放假機率";
+      }
+    }
+
+    function renderPrediction(res, inputs) {
+      state.lastPrediction = res;
+      state.lastInputs = inputs;
+
+      $("probHero").className = `prob-row ${res.risk_level}`;
+      $("probNum").textContent = `${res.xgb_probability_pct.toFixed(1)}%`;
+      $("verdictText").textContent = res.recommendation;
+      $("logitRef").textContent = `羅吉斯統計模型對照 ${res.logistic_probability_pct.toFixed(1)}% · ${res.date}`;
+
+      const bar = $("probBar");
+      bar.className = `meter-fill ${res.risk_level}`;
+      bar.style.width = `${Math.min(100, Math.max(2, res.xgb_probability_pct))}%`;
+
+      $("copyBtn").classList.remove("done");
+      $("copyBtn").textContent = "複製試算摘要";
+
+      // Statutory Threshold Ruler
+      const s = res.statutory_summary;
+      $("legalNote").textContent = s.meets_any_legal_std ? "已達法定停班課標準" : "未達法定門檻（邊緣情境）";
+      $("legalNote").className = `legal-note ${s.meets_any_legal_std ? "met" : ""}`;
+
+      const rulerItems = [
+        { name: "24 小時平均雨量", raw: `${inputs.forecast_avg_rain_mm} / ${s.effective_rain_threshold_mm} mm`, pct: Number(s.avg_rain_ratio_pct) },
+        { name: "平均風速", raw: `${inputs.forecast_avg_wind_ms} / 13.9 m/s`, pct: Number(s.avg_wind_ratio_pct) },
+        { name: "最大陣風", raw: `${inputs.forecast_max_gust_ms} / 24.5 m/s`, pct: Number(s.max_gust_ratio_pct) },
+      ];
+      $("thresholdRuler").innerHTML = rulerItems
+        .map((it) => {
+          const over = it.pct >= 100;
+          const w = Math.min(100, Math.max(2, (it.pct / 150) * 100));
+          return `
+            <div>
+              <div class="bar-head">
+                <div><span class="bar-name">${it.name}</span><span class="bar-sub">${it.raw}</span></div>
+                <span class="bar-val ${over ? "pos" : ""}">${it.pct.toFixed(1)}%${over ? " 達標" : ""}</span>
+              </div>
+              <div class="ruler-track">
+                <div class="ruler-fill ${over ? "over" : ""}" style="width:${w.toFixed(1)}%;"></div>
+                <div class="ruler-tick" title="100% 法定門檻"></div>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+
+      // Top 3 SHAP
+      const maxAbs = Math.max(...res.top_3_factors.map((f) => Math.abs(f.shap_value)), 0.01);
+      $("top3List").innerHTML = res.top_3_factors
+        .map((f) => {
+          const pos = f.shap_value >= 0;
+          const w = Math.max(6, (Math.abs(f.shap_value) / maxAbs) * 100);
+          return `
+            <div>
+              <div class="bar-head">
+                <div><span class="bar-name">${f.label_zh}</span><span class="bar-sub">${f.value}</span></div>
+                <span class="bar-val ${pos ? "pos" : "neg"}">${pos ? "↑ 推高" : "↓ 降低"} ${f.abs_share_pct}%</span>
+              </div>
+              <div class="thin-track">
+                <div class="thin-fill ${pos ? "pos" : "neg"}" style="width:${w.toFixed(1)}%;"></div>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+
+      // All 14 provenance rows
+      $("detailRows").innerHTML = res.all_factors
+        .map((f) => {
+          const pos = f.shap_value >= 0;
+          return `
+            <tr>
+              <td>${f.label_zh}</td>
+              <td class="num">${f.value}</td>
+              <td class="num ${pos ? "dir-up" : "dir-down"}">${pos ? "+" : ""}${f.shap_value.toFixed(3)}</td>
+              <td style="color:var(--ink-muted);font-size:0.75rem;">${f.source}</td>
+            </tr>
+          `;
+        })
+        .join("");
+
+      updateMapColors();
+    }
+
+    $("copyBtn").addEventListener("click", async () => {
+      if (!state.lastPrediction || !state.lastInputs) return;
+      const r = state.lastPrediction;
+      const s = r.statutory_summary;
+      const inp = state.lastInputs;
+      const text = [
+        `【${r.county}颱風假機率試算｜${r.date}】`,
+        `校準放假機率：${r.xgb_probability_pct.toFixed(1)}%（${r.recommendation}）`,
+        `預報風雨：雨量 ${inp.forecast_avg_rain_mm}mm (${s.avg_rain_ratio_pct}%) · 均風 ${inp.forecast_avg_wind_ms}m/s (${s.avg_wind_ratio_pct}%) · 陣風 ${inp.forecast_max_gust_ms}m/s (${s.max_gust_ratio_pct}%)`,
+        `主要影響因子：${r.top_3_factors.map((f) => f.label_zh).join("、")}`,
+      ].join("\n");
+      try {
+        await navigator.clipboard.writeText(text);
+        $("copyBtn").classList.add("done");
+        $("copyBtn").textContent = "已複製摘要";
+        setTimeout(() => {
+          $("copyBtn").classList.remove("done");
+          $("copyBtn").textContent = "複製試算摘要";
+        }, 2000);
+      } catch {
+        $("copyBtn").textContent = "無法寫入剪貼簿";
       }
     });
+
+    // Historical Typhoon Replay Logic
+    async function loadTyphoonReplay(typhoonId, obsDate = null) {
+      const q = obsDate ? `?obs_date=${encodeURIComponent(obsDate)}` : "";
+      const resp = await fetch(`/api/typhoons/${encodeURIComponent(typhoonId)}${q}`);
+      if (!resp.ok) return;
+      const data = await resp.json();
+      state.currentReplay = data;
+
+      // Render date buttons
+      $("replayDateStrip").innerHTML = data.available_dates
+        .map(
+          (d) => `<button type="button" class="date-btn ${d === data.date ? "active" : ""}" data-date="${d}">${d}</button>`
+        )
+        .join("");
+      $("replayDateStrip").querySelectorAll(".date-btn").forEach((b) => {
+        b.addEventListener("click", () => loadTyphoonReplay(data.typhoon_id, b.dataset.date));
+      });
+
+      updateMapColors();
+      if (state.mode === "replay") renderReplayDetail();
+    }
+
+    function renderReplayDetail() {
+      const rep = state.currentReplay;
+      if (!rep) return;
+      const rec = rep.counties.find((c) => c.county === state.selectedCounty) || rep.counties[0];
+      if (!rec) return;
+
+      $("replayCountyTitle").textContent = rec.county;
+      $("replayTyphoonMeta").textContent = `${rep.typhoon_name}颱風（${rep.intensity}）· ${rep.date}`;
+      $("replayNationalCount").textContent = `全台放假 ${rep.n_actual_holidays}/22 縣市`;
+
+      const banner = $("replayBanner");
+      banner.className = `replay-banner ${rec.actual_holiday ? "holiday" : ""}`;
+      $("replayActualText").textContent = rec.actual_holiday
+        ? "人事行政總處實際公告：停止上班、停止上課"
+        : "人事行政總處實際公告：照常上班、照常上課";
+      $("replayModelCompare").textContent = `XGBoost 校準機率 ${rec.xgb_probability_pct}% · 羅吉斯基準 ${rec.logistic_probability_pct}% · 當任首長：${rec.mayor_name}（${rec.mayor_party}）`;
+      $("replayAnnouncement").textContent = rec.raw_announcement
+        ? `原始公告摘錄：${rec.raw_announcement}`
+        : "原始公告無額外附註。";
+
+      $("replayMetrics").innerHTML = `
+        <div><div class="rm-label">當日全縣平均雨量</div><div class="rm-val">${rec.avg_rain_mm} mm</div><div class="mono" style="font-size:0.75rem;color:var(--ink-muted);">佔門檻 ${rec.avg_rain_ratio_pct}%</div></div>
+        <div><div class="rm-label">平地站平均風速 (&lt;500m)</div><div class="rm-val">${rec.avg_wind_ms} m/s</div><div class="mono" style="font-size:0.75rem;color:var(--ink-muted);">佔 7 級風 ${rec.avg_wind_ratio_pct}%</div></div>
+        <div><div class="rm-label">平地站最大陣風 (&lt;500m)</div><div class="rm-val">${rec.max_gust_ms} m/s</div><div class="mono" style="font-size:0.75rem;color:var(--ink-muted);">佔 10 級陣風 ${rec.max_gust_ratio_pct}%</div></div>
+      `;
+
+      const sorted = [...rep.counties].sort((a, b) => b.actual_holiday - a.actual_holiday || b.xgb_probability_pct - a.xgb_probability_pct);
+      $("replayAllCountiesBody").innerHTML = sorted
+        .map(
+          (row) => `
+            <tr data-row-county="${row.county}" style="cursor:pointer;${row.county === rec.county ? "background:var(--sea);" : ""}">
+              <td><strong>${row.county}</strong></td>
+              <td class="num">${row.avg_rain_mm}</td>
+              <td class="num">${row.max_gust_ms}</td>
+              <td class="num">${row.xgb_probability_pct}%</td>
+              <td class="${row.actual_holiday ? "dir-up" : "dir-ns"}">${row.actual_holiday ? "停班課" : "正常"}</td>
+            </tr>
+          `
+        )
+        .join("");
+
+      $("replayAllCountiesBody").querySelectorAll("tr").forEach((tr) => {
+        tr.addEventListener("click", () => selectCounty(tr.dataset.rowCounty, false));
+      });
+    }
+
+    $("typhoonSelect").addEventListener("change", () => {
+      loadTyphoonReplay($("typhoonSelect").value);
+    });
+
+    document.querySelectorAll(".layer-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".layer-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.mapLayer = btn.dataset.layer;
+        updateMapColors();
+        updateMapLegend();
+      });
+    });
+
+    $("loadIntoSimulatorBtn").addEventListener("click", () => {
+      if (!state.currentReplay) return;
+      const rec = state.currentReplay.counties.find((c) => c.county === state.selectedCounty);
+      if (!rec) return;
+      setMode("forecast");
+      applyInputsAndPredict(rec.county, rec.avg_rain_mm, rec.avg_wind_ms, rec.max_gust_ms);
+    });
+
+    // TAB 2: Native SVG Charts (Calibration Reliability + Weather Curves)
+    function renderCalibrationSvg(bins) {
+      const svg = $("calibrationSvg");
+      if (!bins || !bins.length) return;
+      const W = 480, H = 280, padL = 52, padR = 24, padT = 22, padB = 42;
+      const pw = W - padL - padR, ph = H - padT - padB;
+      const sx = (pct) => padL + (pct / 100) * pw;
+      const sy = (pct) => padT + ph - (pct / 100) * ph;
+
+      let out = "";
+      // Grid lines
+      [0, 25, 50, 75, 100].forEach((v) => {
+        out += `<line x1="${padL}" y1="${sy(v)}" x2="${W - padR}" y2="${sy(v)}" stroke="#cfd8df" stroke-width="1" />`;
+        out += `<text x="${padL - 8}" y="${sy(v) + 4}" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="10" fill="#526675">${v}%</text>`;
+        out += `<text x="${sx(v)}" y="${H - padB + 16}" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#526675">${v}%</text>`;
+      });
+
+      // Ideal 45-degree diagonal
+      out += `<line x1="${sx(0)}" y1="${sy(0)}" x2="${sx(100)}" y2="${sy(100)}" stroke="#7a8e9d" stroke-width="1.5" stroke-dasharray="4 4" />`;
+      out += `<text x="${sx(84)}" y="${sy(92)}" font-family="Noto Sans TC, sans-serif" font-size="10" fill="#526675">完美校準基準線</text>`;
+
+      // Observed reliability polyline
+      const pts = bins.filter((b) => b.mean_predicted_pct != null && b.actual_holiday_pct != null);
+      const pathD = pts.map((b, i) => `${i === 0 ? "M" : "L"}${sx(b.mean_predicted_pct).toFixed(1)},${sy(b.actual_holiday_pct).toFixed(1)}`).join(" ");
+      out += `<path d="${pathD}" fill="none" stroke="#b5231b" stroke-width="2.5" />`;
+
+      pts.forEach((b) => {
+        const cx = sx(b.mean_predicted_pct);
+        const cy = sy(b.actual_holiday_pct);
+        out += `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="4.5" fill="#b5231b" stroke="#ffffff" stroke-width="1.5" />`;
+        const dy = b.actual_holiday_pct > 75 ? 16 : -10;
+        out += `<text x="${cx.toFixed(1)}" y="${(cy + dy).toFixed(1)}" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="700" fill="#102a3a">${b.actual_holiday_pct}%</text>`;
+      });
+
+      // Axis labels
+      out += `<text x="${padL + pw / 2}" y="${H - 6}" text-anchor="middle" font-family="Noto Sans TC, sans-serif" font-size="11" font-weight="600" fill="#3d5263">模型預測放假機率（跨未知颱風分組驗證）</text>`;
+      out += `<text x="14" y="${padT + ph / 2}" text-anchor="middle" transform="rotate(-90 14 ${padT + ph / 2})" font-family="Noto Sans TC, sans-serif" font-size="11" font-weight="600" fill="#3d5263">實際停班課比例</text>`;
+      svg.innerHTML = out;
+    }
+
+    function renderCurvesSvg(curveData) {
+      const svg = $("curvesSvg");
+      if (!curveData || !curveData.x_ratios || !curveData.series) return;
+      const W = 480, H = 280, padL = 52, padR = 24, padT = 22, padB = 42;
+      const pw = W - padL - padR, ph = H - padT - padB;
+      const xs = curveData.x_ratios;
+      const maxX = Math.max(...xs, 160);
+      const sx = (v) => padL + (v / maxX) * pw;
+      const sy = (pct) => padT + ph - (pct / 100) * ph;
+
+      let out = "";
+      [0, 25, 50, 75, 100].forEach((v) => {
+        out += `<line x1="${padL}" y1="${sy(v)}" x2="${W - padR}" y2="${sy(v)}" stroke="#cfd8df" stroke-width="1" />`;
+        out += `<text x="${padL - 8}" y="${sy(v) + 4}" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="10" fill="#526675">${v}%</text>`;
+      });
+      [0, 50, 100, 150].forEach((x) => {
+        out += `<text x="${sx(x)}" y="${H - padB + 16}" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#526675">${x}%</text>`;
+      });
+
+      // 100% statutory threshold vertical line
+      out += `<line x1="${sx(100)}" y1="${padT}" x2="${sx(100)}" y2="${H - padB}" stroke="#b5231b" stroke-width="1.4" stroke-dasharray="4 3" />`;
+      out += `<text x="${sx(100) + 5}" y="${padT + 12}" font-family="Noto Sans TC, sans-serif" font-size="10" font-weight="700" fill="#b5231b">100% 法定門檻</text>`;
+
+      const styles = [
+        { key: "avg_rain_ratio", color: "#b5231b", label: "平均雨量比", dash: "" },
+        { key: "max_gust_ratio", color: "#102a3a", label: "最大陣風比", dash: "" },
+        { key: "avg_wind_ratio", color: "#9a4d00", label: "平均風力比", dash: "5 3" },
+      ];
+
+      styles.forEach((st, idx) => {
+        const ys = curveData.series[st.key];
+        if (!ys) return;
+        const d = xs.map((x, i) => `${i === 0 ? "M" : "L"}${sx(x).toFixed(1)},${sy(ys[i]).toFixed(1)}`).join(" ");
+        out += `<path d="${d}" fill="none" stroke="${st.color}" stroke-width="2.4" ${st.dash ? `stroke-dasharray="${st.dash}"` : ""} />`;
+        // Legend top-left
+        const ly = padT + 14 + idx * 16;
+        out += `<line x1="${padL + 10}" y1="${ly}" x2="${padL + 28}" y2="${ly}" stroke="${st.color}" stroke-width="2.4" ${st.dash ? `stroke-dasharray="${st.dash}"` : ""} />`;
+        out += `<text x="${padL + 34}" y="${ly + 3}" font-family="Noto Sans TC, sans-serif" font-size="10.5" font-weight="600" fill="#102a3a">${st.label}</text>`;
+      });
+
+      out += `<text x="${padL + pw / 2}" y="${H - 6}" text-anchor="middle" font-family="Noto Sans TC, sans-serif" font-size="11" font-weight="600" fill="#3d5263">相對各縣市法定基準比率 (×100)</text>`;
+      out += `<text x="14" y="${padT + ph / 2}" text-anchor="middle" transform="rotate(-90 14 ${padT + ph / 2})" font-family="Noto Sans TC, sans-serif" font-size="11" font-weight="600" fill="#3d5263">校準放假機率</text>`;
+      svg.innerHTML = out;
+    }
 
     function renderLogitTable(modelKey) {
       const rows = ((state.insights?.logistic_weights_by_model || {})[modelKey] || []).filter(
@@ -1794,8 +2443,8 @@
           const p = r.p_value;
           const sig = p != null && p < 0.05;
           let dirHtml = `<span class="dir-ns">無顯著差異</span>`;
-          if (sig && r.Exp_B > 1) dirHtml = `<span class="dir-up">↑ 提高機率 ${r.sig || ""}</span>`;
-          else if (sig && r.Exp_B < 1) dirHtml = `<span class="dir-down">↓ 降低機率 ${r.sig || ""}</span>`;
+          if (sig && r.Exp_B > 1) dirHtml = `<span class="dir-up">↑ 提高勝算 ${r.sig || ""}</span>`;
+          else if (sig && r.Exp_B < 1) dirHtml = `<span class="dir-down">↓ 抑低勝算 ${r.sig || ""}</span>`;
           else if (p != null && p < 0.1) dirHtml = `<span class="dir-ns">邊緣顯著 †</span>`;
           return `
             <tr>
@@ -1817,77 +2466,53 @@
       });
     });
 
-    function renderFigures(figures) {
-      if (!figures) return;
-      const q = `?v=${Date.now()}`;
-      const specs = [
-        { src: figures.shap_bar, alt: "XGBoost SHAP 特徵權重排行長條圖", cap: "圖 1 · 各特徵平均 SHAP 權重排行", wide: false },
-        { src: figures.shap_beeswarm, alt: "XGBoost SHAP 特徵影響方向分布圖", cap: "圖 2 · 高／低數值對放假機率的推升與下拉分布", wide: false },
-        { src: figures.weather_curves, alt: "雨量與陣風相對法定基準之放假機率曲線", cap: "圖 3 · 雨量與風力比率對放假機率的變化曲線", wide: true },
-      ].filter((item) => Boolean(item.src));
-
-      $("figGrid").innerHTML = specs
-        .map(
-          (item) => `
-            <figure class="fig-item ${item.wide ? "wide" : ""}">
-              <img src="${item.src}${q}" alt="${item.alt}" loading="lazy" />
-              <figcaption>${item.cap}</figcaption>
-            </figure>
-          `
-        )
-        .join("");
-    }
-
     function renderInsights(data) {
       state.insights = data;
       const sc = data.training_scope;
-      const xgb = data.metrics.xgboost_cv.stratified_kfold;
-      const xgbGrp = data.metrics.xgboost_cv.typhoon_group_kfold;
+      const grp = data.metrics.xgboost_cv.typhoon_group_kfold || data.metrics.xgboost_cv.stratified_kfold;
+      const strat = data.metrics.xgboost_cv.stratified_kfold;
 
-      $("topScopeText").textContent = `${sc.n_counties} 縣市 · ${sc.date_range[0].slice(0, 4)}–${sc.date_range[1].slice(0, 4)} 實測`;
+      $("topScopeText").textContent = `${sc.n_counties} 縣市 · ${sc.date_range[0].slice(0, 4)}–${sc.date_range[1].slice(0, 4)} · 23 場真實陸警`;
 
-      $("summaryStrip").innerHTML = `
+      $("kpiBand").innerHTML = `
         <div>
-          <div class="kpi-featured-label">XGBoost 五折交叉驗證 ROC-AUC</div>
-          <div class="kpi-featured-val">${xgb.roc_auc}</div>
-          <div class="kpi-featured-sub">跨未知颱風分組驗證 AUC ${xgbGrp ? xgbGrp.roc_auc : "—"}</div>
+          <div class="kpi-hero-label">跨未知颱風嚴格驗證 ROC-AUC</div>
+          <div class="kpi-hero-val">${grp.roc_auc}</div>
+          <div class="kpi-hero-sub">Brier 機率誤差 ${grp.brier_score} · 隨機五折對照 ${strat.roc_auc}</div>
         </div>
-        <div class="kpi-sub-ledger">
-          <div>
-            <div class="kpi-mini-label">真實歷史樣本</div>
-            <div class="kpi-mini-val">${sc.n_samples.toLocaleString()} 筆</div>
-          </div>
-          <div>
-            <div class="kpi-mini-label">歷史放假比例</div>
-            <div class="kpi-mini-val">${sc.positive_rate_pct}%</div>
-          </div>
-          <div>
-            <div class="kpi-mini-label">整體準確率</div>
-            <div class="kpi-mini-val">${(xgb.accuracy * 100).toFixed(1)}%</div>
-          </div>
-          <div>
-            <div class="kpi-mini-label">涵蓋縣市</div>
-            <div class="kpi-mini-val">${sc.n_counties} 縣市</div>
-          </div>
+        <div class="kpi-mini-grid">
+          <div><div class="kpi-mini-k">跨颱風 PR-AUC</div><div class="kpi-mini-v">${grp.pr_auc}</div></div>
+          <div><div class="kpi-mini-k">跨颱風準確率</div><div class="kpi-mini-v">${(grp.accuracy * 100).toFixed(1)}%</div></div>
+          <div><div class="kpi-mini-k">真實樣本數</div><div class="kpi-mini-v">${sc.n_samples.toLocaleString()} 筆</div></div>
+          <div><div class="kpi-mini-k">歷史放假比例</div><div class="kpi-mini-v">${sc.positive_rate_pct}%</div></div>
         </div>
       `;
+
+      renderCalibrationSvg(data.calibration_bins || []);
+      renderCurvesSvg(data.weather_curves_data || {});
+
+      const vifs = (data.vif_table || []).map((v) => Number(v.vif)).filter((x) => !Number.isNaN(x));
+      if (vifs.length) $("maxVifText").textContent = Math.max(...vifs).toFixed(2);
 
       const weights = data.shap_global_weights || [];
       const maxPct = Math.max(...weights.map((w) => w.weight_share_pct), 1);
       $("globalWeightsList").innerHTML = weights
         .map((w) => {
-          const isWx = WX_SET.has(w.feature);
-          const isCal = CAL_SET.has(w.feature);
-          const barClass = isWx ? "" : isCal ? "muted" : "pos";
-          const pctClass = !isWx && !isCal ? "pos" : "";
+          const fillCls = WX_SET.has(w.feature)
+            ? ""
+            : REG_SET.has(w.feature)
+            ? "muted"
+            : CAL_SET.has(w.feature)
+            ? "ochre"
+            : "pos";
           return `
             <div>
-              <div class="factor-head">
-                <span class="factor-label">${w.label_zh}</span>
-                <span class="factor-dir ${pctClass}">${Number(w.weight_share_pct).toFixed(1)}%</span>
+              <div class="bar-head">
+                <span class="bar-name">${w.label_zh}</span>
+                <span class="bar-val">${Number(w.weight_share_pct).toFixed(1)}%</span>
               </div>
-              <div class="bar-track">
-                <div class="bar-fill ${barClass}" style="width:${((w.weight_share_pct / maxPct) * 100).toFixed(1)}%;"></div>
+              <div class="thin-track">
+                <div class="thin-fill ${fillCls}" style="width:${((w.weight_share_pct / maxPct) * 100).toFixed(1)}%;"></div>
               </div>
             </div>
           `;
@@ -1895,19 +2520,24 @@
         .join("");
 
       renderLogitTable("model_full_available");
-      renderFigures(data.figures);
     }
 
     async function init() {
       $("targetDate").value = new Date().toISOString().slice(0, 10);
-      const [cResp, iResp] = await Promise.all([
+      const [cResp, iResp, mResp, tResp] = await Promise.all([
         fetch("/api/counties"),
         fetch("/api/model-insights"),
+        fetch("/static/taiwan_map.json"),
+        fetch("/api/typhoons"),
       ]);
-      const cData = await cResp.json();
-      const iData = await iResp.json();
+      const [cData, iData, mapData, tData] = await Promise.all([
+        cResp.json(),
+        iResp.json(),
+        mResp.json(),
+        tResp.json(),
+      ]);
 
-      const sel = $("county");
+      const sel = $("countySelect");
       cData.counties.forEach((c) => {
         state.counties[c.county] = c;
         const opt = document.createElement("option");
@@ -1917,12 +2547,36 @@
         sel.appendChild(opt);
       });
 
-      updateCountyCaption();
+      buildTaiwanMap(mapData);
       renderInsights(iData);
+
+      // Populate real historical typhoons selector (default to a crisp split-island 2025 typhoon like 丹娜絲 or 楊柳!)
+      state.typhoons = tData.typhoons || [];
+      const tSel = $("typhoonSelect");
+      state.typhoons.forEach((t) => {
+        const opt = document.createElement("option");
+        opt.value = t.typhoon_id;
+        opt.textContent = `${t.year} ${t.typhoon_name}（${t.intensity} · 單日最高 ${t.peak_holidays} 縣市放假）`;
+        tSel.appendChild(opt);
+      });
+
+      const defaultTyph =
+        state.typhoons.find((t) => t.typhoon_name === "丹娜絲") ||
+        state.typhoons.find((t) => t.peak_holidays >= 10 && t.peak_holidays < 20) ||
+        state.typhoons[0];
+      if (defaultTyph) {
+        tSel.value = defaultTyph.typhoon_id;
+        await loadTyphoonReplay(defaultTyph.typhoon_id, defaultTyph.peak_date);
+      }
+
+      // Open LIVE with real 2025 丹娜絲 · 臺南 case (ZERO blank empty state!)
+      const startCase = BENCHMARK_CASES.danas_tn;
+      document.querySelector('[data-case="danas_tn"]')?.classList.add("active");
+      applyInputsAndPredict(startCase.county, startCase.rain, startCase.wind, startCase.gust);
     }
 
     init().catch((err) => {
-      $("errBox").textContent = `系統資料載入失敗，請確認本機服務是否正常啟動（${err.message}）。`;
+      $("errBox").textContent = `載入失敗：${err.message}`;
       $("errBox").style.display = "block";
     });
   </script>

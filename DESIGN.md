@@ -1,66 +1,73 @@
 ---
 name: 台灣各縣市颱風假決策分析與預測系統
-description: Strict Swiss / Taiwanese Editorial Design system — open unboxed layout, asymmetric grid, high-tension typography, 1 primary + 1 accent + neutrals, zero cards or decorative icons.
+description: Taiwanese Maritime Cartography & Interactive Meteorological Workbench — real 22-county Taiwan SVG map, live Beaufort wind/rain sliders, historical typhoon replay, and native SVG calibration & SHAP charts.
 colors:
-  ink-primary: "#111820"
-  ink-hover: "#24303D"
-  accent-vermilion: "#C83226"
+  harbor-navy: "#102A3A"
+  harbor-navy-hover: "#0A1C27"
+  masthead-sub: "#C5D6E0"
   canvas-white: "#FFFFFF"
-  neutral-track: "#F2F4F6"
-  rule-hairline: "#D8DDE3"
-  rule-strong: "#8E98A4"
-  ink-secondary: "#454F59"
-  ink-muted: "#596470"
+  sea-chart: "#DCE6EC"
+  sea-graticule: "#B9CBD6"
+  land-default: "#F2F4F6"
+  land-hover: "#E2E9EE"
+  track-neutral: "#E8EEF2"
+  rule-hairline: "#CFD8DF"
+  rule-strong: "#7A8E9D"
+  ink-primary: "#102A3A"
+  ink-secondary: "#3D5263"
+  ink-muted: "#526675"
+  alert-crimson: "#B5231B"
+  alert-coral: "#DE6A49"
+  alert-wash: "#FCECEB"
+  watch-ochre: "#9A4D00"
+  watch-fill: "#E5A94E"
+  watch-wash: "#FDF4E6"
+  safe-teal: "#145E52"
+  safe-wash: "#E8F3F0"
 typography:
-  hero-figure:
+  hero-prob:
     fontFamily: "\"IBM Plex Mono\", \"Noto Sans TC\", monospace"
-    fontSize: "4.5rem"
-    fontWeight: 700
-    lineHeight: 1
-    letterSpacing: "-0.04em"
-    fontFeature: "\"tnum\" 1"
-  hero-figure-mobile:
-    fontFamily: "\"IBM Plex Mono\", \"Noto Sans TC\", monospace"
-    fontSize: "3.25rem"
+    fontSize: "3.5rem"
     fontWeight: 700
     lineHeight: 1.02
     letterSpacing: "-0.03em"
     fontFeature: "\"tnum\" 1"
-  kpi-lead:
+  hero-prob-mobile:
     fontFamily: "\"IBM Plex Mono\", \"Noto Sans TC\", monospace"
     fontSize: "2.75rem"
     fontWeight: 700
-    lineHeight: 1.05
+    lineHeight: 1.04
     letterSpacing: "-0.03em"
+    fontFeature: "\"tnum\" 1"
+  kpi-lead:
+    fontFamily: "\"IBM Plex Mono\", \"Noto Sans TC\", monospace"
+    fontSize: "2.25rem"
+    fontWeight: 700
+    lineHeight: 1.08
+    letterSpacing: "-0.025em"
     fontFeature: "\"tnum\" 1"
   display:
     fontFamily: "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif"
-    fontSize: "2rem"
-    fontWeight: 700
-    lineHeight: 1.25
-    letterSpacing: "-0.025em"
-  display-mobile:
-    fontFamily: "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif"
-    fontSize: "1.5rem"
+    fontSize: "1.75rem"
     fontWeight: 700
     lineHeight: 1.3
     letterSpacing: "-0.02em"
   headline:
     fontFamily: "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif"
-    fontSize: "1.25rem"
+    fontSize: "1.1875rem"
     fontWeight: 700
     lineHeight: 1.35
-    letterSpacing: "-0.015em"
+    letterSpacing: "-0.01em"
   title:
     fontFamily: "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif"
-    fontSize: "1rem"
+    fontSize: "0.9375rem"
     fontWeight: 700
     lineHeight: 1.4
   body:
     fontFamily: "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif"
     fontSize: "0.9375rem"
     fontWeight: 400
-    lineHeight: 1.65
+    lineHeight: 1.6
   label:
     fontFamily: "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif"
     fontSize: "0.8125rem"
@@ -74,128 +81,93 @@ typography:
     fontFeature: "\"tnum\" 1"
 rounded:
   none: "0px"
+  xs: "2px"
+  sm: "4px"
 spacing:
   xs: "8px"
-  sm: "16px"
-  md: "24px"
-  lg: "40px"
-  xl: "56px"
+  sm: "14px"
+  md: "20px"
+  lg: "32px"
+  xl: "48px"
 components:
   button-primary:
-    backgroundColor: "{colors.ink-primary}"
+    backgroundColor: "{colors.harbor-navy}"
     textColor: "{colors.canvas-white}"
-    rounded: "{rounded.none}"
-    padding: "13px 24px"
-  button-primary-hover:
-    backgroundColor: "{colors.ink-hover}"
-    textColor: "{colors.canvas-white}"
-  input-underline:
-    backgroundColor: "{colors.canvas-white}"
-    textColor: "{colors.ink-primary}"
-    rounded: "{rounded.none}"
-    padding: "10px 0px"
+    rounded: "{rounded.xs}"
+    padding: "11px 18px"
   nav-bar:
-    backgroundColor: "{colors.canvas-white}"
-    textColor: "{colors.ink-primary}"
-    padding: "18px 24px"
+    backgroundColor: "{colors.harbor-navy}"
+    textColor: "{colors.canvas-white}"
+    padding: "12px 24px"
 ---
 
 # Design System: 台灣各縣市颱風假決策分析與預測系統
 
 ## Overview
 
-**Creative North Star: "Editorial Meteorological Dispatch"**
+**Creative North Star: "Taiwanese Maritime Isobar Cartography"**
 
-This interface applies strict international editorial design principles to a civic prediction utility. Every card box, rounded rectangle container, drop shadow, pill badge, decorative icon, and extraneous status color is stripped away. The entire viewport operates as an open, full-bleed white publication sheet (`#FFFFFF`) structured exclusively by deliberate negative space, asymmetric column proportions, high-tension typographic scale, shared baseline alignment, and crisp `1px` / `2px` architectural hairline rules.
-
-Each surface follows an independent narrative layout matched to its job: the Forecast Calculator (`機率試算`) pairs a compact `360px` control ledger asymmetrically against an expansive verdict stage led by a `4.5rem` tabular probability figure and the `100%` Statutory Threshold Ruler; the Decision Weights report (`影響權重`) uses an editorial magazine flow with an asymmetric lead metric band followed by `4fr / 8fr` commentary-and-data spreads.
+Built around an interactive 22-county topographic Taiwan SVG map set on a Pacific sea-chart ocean frame (`#DCE6EC`) with real latitude/longitude graticules (`22°N–25°N`, `120°E–122°E`), this workbench replaces generic AI form templates with a living geographic decision tool. Visitors immediately see real historical typhoon outcomes across Taiwan on load, click any county directly on the map, drag Taiwanese-native Beaufort wind-grade and rainfall sliders for live calibrated probability updates, or replay all 23 real land-warning typhoons (2018–2025) day by day.
 
 **Key Characteristics:**
-- Completely open, unboxed layout (`border-radius: 0px` everywhere, zero cards, zero shadows, zero side-accent bars).
-- Strictly restrained palette: one primary ink (`#111820`), one alert accent (`#C83226`), and neutral grays on pure white (`#FFFFFF`).
-- Strictly two font families (`Noto Sans TC` + `IBM Plex Mono`) with bold scale tension (`4.5rem` → `2rem` → `1.25rem` → `0.9375rem` → `0.75rem`).
-- Zero decorative icons, zero gradients, zero glow/glass effects, and zero capsule pill badges — every graphic stroke encodes quantitative meaning.
+- Domain-specific visual centerpiece: real NLSC/MOI 22-county Taiwan SVG map with offshore insets (`連江縣`, `金門縣`, `澎湖縣`) and Pacific sea-chart graticule.
+- Live-first interaction: zero blank empty state; opens immediately with real historical Taiwan data and responsive Beaufort-scale controls.
+- Unified native SVG data visualizations (Probability Calibration Reliability Chart, Weather Probability Curves, Statutory Threshold Ruler) matching the exact page typography and palette — zero raw matplotlib PNG paste-ins.
+- High-contrast WCAG AA typography (`Noto Sans TC` + `IBM Plex Mono` strictly for measurements) over unboxed hairline-divided white surfaces.
 
 ## Colors
 
-One primary ink, one vermilion alert accent, and neutral grays — nothing else.
-
 ### Primary
-- **Ink Primary** (`#111820`): Headings, primary actions, active navigation text, meteorological data bars, and bold structural rules. Hover shifts to **Ink Hover** (`#24303D`).
+- **Harbor Navy** (`#102A3A`): Top masthead, active controls, primary headings, and below-threshold meteorological bars. Hover deepens to `#0A1C27`; masthead subtext uses `#C5D6E0`.
 
 ### Secondary
-- **Accent Vermilion** (`#C83226`): Single high-contrast accent (`5.3:1` on white) reserved strictly for high day-off probability (`≥ 70%`), exceeded statutory thresholds (`≥ 100%`), positive SHAP push-upward factors, political decision-weight highlights, active tab/filter underlines, and validation errors.
+- **Alert Crimson** (`#B5231B`, coral step `#DE6A49`, wash `#FCECEB`): High calibrated probability (`≥ 60%`), statutory thresholds exceeded (`≥ 100%`), positive SHAP push-higher indicators, and actual holiday highlights.
+- **Watch Ochre** (`#9A4D00`, map fill `#E5A94E`, wash `#FDF4E6`): Borderline probability tier (`30%–59%`).
+- **Safe Teal** (`#145E52`, wash `#E8F3F0`): Low probability tier (`< 30%`) and copy-confirmation feedback.
 
 ### Neutral
-- **Canvas White** (`#FFFFFF`): Full-bleed open page ground.
-- **Neutral Track** (`#F2F4F6`): Subtle progress-bar tracks and table row hover tint.
-- **Rule Hairline** (`#D8DDE3`): Secondary section dividers, table row lines, and vertical column rule.
-- **Rule Strong** (`#8E98A4`): Input bottom rules and low-probability progress bar fill.
-- **Ink Secondary** (`#454F59`): Supporting prose, county metadata, and low-probability verdict text (`8.2:1` on white).
-- **Ink Muted** (`#596470`): Captions, footnotes, placeholders, and table column headers (`6.0:1` on white — guaranteed WCAG AA).
-
-### Named Rules
-**The Two-Color Discipline Rule.** Only Deep Ink (`#111820`) and Alert Vermilion (`#C83226`) carry visual emphasis; neutrals handle every background, divider, and quiet caption. Never introduce green, amber, blue, or pastel washes to differentiate modules.
-
-**The Zero-Decoration Rule.** Every line, bar, or color shift must communicate quantitative or structural state; decorative icons, tinted tags, and ornamental borders are banned.
+- **Canvas White** (`#FFFFFF`): Main open working ground.
+- **Sea Chart** (`#DCE6EC`) & **Sea Graticule** (`#B9CBD6`): Map water backdrop and coordinate grid.
+- **Land Default** (`#F2F4F6`) & **Land Hover** (`#E2E9EE`): Uncolored county polygons.
+- **Track Neutral** (`#E8EEF2`): Progress tracks and chart baselines.
+- **Rule Hairline** (`#CFD8DF`) & **Rule Strong** (`#7A8E9D`): Structural dividers and input rules.
+- **Ink Primary** (`#102A3A`), **Ink Secondary** (`#3D5263`), **Ink Muted** (`#526675`): Guaranteed ≥ 6.0:1 AA readability on white.
 
 ## Typography
 
-**UI & Editorial Font:** `Noto Sans TC` (fallback `"PingFang TC", "Microsoft JhengHei", sans-serif`)
-**Data & Measurement Font:** `IBM Plex Mono` (fallback `ui-monospace, SFMono-Regular, monospace`)
-
-**Character:** Crisp Traditional Chinese editorial sans paired with tabular monospace strictly for quantitative readouts (probabilities, rainfall/wind ratios, SHAP values, `Exp(B)`, `p-value`), creating strong editorial size contrast without font proliferation.
+**UI & Editorial Font:** `Noto Sans TC`
+**Quantitative Measurement Font:** `IBM Plex Mono` (`tabular-nums`)
 
 ### Hierarchy
-- **Hero Figure** (700, `4.5rem` desktop / `3.25rem` mobile, line-height `1`, tracking `-0.04em`): Primary day-off probability readout.
-- **KPI Lead** (700, `2.75rem`, line-height `1.05`): Flagship model ROC-AUC headline metric on the Weights view.
-- **Display** (700, `2rem` desktop / `1.5rem` mobile, line-height `1.25`): Page lead headline (`h1`).
-- **Headline** (700, `1.25rem`, line-height `1.35`): Major editorial section titles (`h2`).
-- **Title** (700, `1rem`, line-height `1.4`): Masthead name, verdict callout, and sub-section headings (`h3`).
-- **Body** (400, `0.9375rem`, line-height `1.65`): Descriptions, form inputs, and explanatory copy (`max-width: 58ch` for prose).
-- **Label** (600, `0.8125rem`, line-height `1.45`): Form labels, inline triggers, disclosures, and table rows.
-- **Caption** (600, `0.75rem`, line-height `1.45`, `tabular-nums`): Scale ticks, footnotes, data provenance, and table headers.
+- **Hero Probability** (`3.5rem` desktop / `2.75rem` mobile, 700): Primary calibrated day-off percentage.
+- **KPI Lead** (`2.25rem`, 700): Unseen-typhoon `TyphoonGroupKFold` ROC-AUC headline.
+- **Display** (`1.75rem`, 700): View lead headline (`h1`).
+- **Headline** (`1.1875rem`, 700): Major section titles (`h2`).
+- **Title / Body** (`0.9375rem`, 700 / 400): Sub-headers, form controls, prose.
+- **Label** (`0.8125rem`, 600): Field labels, slider tags, table cells.
+- **Caption** (`0.75rem`, 600): Map coordinates, statutory ticks, footnotes, table headers.
 
 ## Layout
 
-- **Max editorial measure:** `1120px` centered container with `32px` horizontal margin (`16px` on mobile `< 600px`).
-- **Tab 1 (`機率試算`) — Asymmetric `360px / 1fr` workspace (`56px` gap):** Left compact input ledger separated by a single `1px solid #D8DDE3` vertical hairline from the expansive right verdict canvas (`scroll-margin-top: 76px` for smooth mobile jumps).
-- **Tab 2 (`影響權重`) — Independent magazine report layout:** Asymmetric `5fr / 7fr` lead metric header followed by two `4fr / 8fr` left-commentary / right-data editorial bands and a hairline-divided chart appendix.
+- **Max container width:** `1200px` centered (`24px` desktop gutter, `14px` mobile gutter).
+- **Tab 1 (`全台互動圖台`):** Asymmetric `420px / 1fr` cartographic workbench — left interactive Taiwan map canvas with mode/typhoon controls, right live calibrated verdict + Beaufort sliders + Statutory Threshold Ruler + Top-3 SHAP breakdown.
+- **Tab 2 (`決策因子與檢驗`):** Independent analytical report — honest Group-CV hero ledger, dual native SVG diagnostic plots (Calibration Reliability + Weather Curves), `4fr / 8fr` SHAP ranking, and Clustered-SE Logistic `Exp(B)` + VIF audit table.
 
 ## Elevation & Depth
 
-Completely flat (`box-shadow: none` everywhere). Depth and focus arise solely from whitespace, typographic scale contrast, and hairline rules (`1px` and `2px`). Keyboard focus uses a crisp `2px solid #111820` outline with `2px` offset.
+Flat open layout (`box-shadow: none`). Hierarchy comes from the sea-chart map ground, crisp `1px` hairline dividers, and typographic contrast.
 
 ## Shapes
 
-Strict architectural geometry: `border-radius: 0px` across every button, input, track, bar, divider, and figure. Zero rounded rectangles, zero capsule pills.
-
-## Components
-
-### Navigation (Open Masthead)
-- Sticky white (`#FFFFFF`) header closed by a sharp `2px solid #111820` rule. Left-aligned brand title and quiet scope note; right-aligned text-only tabs (`機率試算` / `影響權重`) where the active tab carries a `2px solid #C83226` bottom indicator.
-
-### Buttons & Triggers
-- **Primary (`預測放假機率`):** Solid `#111820` sharp rectangle (`border-radius: 0px`, `min-height: 48px`), white `700` label; hover `#24303D`.
-- **Text Utility (`重設`, `複製試算摘要`):** Transparent background, underlined `#111820` label (`1px` bottom rule), hover turns `#C83226`.
-- **Quick Scenarios & Regime Filters:** Inline text triggers along a shared baseline; active item receives bold `#111820` text and a `2px solid #C83226` bottom underline.
-
-### Inputs & Fields
-- Open editorial underline inputs (`border: 0; border-bottom: 1px solid #8E98A4; padding: 10px 0; min-height: 44px; background: transparent`), strengthening to `2px solid #111820` bottom rule on focus. Live statutory ratios render inline on the label row as plain tabular text (`#596470` below threshold; `#C83226` bold when `≥ 100%`).
-
-### Signature Component: Statutory Threshold Ruler (法定門檻對照尺)
-- Three sharp-edged horizontal bars (24h 平均雨量、平均風速、最大陣風) mapped onto `0%–150%` with a vertical `2px solid #111820` datum tick at `66.67%` (`100% 法定門檻`). Below `100%` fills in `#111820`; at or above `100%` crosses the tick in `#C83226`.
+Architectural corners (`0px`, `2px`, `4px`) — zero rounded card containers, zero floating shadows, zero pill soup.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** build hierarchy exclusively with negative space, asymmetric column alignment, dramatic font-size contrast, and `1px` / `2px` hairline rules.
-- **Do** restrict color strictly to Deep Ink (`#111820`), Alert Vermilion (`#C83226`), and neutrals on `#FFFFFF`.
-- **Do** give each page/tab its own narrative layout suited to its information structure.
-- **Do** maintain WCAG AA contrast (`≥ 4.5:1`) on every caption, placeholder, table header, and footnote (`#596470` or darker).
+- **Do** lead immediately with the live interactive Taiwan 22-county map and real historical typhoon data (zero blank empty state).
+- **Do** let users adjust wind in familiar Taiwanese Beaufort grades (`3–15 級`) synced to exact `m/s` values.
+- **Do** display honest `TyphoonGroupKFold` validation and native SVG calibration curves.
 
 ### Don't:
-- **Don't** use rounded rectangle containers, card grids, nested boxes, drop shadows, or side-border accent cards.
-- **Don't** add gradients, glow effects, glassmorphism, capsule pill tags, or decorative icons.
-- **Don't** mechanically center layouts or force equal symmetric column splits where asymmetric hierarchy reads clearer.
-- **Don't** add extra accent hues or font families beyond the two-font, two-color system.
+- **Don't** ship generic blank form-left/progress-bar-right AI templates or raw matplotlib PNG screenshots in the primary UI.
+- **Don't** use cream/beige backgrounds, decorative icons, or uncalibrated probability scores.
