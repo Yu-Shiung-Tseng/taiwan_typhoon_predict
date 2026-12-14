@@ -15,6 +15,7 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+import threading
 from datetime import date
 from pathlib import Path
 from typing import Any
@@ -99,6 +100,7 @@ class TyphoonDayOffPredictor:
         # Optional historical features dataset for authentic typhoon replay on the Taiwan map
         self._history_path = root / self.pipeline_cfg["paths"]["processed_dir"] / "features_dataset.csv"
         self._history_df: pd.DataFrame | None = None
+        self._history_lock = threading.Lock()
 
     def get_county_profile(self, county: str, *, as_of_date: str | None = None) -> dict[str, Any]:
         """Return statutory thresholds + latest real mayor/background defaults for a county."""
@@ -377,12 +379,14 @@ class TyphoonDayOffPredictor:
 
     def _load_history_df(self) -> pd.DataFrame:
         if self._history_df is None:
-            if not self._history_path.exists():
-                self._history_df = pd.DataFrame()
-            else:
-                self._history_df = pd.read_csv(
-                    self._history_path, dtype={"date": str, "typhoon_id": str}
-                )
+            with self._history_lock:
+                if self._history_df is None:
+                    if not self._history_path.exists():
+                        self._history_df = pd.DataFrame()
+                    else:
+                        self._history_df = pd.read_csv(
+                            self._history_path, dtype={"date": str, "typhoon_id": str}
+                        )
         return self._history_df
 
     def list_historical_typhoons(self) -> list[dict[str, Any]]:

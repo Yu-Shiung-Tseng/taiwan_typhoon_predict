@@ -20,10 +20,10 @@ from pathlib import Path
 from typing import Any
 
 import pandas as pd
-import requests
 
 from src.utils.config_loader import get_project_root
 from src.utils.county_normalizer import normalize_county
+from src.utils.http_client import build_retry_session
 from src.utils.schema_validator import validate_csv_file
 
 logger = logging.getLogger(__name__)
@@ -123,7 +123,8 @@ def load_or_fetch_control_yuan_donations(cache_path: Path, *, use_cache: bool = 
         records = json.loads(cache_path.read_text(encoding="utf-8"))
     else:
         logger.info("Streaming Control Yuan political donations from %s ...", CONTROL_YUAN_INCOMES_URL)
-        resp = requests.get(CONTROL_YUAN_INCOMES_URL, stream=True, timeout=120)
+        session = build_retry_session()
+        resp = session.get(CONTROL_YUAN_INCOMES_URL, stream=True, timeout=120)
         resp.raise_for_status()
         lines = (line.decode("utf-8-sig", errors="replace") for line in resp.iter_lines())
         reader = csv.DictReader(lines)

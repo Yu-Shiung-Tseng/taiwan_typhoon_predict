@@ -3,12 +3,14 @@
 from __future__ import annotations
 
 from pathlib import Path
+import json
 
 from fastapi.testclient import TestClient
 
 from app.main import create_app
 from src.models.predict import TyphoonDayOffPredictor
 from src.models.train import train_models
+from src.utils.config_loader import get_project_root
 from tests.test_training_pipeline import _make_mock_multi_county_dataset
 
 
@@ -69,10 +71,13 @@ def test_fastapi_endpoints_predict_counties_and_insights(tmp_path: Path) -> None
     app = create_app(predictor=pred)
     client = TestClient(app)
 
-    # Index HTML served cleanly
+    # Index HTML served cleanly with security headers
     r_idx = client.get("/")
     assert r_idx.status_code == 200
     assert "台灣各縣市颱風假決策分析與預測系統" in r_idx.text
+    assert r_idx.headers.get("x-content-type-options") == "nosniff"
+    assert r_idx.headers.get("x-frame-options") == "DENY"
+    assert r_idx.headers.get("referrer-policy") == "strict-origin-when-cross-origin"
 
     # Health & Counties list
     assert client.get("/api/health").status_code == 200
@@ -126,3 +131,25 @@ def test_fastapi_endpoints_predict_counties_and_insights(tmp_path: Path) -> None
     assert r_typh.status_code == 200
     assert "typhoons" in r_typh.json()
     assert client.get("/api/typhoons/UNKNOWN_9999").status_code == 404
+
+    # GZip compression active for larger JSON payloads
+    r_gzip = client.get("/api/model-insights", headers={"Accept-Encoding": "gzip"})
+    assert r_gzip.status_code == 200
+    assert r_gzip.headers.get("content-encoding") == "gzip"
+
+
+def test_production_model_artifacts_meet_quality_gates() -> None:
+    """Regression guard on real trained artifacts (when present on disk)."""
+    meta_path = get_project_root() / "outputs" / "models" / "model_metadata.json"
+    if not meta_path.exists():
+        return
+    meta = json.loads(meta_path.read_text(encoding="utf-8"))
+    assert meta["n_samples"] >= 1000
+    assert len(meta["counties_trained"]) == 22
+
+    grp = meta["xgboost_cv"]["typhoon_group_kfold"]
+    assert grp["roc_auc"] >= 0.85
+    assert grp["brier_score"] <= 0.13
+
+    max_vif = max(float(v["vif"]) for v in meta["vif_table"] if v.get("vif") is not None)
+    assert max_vif < 5.0

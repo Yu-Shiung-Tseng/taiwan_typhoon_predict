@@ -1697,9 +1697,37 @@
       lastPrediction: null,
       lastInputs: null,
       debounceTimer: null,
+      predictController: null,
+      replayController: null,
     };
 
     const $ = (id) => document.getElementById(id);
+
+    function escapeHtml(val) {
+      return String(val ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    async function fetchJson(url, opts = {}) {
+      const resp = await fetch(url, opts);
+      if (!resp.ok) {
+        let detail = `HTTP ${resp.status}`;
+        try {
+          const errData = await resp.json();
+          if (errData && errData.detail) {
+            detail = typeof errData.detail === "string" ? errData.detail : JSON.stringify(errData.detail);
+          }
+        } catch {
+          // Non-JSON error body; keep HTTP status detail
+        }
+        throw new Error(detail);
+      }
+      return resp.json();
+    }
 
     function nearestBeaufort(ms, table) {
       let best = table[0];
@@ -1938,20 +1966,21 @@
     function renderMapHover(county) {
       const c = state.counties[county];
       if (!c) return;
+      const safeCounty = escapeHtml(county);
       if (state.mode === "replay" && state.currentReplay) {
         const rec = state.currentReplay.counties.find((x) => x.county === county);
         if (rec) {
           $("mapReadout").innerHTML = `
-            <span><strong>${county}</strong> · ${rec.actual_holiday ? "實際停班課" : "照常上班課"}</span>
-            <span class="mono">雨 ${rec.avg_rain_mm}mm · 陣風 ${rec.max_gust_ms}m/s · 預測 ${rec.xgb_probability_pct}%</span>
+            <span><strong>${safeCounty}</strong> · ${rec.actual_holiday ? "實際停班課" : "照常上班課"}</span>
+            <span class="mono">雨 ${escapeHtml(rec.avg_rain_mm)}mm · 陣風 ${escapeHtml(rec.max_gust_ms)}m/s · 預測 ${escapeHtml(rec.xgb_probability_pct)}%</span>
           `;
           return;
         }
       }
       const d = c.defaults || {};
       $("mapReadout").innerHTML = `
-        <span><strong>${county}</strong> · 現任 ${d.mayor_name || "—"}（${d.mayor_party || ""}）</span>
-        <span class="mono">雨量門檻 ${c.effective_rain_threshold_mm}mm</span>
+        <span><strong>${safeCounty}</strong> · 現任 ${escapeHtml(d.mayor_name || "—")}（${escapeHtml(d.mayor_party || "")}）</span>
+        <span class="mono">雨量門檻 ${escapeHtml(c.effective_rain_threshold_mm)}mm</span>
       `;
     }
 
@@ -2133,17 +2162,22 @@
         is_weekend_or_holiday: numOrNull("weekend"),
       };
 
+      if (state.predictController) state.predictController.abort();
+      const controller = new AbortController();
+      state.predictController = controller;
+
       try {
-        const resp = await fetch("/api/predict", {
+        const data = await fetchJson("/api/predict", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(payload),
+          signal: controller.signal,
         });
-        const data = await resp.json();
-        if (!resp.ok) throw new Error(data.detail || "推估失敗");
+        if (state.predictController !== controller) return;
         renderPrediction(data, payload);
       } catch (err) {
-        $("errBox").textContent = err.message;
+        if (err && err.name === "AbortError") return;
+        $("errBox").textContent = err.message || "推估失敗";
         $("errBox").style.display = "block";
       }
     }
@@ -2181,7 +2215,7 @@
           return `
             <div>
               <div class="bar-head">
-                <div><span class="bar-name">${it.name}</span><span class="bar-sub">${it.raw}</span></div>
+                <div><span class="bar-name">${escapeHtml(it.name)}</span><span class="bar-sub">${escapeHtml(it.raw)}</span></div>
                 <span class="bar-val ${over ? "pos" : ""}">${it.pct.toFixed(1)}%${over ? " 達標" : ""}</span>
               </div>
               <div class="ruler-track">
@@ -2202,8 +2236,8 @@
           return `
             <div>
               <div class="bar-head">
-                <div><span class="bar-name">${f.label_zh}</span><span class="bar-sub">${f.value}</span></div>
-                <span class="bar-val ${pos ? "pos" : "neg"}">${pos ? "↑ 推高" : "↓ 降低"} ${f.abs_share_pct}%</span>
+                <div><span class="bar-name">${escapeHtml(f.label_zh)}</span><span class="bar-sub">${escapeHtml(f.value)}</span></div>
+                <span class="bar-val ${pos ? "pos" : "neg"}">${pos ? "↑ 推高" : "↓ 降低"} ${escapeHtml(f.abs_share_pct)}%</span>
               </div>
               <div class="thin-track">
                 <div class="thin-fill ${pos ? "pos" : "neg"}" style="width:${w.toFixed(1)}%;"></div>
@@ -2219,10 +2253,10 @@
           const pos = f.shap_value >= 0;
           return `
             <tr>
-              <td>${f.label_zh}</td>
-              <td class="num">${f.value}</td>
-              <td class="num ${pos ? "dir-up" : "dir-down"}">${pos ? "+" : ""}${f.shap_value.toFixed(3)}</td>
-              <td style="color:var(--ink-muted);font-size:0.75rem;">${f.source}</td>
+              <td>${escapeHtml(f.label_zh)}</td>
+              <td class="num">${escapeHtml(f.value)}</td>
+              <td class="num ${pos ? "dir-up" : "dir-down"}">${pos ? "+" : ""}${Number(f.shap_value).toFixed(3)}</td>
+              <td style="color:var(--ink-muted);font-size:0.75rem;">${escapeHtml(f.source)}</td>
             </tr>
           `;
         })
@@ -2257,16 +2291,29 @@
 
     // Historical Typhoon Replay Logic
     async function loadTyphoonReplay(typhoonId, obsDate = null) {
+      if (state.replayController) state.replayController.abort();
+      const controller = new AbortController();
+      state.replayController = controller;
+
       const q = obsDate ? `?obs_date=${encodeURIComponent(obsDate)}` : "";
-      const resp = await fetch(`/api/typhoons/${encodeURIComponent(typhoonId)}${q}`);
-      if (!resp.ok) return;
-      const data = await resp.json();
+      let data;
+      try {
+        data = await fetchJson(`/api/typhoons/${encodeURIComponent(typhoonId)}${q}`, {
+          signal: controller.signal,
+        });
+      } catch (err) {
+        if (err && err.name === "AbortError") return;
+        $("errBox").textContent = `載入歷史颱風失敗：${err.message}`;
+        $("errBox").style.display = "block";
+        return;
+      }
+      if (state.replayController !== controller) return;
       state.currentReplay = data;
 
       // Render date buttons
       $("replayDateStrip").innerHTML = data.available_dates
         .map(
-          (d) => `<button type="button" class="date-btn ${d === data.date ? "active" : ""}" data-date="${d}">${d}</button>`
+          (d) => `<button type="button" class="date-btn ${d === data.date ? "active" : ""}" data-date="${escapeHtml(d)}">${escapeHtml(d)}</button>`
         )
         .join("");
       $("replayDateStrip").querySelectorAll(".date-btn").forEach((b) => {
@@ -2298,20 +2345,20 @@
         : "原始公告無額外附註。";
 
       $("replayMetrics").innerHTML = `
-        <div><div class="rm-label">當日全縣平均雨量</div><div class="rm-val">${rec.avg_rain_mm} mm</div><div class="mono" style="font-size:0.75rem;color:var(--ink-muted);">佔門檻 ${rec.avg_rain_ratio_pct}%</div></div>
-        <div><div class="rm-label">平地站平均風速 (&lt;500m)</div><div class="rm-val">${rec.avg_wind_ms} m/s</div><div class="mono" style="font-size:0.75rem;color:var(--ink-muted);">佔 7 級風 ${rec.avg_wind_ratio_pct}%</div></div>
-        <div><div class="rm-label">平地站最大陣風 (&lt;500m)</div><div class="rm-val">${rec.max_gust_ms} m/s</div><div class="mono" style="font-size:0.75rem;color:var(--ink-muted);">佔 10 級陣風 ${rec.max_gust_ratio_pct}%</div></div>
+        <div><div class="rm-label">當日全縣平均雨量</div><div class="rm-val">${escapeHtml(rec.avg_rain_mm)} mm</div><div class="mono" style="font-size:0.75rem;color:var(--ink-muted);">佔門檻 ${escapeHtml(rec.avg_rain_ratio_pct)}%</div></div>
+        <div><div class="rm-label">平地站平均風速 (&lt;500m)</div><div class="rm-val">${escapeHtml(rec.avg_wind_ms)} m/s</div><div class="mono" style="font-size:0.75rem;color:var(--ink-muted);">佔 7 級風 ${escapeHtml(rec.avg_wind_ratio_pct)}%</div></div>
+        <div><div class="rm-label">平地站最大陣風 (&lt;500m)</div><div class="rm-val">${escapeHtml(rec.max_gust_ms)} m/s</div><div class="mono" style="font-size:0.75rem;color:var(--ink-muted);">佔 10 級陣風 ${escapeHtml(rec.max_gust_ratio_pct)}%</div></div>
       `;
 
       const sorted = [...rep.counties].sort((a, b) => b.actual_holiday - a.actual_holiday || b.xgb_probability_pct - a.xgb_probability_pct);
       $("replayAllCountiesBody").innerHTML = sorted
         .map(
           (row) => `
-            <tr data-row-county="${row.county}" style="cursor:pointer;${row.county === rec.county ? "background:var(--sea);" : ""}">
-              <td><strong>${row.county}</strong></td>
-              <td class="num">${row.avg_rain_mm}</td>
-              <td class="num">${row.max_gust_ms}</td>
-              <td class="num">${row.xgb_probability_pct}%</td>
+            <tr data-row-county="${escapeHtml(row.county)}" style="cursor:pointer;${row.county === rec.county ? "background:var(--sea);" : ""}">
+              <td><strong>${escapeHtml(row.county)}</strong></td>
+              <td class="num">${escapeHtml(row.avg_rain_mm)}</td>
+              <td class="num">${escapeHtml(row.max_gust_ms)}</td>
+              <td class="num">${escapeHtml(row.xgb_probability_pct)}%</td>
               <td class="${row.actual_holiday ? "dir-up" : "dir-ns"}">${row.actual_holiday ? "停班課" : "正常"}</td>
             </tr>
           `
@@ -2442,13 +2489,14 @@
         .map((r) => {
           const p = r.p_value;
           const sig = p != null && p < 0.05;
+          const safeSig = escapeHtml(r.sig || "");
           let dirHtml = `<span class="dir-ns">無顯著差異</span>`;
-          if (sig && r.Exp_B > 1) dirHtml = `<span class="dir-up">↑ 提高勝算 ${r.sig || ""}</span>`;
-          else if (sig && r.Exp_B < 1) dirHtml = `<span class="dir-down">↓ 抑低勝算 ${r.sig || ""}</span>`;
+          if (sig && r.Exp_B > 1) dirHtml = `<span class="dir-up">↑ 提高勝算 ${safeSig}</span>`;
+          else if (sig && r.Exp_B < 1) dirHtml = `<span class="dir-down">↓ 抑低勝算 ${safeSig}</span>`;
           else if (p != null && p < 0.1) dirHtml = `<span class="dir-ns">邊緣顯著 †</span>`;
           return `
             <tr>
-              <td>${r.label_zh || r.feature}</td>
+              <td>${escapeHtml(r.label_zh || r.feature)}</td>
               <td class="num"><strong>${r.Exp_B != null ? Number(r.Exp_B).toFixed(3) : "—"}</strong></td>
               <td class="num">${p != null ? (p < 0.001 ? "&lt;0.001" : Number(p).toFixed(3)) : "—"}</td>
               <td>${dirHtml}</td>
@@ -2508,7 +2556,7 @@
           return `
             <div>
               <div class="bar-head">
-                <span class="bar-name">${w.label_zh}</span>
+                <span class="bar-name">${escapeHtml(w.label_zh)}</span>
                 <span class="bar-val">${Number(w.weight_share_pct).toFixed(1)}%</span>
               </div>
               <div class="thin-track">
@@ -2524,17 +2572,11 @@
 
     async function init() {
       $("targetDate").value = new Date().toISOString().slice(0, 10);
-      const [cResp, iResp, mResp, tResp] = await Promise.all([
-        fetch("/api/counties"),
-        fetch("/api/model-insights"),
-        fetch("/static/taiwan_map.json"),
-        fetch("/api/typhoons"),
-      ]);
       const [cData, iData, mapData, tData] = await Promise.all([
-        cResp.json(),
-        iResp.json(),
-        mResp.json(),
-        tResp.json(),
+        fetchJson("/api/counties"),
+        fetchJson("/api/model-insights"),
+        fetchJson("/static/taiwan_map.json"),
+        fetchJson("/api/typhoons"),
       ]);
 
       const sel = $("countySelect");

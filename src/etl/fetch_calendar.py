@@ -15,9 +15,9 @@ from pathlib import Path
 from typing import Any
 
 import pandas as pd
-import requests
 
 from src.utils.config_loader import get_project_root, load_env, load_pipeline_config
+from src.utils.http_client import build_retry_session
 
 logger = logging.getLogger(__name__)
 
@@ -39,7 +39,7 @@ def fetch_calendar_for_years(
     cache_dir.mkdir(parents=True, exist_ok=True)
 
     rows: list[dict[str, Any]] = []
-    session = requests.Session()
+    session = build_retry_session()
 
     for yr in sorted(set(years)):
         cache_path = cache_dir / f"taiwan_calendar_{yr}.json"

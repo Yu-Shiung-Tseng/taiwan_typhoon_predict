@@ -6,10 +6,11 @@ Models trained & audited:
      - `model_full_available`: All active non-null, non-constant features (Chen 2024 Model 4/5)
      - `model6_below_legal_std` & `model7_meets_legal_std`: Regime-split models when
        both subsets contain sufficient samples of both classes (Chen 2024 Models 6 & 7)
-  2. Sklearn Imbalanced-Aware Logistic Pipeline (StandardScaler + MedianImputer +
-     LogisticRegression with class_weight='balanced') for robust probability inference.
-  3. XGBoost Classifier (`scale_pos_weight = n_neg / n_pos`) + TreeSHAP explainer
-     to capture non-linear thresholds and weather × politics interactions.
+  2. Sklearn Naturally Calibrated Logistic Pipeline (MedianImputer + StandardScaler +
+     LogisticRegression with class_weight=None) for honest baseline probability inference.
+  3. Naturally Calibrated XGBoost Classifier (unweighted log-loss, `scale_pos_weight=1.0`)
+     + TreeSHAP explainer to capture non-linear thresholds and weather × politics interactions
+     without inflating predicted probabilities above historical base rates.
 
 Validation strategy:
   - Both StratifiedKFold and Typhoon-Grouped StratifiedGroupKFold (prevents days from
@@ -161,7 +162,7 @@ def _build_sklearn_logistic_pipeline() -> Pipeline:
     )
 
 
-def _build_xgb_pipeline(scale_pos_weight: float, n_samples: int) -> Pipeline:
+def _build_xgb_pipeline(n_samples: int) -> Pipeline:
     """Naturally calibrated regularized XGBoost (unweighted log-loss avoids probability inflation)."""
     max_depth = 3
     min_child_weight = 2 if n_samples < 300 else 8
@@ -274,7 +275,6 @@ def train_models(
 
     n_pos = int((y == 1).sum())
     n_neg = int((y == 0).sum())
-    scale_pos_weight = round(n_neg / max(n_pos, 1), 4)
 
     # 1. VIF Multicollinearity Diagnostics
     vif_df = compute_vif_table(X_full.fillna(X_full.median(numeric_only=True)))
@@ -339,16 +339,12 @@ def train_models(
     final_logit_pipe.fit(X_full, y)
     joblib.dump(final_logit_pipe, models_dir / "logistic_sklearn.joblib")
 
-    # 4. XGBoost CV & Final Fit (Imbalanced-aware via scale_pos_weight)
+    # 4. XGBoost CV & Final Fit (Naturally calibrated unweighted log-loss)
     def _xgb_builder(y_tr: np.ndarray) -> Pipeline:
-        pos = max(int(np.sum(y_tr == 1)), 1)
-        neg = max(int(np.sum(y_tr == 0)), 1)
-        return _build_xgb_pipeline(scale_pos_weight=neg / pos, n_samples=len(y_tr))
+        return _build_xgb_pipeline(n_samples=len(y_tr))
 
     xgb_cv = _run_cross_validation(X_full, y, groups, model_builder=_xgb_builder)
-    final_xgb_pipe = _build_xgb_pipeline(
-        scale_pos_weight=scale_pos_weight, n_samples=len(df)
-    )
+    final_xgb_pipe = _build_xgb_pipeline(n_samples=len(df))
     final_xgb_pipe.fit(X_full, y)
     joblib.dump(final_xgb_pipe, models_dir / "xgb_model.joblib")
 

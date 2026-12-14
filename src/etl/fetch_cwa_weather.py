@@ -43,6 +43,7 @@ from src.utils.config_loader import (
     load_pipeline_config,
 )
 from src.utils.county_normalizer import get_all_counties, normalize_county
+from src.utils.http_client import build_retry_session
 
 logger = logging.getLogger(__name__)
 
@@ -541,7 +542,7 @@ class CWAOpenDataClient:
     def __init__(self, *, timeout: int = 30, env_path: Path | None = None) -> None:
         self._api_key = get_cwa_api_key(required=True, env_path=env_path)
         self._timeout = timeout
-        self._session = requests.Session()
+        self._session = build_retry_session()
 
     def fetch_dataset(self, dataset_id: str, **params: Any) -> dict[str, Any]:
         url = f"{CWA_OPENDATA_BASE_URL}/{dataset_id}"

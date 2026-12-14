@@ -21,6 +21,7 @@ from src.utils.county_normalizer import (
     is_valid_county,
     normalize_county,
 )
+from src.utils.http_client import build_retry_session
 
 
 def test_canonical_counties_count() -> None:
@@ -131,3 +132,16 @@ def test_get_cwa_api_key_rejects_placeholder_and_reads_valid_env(
     valid_env = tmp_path / ".env.valid"
     valid_env.write_text("CWA_API_KEY=CWA-TEST-TOKEN-12345\n", encoding="utf-8")
     assert get_cwa_api_key(required=True, env_path=valid_env) == "CWA-TEST-TOKEN-12345"
+
+
+def test_build_retry_session_mounts_retry_adapters() -> None:
+    session = build_retry_session(headers={"Referer": "https://example.test/"}, total_retries=4)
+    assert session.headers["Referer"] == "https://example.test/"
+    assert "Mozilla/5.0" in session.headers["User-Agent"]
+
+    https_adapter = session.get_adapter("https://example.test/")
+    http_adapter = session.get_adapter("http://example.test/")
+    assert https_adapter.max_retries.total == 4
+    assert http_adapter.max_retries.total == 4
+    assert 429 in https_adapter.max_retries.status_forcelist
+    assert 503 in https_adapter.max_retries.status_forcelist

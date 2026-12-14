@@ -7,11 +7,15 @@ Then open http://127.0.0.1:8000 in your browser.
 
 from __future__ import annotations
 
+from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager
 from pathlib import Path
+import threading
 from typing import Any
 
-from fastapi import FastAPI, HTTPException
-from fastapi.responses import FileResponse
+from fastapi import FastAPI, HTTPException, Request
+from fastapi.middleware.gzip import GZipMiddleware
+from fastapi.responses import FileResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
@@ -45,18 +49,43 @@ class PredictionRequest(BaseModel):
 
 
 def create_app(*, predictor: TyphoonDayOffPredictor | None = None) -> FastAPI:
+    state: dict[str, Any] = {"predictor": predictor}
+    predictor_lock = threading.Lock()
+
+    def _get_predictor() -> TyphoonDayOffPredictor:
+        if state["predictor"] is None:
+            with predictor_lock:
+                if state["predictor"] is None:
+                    state["predictor"] = TyphoonDayOffPredictor()
+        return state["predictor"]
+
+    @asynccontextmanager
+    async def _lifespan(_app: FastAPI) -> AsyncIterator[None]:
+        # Pre-warm model singleton and historical replay cache at server startup
+        # so the first user request incurs zero cold-start latency.
+        try:
+            pred = _get_predictor()
+            pred._load_history_df()
+        except FileNotFoundError:
+            pass
+        yield
+
     app = FastAPI(
         title="台灣各縣市颱風假決策分析與預測系統",
         description="輸入縣市與預報風雨（必填）及首長／政黨背景（選填），即時輸出放假機率與 SHAP 關鍵因子權重拆解。",
         version="0.2.0",
+        lifespan=_lifespan,
     )
 
-    state: dict[str, Any] = {"predictor": predictor}
+    app.add_middleware(GZipMiddleware, minimum_size=1000)
 
-    def _get_predictor() -> TyphoonDayOffPredictor:
-        if state["predictor"] is None:
-            state["predictor"] = TyphoonDayOffPredictor()
-        return state["predictor"]
+    @app.middleware("http")
+    async def add_security_headers(request: Request, call_next: Any) -> Response:
+        response = await call_next(request)
+        response.headers.setdefault("X-Content-Type-Options", "nosniff")
+        response.headers.setdefault("X-Frame-Options", "DENY")
+        response.headers.setdefault("Referrer-Policy", "strict-origin-when-cross-origin")
+        return response
 
     root = get_project_root()
     cfg = load_pipeline_config()

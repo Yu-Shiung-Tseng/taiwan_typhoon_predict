@@ -23,6 +23,7 @@ import requests
 from bs4 import BeautifulSoup
 
 from src.utils.config_loader import get_project_root, load_env, load_pipeline_config
+from src.utils.http_client import build_retry_session
 from src.utils.schema_validator import validate_dataframe
 
 logger = logging.getLogger(__name__)
@@ -45,17 +46,7 @@ _DT_PATTERN = re.compile(r"\d{4}-\d{2}-\d{2}\s+\d{2}:\d{2}:\d{2}")
 
 
 def _build_session() -> requests.Session:
-    session = requests.Session()
-    session.headers.update(
-        {
-            "User-Agent": (
-                "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
-                "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-            ),
-            "Referer": TDB_REFERER_URL,
-        }
-    )
-    return session
+    return build_retry_session(headers={"Referer": TDB_REFERER_URL})
 
 
 def parse_land_warning_window(detail_html: str) -> tuple[str | None, str | None]:
