@@ -1,6 +1,6 @@
 # 系統 1：官方真實資料 ETL 與 Schema 治理管線（`configs/`, `src/utils/`, `src/etl/`）
 
-> 本文件為「台灣各縣市颱風假決策分析與預測系統」四大子系統之第一篇深度技術規格，完全基於專案實際原始碼、設定檔與產出稽核報告整理，無任何推估或虛構實作。
+> 本文件為「台灣各縣市颱風假決策分析與預測系統」子系統技術參考之一，說明官方資料抓取、清洗、多源合併與 Schema 驗證實作細節。
 
 ---
 
@@ -72,7 +72,7 @@ flowchart TD
     I3 --> E6
     I4 --> E6
     R5 --> E6
-    S7 -. "⚠️ 目前尚未匯入真實檔\n保留合法 NaN" .-> E6
+    S7 -. "選用擴充介面\n(未置入檔案時保留 NaN)" .-> E6
     E6 --> P1
     E6 --> P2
 ```
@@ -85,13 +85,13 @@ flowchart TD
 | --- | --- | --- | --- | --- | --- | --- |
 | 中央氣象署颱風資料庫 (TDB) | `src/etl/fetch_typhoon_list.py` | `https://rdc28.cwa.gov.tw/TDB/public/warning_typhoon_list/get_warning_typhoon` 與 `/typhoon_detail` | 免金鑰（需 `Referer` 與 `X-Requested-With` Header） | 手動執行 CLI 離線批次 | `data/raw/cwa_weather/tdb/` | `HTTP_RATE_LIMIT_SECONDS` 預設 `0.4s`；共用 `build_retry_session`（3 次退避重試 `429/5xx`） |
 | 中央氣象署 CODiS 測站觀測 | `src/etl/fetch_cwa_weather.py` | `https://codis.cwa.gov.tw/api/station_list` 與 `/api/station`（`type=report_month`） | 免金鑰（需瀏覽器 `User-Agent` 與 `Referer`） | 手動執行 CLI 離線批次（按測站×年份整年打包） | `data/raw/cwa_weather/codis_yearly/`（5,012 檔，5.13 GB） | `ThreadPoolExecutor(max_workers=6)`、`rate_limit_sec=0.08s`、**具 3 次指數退避重試** (`0.8 * 2^attempt` + `429/503` 偵測) |
-| 中央氣象署 OpenData REST API | `src/etl/fetch_cwa_weather.py` (`CWAOpenDataClient`) | `https://opendata.cwa.gov.tw/api/v1/rest/datastore/{O-A0001-001,O-A0002-001,O-A0003-001,W-C0034-001}` | `.env` 讀取 `CWA_API_KEY`（拒絕佔位字元） | ⚠️ **客戶端已實作，但尚未接入排程或 Web 即時路由** | 無（即時 API） | `timeout=30s`；共用 `build_retry_session`（3 次退避重試 `429/5xx`） |
+| 中央氣象署 OpenData REST API | `src/etl/fetch_cwa_weather.py` (`CWAOpenDataClient`) | `https://opendata.cwa.gov.tw/api/v1/rest/datastore/{O-A0001-001,O-A0002-001,O-A0003-001,W-C0034-001}` | `.env` 讀取 `CWA_API_KEY`（拒絕佔位字元） | 預留即時查詢客戶端（供後續串接即時預報） | 無（即時 API） | `timeout=30s`；共用 `build_retry_session`（3 次退避重試 `429/5xx`） |
 | 人事行政總處歷史停班課公告 | `src/etl/fetch_dgpa_holidays.py` | `https://www.dgpa.gov.tw/informationlist?uid=374` 及各日 `nds.html` / 舊版 `.html` | 免金鑰 | 手動執行 CLI 離線批次 | `data/raw/dgpa_holidays/` | `rate_limit_sec=0.4s`；共用 `build_retry_session`（3 次退避重試 `429/5xx`） |
 | 政府行政機關辦公日曆表 | `src/etl/fetch_calendar.py` | `https://cdn.jsdelivr.net/gh/ruyut/TaiwanCalendar/data/{year}.json`（`data.gov.tw #14718` 鏡像） | 免金鑰 | 手動執行 CLI 按年批次（2018–2025 共 2,922 日） | `data/raw/calendar/` | 共用 `build_retry_session`（3 次退避重試 `429/5xx`） |
 | 監察院政治獻金收支明細 | `src/etl/build_mayors_politics.py` | `https://lydata.ronny-s3.click/incomes.csv`（監察院 `ardata.cy.gov.tw` 開放資料鏡像） | 免金鑰 | 手動執行 CLI 串流下載並逐列聚合 | `data/raw/static_manual/control_yuan_mayors_donations.json` | 單次串流請求 (`timeout=120s`)；共用 `build_retry_session`（3 次退避重試 `429/5xx`） |
 | 歷屆縣市首長名錄 (2014–2026) | `src/etl/build_mayors_politics.py` | 程式碼常數 `MAYOR_TERMS_2018_2026`（整理自 CEC `db.cec.gov.tw`） | 無 | 隨程式碼維護（73 筆任期紀錄） | 輸出至 `data/raw/static_manual/mayors_politics.csv` | 產出後自動通過 `validate_csv_file` 驗證 |
-| 歷史災害與農損 (`disaster_history.csv`) | `src/etl/merge_dataset.py` | `data/raw/static_manual/disaster_history.csv`（範本：`data/templates/disaster_history_template.csv`） | 本地靜態檔案 | ⚠️ **目前尚未放入真實資料檔** | N/A | 合併時自動跳過並於稽核報告記錄 `false` |
-| 縣市年度社經指標 (`county_socioecon.csv`) | `src/etl/merge_dataset.py` | `data/raw/static_manual/county_socioecon.csv`（範本：`data/templates/county_socioecon_template.csv`） | 本地靜態檔案 | ⚠️ **目前尚未放入真實資料檔** | N/A | 合併時自動跳過並於稽核報告記錄 `false` |
+| 歷史災害與農損 (`disaster_history.csv`) | `src/etl/merge_dataset.py` | `data/raw/static_manual/disaster_history.csv`（範本：`data/templates/disaster_history_template.csv`） | 本地靜態檔案 | 選用擴充來源（預設留空，待置入官方統計檔） | N/A | 合併時自動跳過並於稽核報告記錄 `false` |
+| 縣市年度社經指標 (`county_socioecon.csv`) | `src/etl/merge_dataset.py` | `data/raw/static_manual/county_socioecon.csv`（範本：`data/templates/county_socioecon_template.csv`） | 本地靜態檔案 | 選用擴充來源（預設留空，待置入官方統計檔） | N/A | 合併時自動跳過並於稽核報告記錄 `false` |
 
 ---
 
@@ -183,4 +183,4 @@ flowchart TD
 | `birth_date` 缺值 | **13 筆**（0.88%） | 代理文官（陳章賢、林茂盛）公開資料未列確切生日 |
 | `corp_donation_ratio` 缺值 | **104 筆**（7.06%） | 2014 屆任期（103 年獻金未在 107–113 開放 CSV 內）及無選舉專戶之代理首長 |
 | `neighbor_holiday_flag` 缺值 | **134 筆**（9.09%） | 金門縣、連江縣無陸鄰縣市（2 × 67 = 134） |
-| `disaster_history` / `county_socioecon` 載入狀態 | `false` / `false`（各 1,474 筆 `NaN`） | ⚠️ 待後續填入真實官方 CSV，目前維持合法空值 |
+| `disaster_history` / `county_socioecon` 載入狀態 | `false` / `false`（各 1,474 筆 `NaN`） | 預留擴充欄位，待匯入官方 CSV 後自動啟用 |

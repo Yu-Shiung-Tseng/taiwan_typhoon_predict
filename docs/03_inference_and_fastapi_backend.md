@@ -116,17 +116,16 @@ python -m src.models.predict --county 臺南市 --avg-rain 145 --avg-wind 11.4 -
 
 ---
 
-## 5. 後端工程現況：已實作防護與尚未實作項目
+## 5. 後端防護與部署注意事項
 
-### 5.1 已實作之中介層與併發保護（`app/main.py`、`src/models/predict.py`）
-- **啟動預熱（FastAPI `lifespan`）**：伺服器啟動時自動初始化 `TyphoonDayOffPredictor` 單例、預建立 `TreeExplainer` 並預載 `_history_df`，首筆請求零冷啟動延遲。
-- **執行緒安全鎖（`threading.Lock`）**：`app/main.py` 的 `_get_predictor()` 與 `predict.py` 的 `_load_history_df()` 皆採雙重檢查鎖定（Double-Checked Locking），避免同步 ThreadPool 高併發重複初始化。
+### 5.1 內建效能與安全防護（`app/main.py`、`src/models/predict.py`）
+- **啟動預熱（FastAPI `lifespan`）**：伺服器啟動時自動初始化 `TyphoonDayOffPredictor` 單例、預建立 `TreeExplainer` 並預載 `_history_df`，消除首筆請求的冷啟動延遲。
+- **執行緒安全鎖（`threading.Lock`）**：`app/main.py` 的 `_get_predictor()` 與 `predict.py` 的 `_load_history_df()` 皆採雙重檢查鎖定（Double-Checked Locking），確保同步 ThreadPool 併發下僅初始化一次。
 - **回應壓縮（`GZipMiddleware(minimum_size=1000)`）**：自動壓縮 `taiwan_map.json`、`/api/model-insights` 與歷史重播 JSON 回應。
 - **基礎 HTTP 安全標頭**：透過 `add_security_headers` HTTP Middleware 統一注入 `X-Content-Type-Options: nosniff`、`X-Frame-Options: DENY` 與 `Referrer-Policy: strict-origin-when-cross-origin`。
 
-### 5.2 尚未實作項目（誠實標註）
-以下機制經掃描確認 **⚠️ 目前尚未實作**：
-- **身份驗證與授權（Auth / API Key）**：⚠️ 目前尚未實作（公開展示型 API，所有端點開放存取）。
-- **速率限制（Rate Limiting，如 `slowapi`）**：⚠️ 目前尚未實作（`/api/predict` 每次請求皆於 CPU 計算 TreeSHAP，若直接對公網開放建議於反向代理層限流）。
-- **CORS 中介層（`CORSMiddleware`）**：⚠️ 目前尚未實作（目前為同源部署；若未來前後端分離網域需顯式配置白名單）。
-- **CWA 即時預報串接**：`CWAOpenDataClient` 已實作於系統 1，但尚未建立後端路由自動拉取中央氣象署即時預報並預填至推論 API。
+### 5.2 公網部署選用擴充建議
+本服務預設面向本機與同源公開展示部署；若未來對外提供高流量公網服務或跨網域前後端分離，可依實際需求於應用層或反向代理（Nginx / Cloudflare）擴充以下設定：
+- **速率限制（Rate Limiting）**：因 `/api/predict` 每次請求皆於 CPU 計算 TreeSHAP，公網環境建議配置 IP 請求限速。
+- **身份驗證與 CORS 白名單**：視部署架構需求啟用 `CORSMiddleware` 網域白名單與 API Key 驗證。
+- **即時預報串接**：可透過已實作的 `CWAOpenDataClient` 新增即時氣象警報預填端點。

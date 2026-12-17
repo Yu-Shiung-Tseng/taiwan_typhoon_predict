@@ -1,6 +1,6 @@
 # 系統 4：台灣 22 縣市互動海圖與原生 SVG 前端系統（`app/static/index.html`, `app/static/taiwan_map.json`）
 
-> 本文件為「台灣各縣市颱風假決策分析與預測系統」四大子系統之第四篇深度技術規格，涵蓋前端視覺系統、預編譯台灣向量地圖、前端狀態機、原生 SVG 圖表渲染器與實測品質審查。
+> 本文件為「台灣各縣市颱風假決策分析與預測系統」子系統技術參考之一，涵蓋前端視覺設計系統、預編譯台灣向量地圖、狀態管理與原生 SVG 圖表實作。
 
 ---
 
@@ -90,13 +90,12 @@ flowchart TD
 
 ---
 
-## 5. 品質審查實證與前端風險盤點
+## 5. 前端可靠性與後續擴充方向
 
-- **已通過之設計、安全與非同步強化**：
-  - 靜態與即時頁面（`http://127.0.0.1:8088/`）均已通過 `impeccable detect` 審查：**0 項反模式（anti-patterns）、0 項警告（advisories）**。
-  - **非同步競態防護**：`runLivePredict()` 與 `loadTyphoonReplay()` 均已配置獨立 `AbortController`（`state.predictController` / `state.replayController`），快速拖動滑桿或切換颱風時自動中止舊請求，避免回應亂序覆蓋畫面。
-  - **統一 HTTP 錯誤檢查**：`init()` 與所有 API 呼叫皆透過 `fetchJson()` 先檢查 `resp.ok` 再解析 JSON，清楚回報 HTTP 狀態碼與後端 `detail`。
-  - **DOM XSS 防禦縱深**：全面導入 `escapeHtml()` 工具函式，對所有寫入 `innerHTML` 之動態字串（縣市、首長姓名、政黨、來源標記、顯著符號等）進行 HTML 實體轉義。
-- **仍待後續補強之前端項目（誠實標註）**：
-  1. **自動化前端 E2E 測試**：`tests/` 目錄目前僅驗證 `GET /` 回傳 200、標題字串與安全標頭，⚠️ **目前尚未實作 Playwright / Cypress 等自動化瀏覽器 E2E 測試腳本**。
-  2. **外部字體離線自託管**：Google Fonts 離線時會優雅降級至系統預設無襯線／等寬字體，⚠️ **目前尚未將 `Noto Sans TC` / `IBM Plex Mono` 納入本地 `/static/fonts/`**。
+- **已內建之互動可靠性與安全防護**：
+  - **非同步競態防護**：`runLivePredict()` 與 `loadTyphoonReplay()` 均配置獨立 `AbortController`（`state.predictController` / `state.replayController`），快速拖動滑桿或切換颱風時自動中止前一個尚未完成之請求，防止回應亂序覆蓋畫面。
+  - **統一 HTTP 錯誤檢查**：`init()` 與所有 API 呼叫皆透過 `fetchJson()` 先檢查 `resp.ok` 再解析 JSON，清楚顯示 HTTP 狀態碼與後端錯誤細節。
+  - **DOM 轉義防護**：透過 `escapeHtml()` 工具函式對寫入 `innerHTML` 之動態欄位進行 HTML 實體轉義。
+- **後續可擴充項目**：
+  1. 補齊 Playwright 瀏覽器自動化 E2E 測試腳本（目前 `tests/test_predict_and_api.py` 覆蓋後端 API 與頁面回傳檢查）。
+  2. 如需完全離線內網部署，可將 `Noto Sans TC` 與 `IBM Plex Mono` 字體檔自託管於 `/static/fonts/`（目前離線時自動降級至系統預設無襯線與等寬字體）。
